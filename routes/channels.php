@@ -35,7 +35,19 @@ Broadcast::channel('printer.{printerId}', function (User $user, int|string $prin
         return false;
     }
 
-    if ($user->isSuperAdmin() || $user->isAdmin()) {
+    // Un token Sanctum administrativo (p. ej. `content:write`) o sin permisos
+    // de sesión ni de impresoras nunca debe autorizar este canal privado,
+    // aunque pertenezca a un Admin o SuperAdmin.
+    $token = TokenAbilities::currentToken($user);
+    if ($token !== null
+        && ! $token->can(TokenAbilities::SESSION)
+        && ! $token->can(TokenAbilities::PRINTERS_READ)
+        && ! $token->can(TokenAbilities::PRINTERS_WRITE)
+    ) {
+        return false;
+    }
+
+    if (! TokenAbilities::deviceRequest($user) && ($user->isSuperAdmin() || $user->isAdmin())) {
         return true;
     }
 

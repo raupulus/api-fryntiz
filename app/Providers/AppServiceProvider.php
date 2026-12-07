@@ -243,6 +243,8 @@ class AppServiceProvider extends ServiceProvider
             RateLimiter::for('api-store-batch', fn () => Limit::none());
             RateLimiter::for('keycounter-summary', fn () => Limit::none());
             RateLimiter::for('public-widget', fn () => Limit::none());
+            RateLimiter::for('content-ingestion', fn () => Limit::none());
+            RateLimiter::for('content-ingestion-media', fn () => Limit::none());
         } else {
             // Los números salen de config/rate_limits.php, que explica de dónde
             // sale cada uno. Antes estaban escritos aquí a mano.
@@ -324,6 +326,17 @@ class AppServiceProvider extends ServiceProvider
             // pide un cacharro al arrancar, no una web.
             RateLimiter::for('keycounter-summary', function (Request $request) {
                 return Limit::perMinute((int) config('rate_limits.keycounter_summary_per_minute'))
+                    ->by(self::rateKey($request));
+            });
+
+            // Ingesta de contenidos (`/api/v2/content/*`): por token Sanctum.
+            RateLimiter::for('content-ingestion', function (Request $request) {
+                return Limit::perMinute((int) config('rate_limits.content_ingestion_per_minute', 60))
+                    ->by(self::rateKey($request));
+            });
+
+            RateLimiter::for('content-ingestion-media', function (Request $request) {
+                return Limit::perMinute((int) config('rate_limits.content_ingestion_media_per_minute', 30))
                     ->by(self::rateKey($request));
             });
         }

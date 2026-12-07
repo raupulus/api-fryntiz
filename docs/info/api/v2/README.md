@@ -174,6 +174,8 @@ después del de grupo, así que se aplican los dos y **manda el más estricto**.
 | `keycounter-summary` | 20/min | token | `GET /keycounter/summary`: consulta agregada, una por arranque del cacharro |
 | `api-auth` | 10/min | IP **y** email | login y newsletter |
 | `contact` | 5/hora | IP | formulario de contacto |
+| `content-ingestion` | 60/min | token | ingesta administrativa de contenidos (`/api/v2/content/*`) |
+| `content-ingestion-media` | 30/min | token | escrituras multimedia de ingesta (`/api/v2/content/media*`) |
 | `api-fallback` | 30/min | IP | ruta de cierre `ANY /api/v2/{any}` |
 
 Los números salen de `config/rate_limits.php`, que explica de dónde sale cada
@@ -239,6 +241,21 @@ Contrato completo: [`content.md`](content.md).
 
 Todas llevan `ETag` y responden `304` con `If-None-Match`.
 
+## Ingesta administrativa de contenidos (`Api\Content\V2\ContentIngestionApiController`, `ContentMediaApiController`)
+
+Contrato completo: [`content-ingestion.md`](content-ingestion.md) · **Contrato copy-paste para agentes IA:** [`content-ingestion-agent-contract.md`](content-ingestion-agent-contract.md).
+
+Protegida con token Sanctum administrativo `ability:content:write` (aislado de IoT y sesión), middleware `admin.active` (`SuperAdmin` o `Admin` activo) y rate limit por token (`content-ingestion` 60/min; escrituras media `content-ingestion-media` 30/min). El parámetro `platform` es siempre obligatorio (sin plataforma por defecto).
+
+- `GET /api/v2/content/collections`: descubre colecciones activas (`blog`, `pages`, `projects`, `news`, `documentation`, `sections`, `devices`, `products`), alias, idioma (`es`) y plataformas disponibles.
+- `POST /api/v2/content/media`: sube imagen (WebP + miniaturas) o GIF/PDF sin miniaturas WebP.
+- `GET /api/v2/content/media/{file}` · `PATCH /api/v2/content/media/{file}` · `POST /api/v2/content/media/{file}/replace` · `DELETE /api/v2/content/media/{file}`: consulta, metadatos (`alt`/`title`), reemplazo in-place y borrado físico protegidos por `FilePolicy`.
+- `GET /api/v2/content/{collection}?platform=<slug>`: listado paginado (incluye borradores) filtrado por `ContentPolicy`.
+- `POST /api/v2/content/{collection}`: creación en Markdown nativo con saneado XSS obligatorio (`409` si el slug existe en esa plataforma incluso en papelera).
+- `GET /api/v2/content/{collection}/{slug}?platform=<slug>`: detalle completo en Markdown (incluye borradores).
+- `PUT|PATCH /api/v2/content/{collection}/{slug}`: actualización completa o parcial segura (`platform` en body o query).
+- `DELETE /api/v2/content/{collection}/{slug}?platform=<slug>`: borrado lógico (`204 No Content`).
+
 ## Currículum (`Api\Cv\V2\CurriculumController`)
 
 Contrato completo: [`cv.md`](cv.md).
@@ -298,4 +315,4 @@ No es un módulo de `api/v2` ni usa su envelope: vive en `/mcp/api-raupulus`
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-11-23
+> Creado: 2026-08-30 · Última revisión: 2026-12-07

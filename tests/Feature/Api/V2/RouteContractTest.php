@@ -185,4 +185,52 @@ class RouteContractTest extends TestCase
             "Estas escrituras IoT no exigen ninguna ability:\n  ".implode("\n  ", $withoutAbility)
         );
     }
+
+    #[Test]
+    public function content_ingestion_routes_require_sanctum_content_write_admin_active_and_throttle(): void
+    {
+        $contentRoutes = array_values(array_filter(
+            $this->apiRoutes(),
+            static fn (LaravelRoute $route): bool => str_starts_with($route->uri(), 'api/v2/content/')
+        ));
+
+        $this->assertCount(12, $contentRoutes, 'Se esperaban exactamente 12 rutas bajo /api/v2/content/*.');
+
+        $violations = [];
+
+        foreach ($contentRoutes as $route) {
+            $middleware = $this->middlewareOf($route);
+            $joined = implode(' | ', $middleware);
+            $label = implode('|', $route->methods()).' /'.$route->uri();
+
+            if (! str_contains($joined, 'Authenticate') && ! str_contains($joined, 'auth:sanctum')) {
+                $violations[] = "{$label}: falta auth:sanctum";
+            }
+
+            if (! str_contains($joined, 'content:write')) {
+                $violations[] = "{$label}: falta ability:content:write";
+            }
+
+            if (! str_contains($joined, 'EnsureUserIsActiveAdmin') && ! str_contains($joined, 'admin.active')) {
+                $violations[] = "{$label}: falta middleware admin.active";
+            }
+
+            if (! $this->hasThrottle($route)) {
+                $violations[] = "{$label}: falta rate limiting";
+            }
+
+            $isMediaWrite = str_starts_with($route->uri(), 'api/v2/content/media')
+                && array_diff($route->methods(), ['GET', 'HEAD', 'OPTIONS']) !== [];
+
+            if ($isMediaWrite && ! str_contains($joined, 'content-ingestion-media')) {
+                $violations[] = "{$label}: falta throttle:content-ingestion-media";
+            }
+        }
+
+        $this->assertSame(
+            [],
+            $violations,
+            "Incumplimientos en el contrato de seguridad de /api/v2/content/*:\n  ".implode("\n  ", $violations)
+        );
+    }
 }

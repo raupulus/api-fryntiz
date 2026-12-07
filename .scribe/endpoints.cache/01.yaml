@@ -380,7 +380,7 @@ endpoints:
         name: is_favorite
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -391,7 +391,7 @@ endpoints:
       format: architecto
       note: 'n'
       priority: -100
-      is_favorite: false
+      is_favorite: true
     fileParameters: []
     responses: []
     responseFields: []
@@ -494,14 +494,14 @@ endpoints:
         name: is_favorite
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      is_favorite: true
+      is_favorite: false
     fileParameters: []
     responses: []
     responseFields: []
@@ -648,7 +648,7 @@ endpoints:
         name: status
         description: ''
         required: true
-        example: completed
+        example: failed
         type: string
         enumValues:
           - completed
@@ -662,7 +662,7 @@ endpoints:
         name: error_message
         description: 'This field is required when <code>status</code> is <code>failed</code>. Must not be greater than 1000 characters.'
         required: false
-        example: v
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -680,8 +680,8 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      status: completed
-      error_message: v
+      status: failed
+      error_message: b
     fileParameters: []
     responses: []
     responseFields: []

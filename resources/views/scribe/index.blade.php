@@ -293,6 +293,55 @@ la primera página. Con `?include=` lo que se pida (`all`, todo).</a>
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-ingesta-de-contenidos" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="ingesta-de-contenidos">
+                    <a href="#ingesta-de-contenidos">Ingesta de Contenidos</a>
+                </li>
+                                    <ul id="tocify-subheader-ingesta-de-contenidos" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-GETapi-v2-content-collections">
+                                <a href="#ingesta-de-contenidos-GETapi-v2-content-collections">Descubre las colecciones habilitadas, sus alias, el idioma soportado (`es`)
+y las plataformas disponibles para el parámetro obligatorio `platform`.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-POSTapi-v2-content-media">
+                                <a href="#ingesta-de-contenidos-POSTapi-v2-content-media">Sube una imagen segura o PDF, optimizando las imágenes convertibles a WebP sin EXIF
+con hasta 5 miniaturas y conservando GIF/PDF sin miniaturas WebP.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-GETapi-v2-content-media--file_id-">
+                                <a href="#ingesta-de-contenidos-GETapi-v2-content-media--file_id-">Consulta los metadatos, dimensiones y miniaturas de un archivo multimedia autorizado por `FilePolicy`.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-PATCHapi-v2-content-media--file_id-">
+                                <a href="#ingesta-de-contenidos-PATCHapi-v2-content-media--file_id-">Actualiza los textos accesibles (`alt` y/o `title`) de un archivo autorizado sin alterar el binario.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-POSTapi-v2-content-media--file_id--replace">
+                                <a href="#ingesta-de-contenidos-POSTapi-v2-content-media--file_id--replace">Sustituye los píxeles de una imagen convertible existente manteniendo exactamente su
+mismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PDF o GIF.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-DELETEapi-v2-content-media--file_id-">
+                                <a href="#ingesta-de-contenidos-DELETEapi-v2-content-media--file_id-">Elimina un archivo autorizado junto con sus miniaturas y ficheros físicos en disco.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-GETapi-v2-content--collection-">
+                                <a href="#ingesta-de-contenidos-GETapi-v2-content--collection-">Lista de forma paginada las entradas de la colección indicada para una plataforma
+obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-POSTapi-v2-content--collection-">
+                                <a href="#ingesta-de-contenidos-POSTapi-v2-content--collection-">Crea una nueva entrada en la colección y plataforma indicadas.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-GETapi-v2-content--collection---slug-">
+                                <a href="#ingesta-de-contenidos-GETapi-v2-content--collection---slug-">Consulta una entrada por colección, slug y plataforma obligatoria (incluyendo borradores e inactivas).</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-PUTapi-v2-content--collection---slug-">
+                                <a href="#ingesta-de-contenidos-PUTapi-v2-content--collection---slug-">Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial
+sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-PATCHapi-v2-content--collection---slug-">
+                                <a href="#ingesta-de-contenidos-PATCHapi-v2-content--collection---slug-">Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial
+sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="ingesta-de-contenidos-DELETEapi-v2-content--collection---slug-">
+                                <a href="#ingesta-de-contenidos-DELETEapi-v2-content--collection---slug-">Elimina lógicamente (`SoftDeletes`) la entrada indicada para la plataforma obligatoria.</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
             </div>
 
     <ul class="toc-footer" id="toc-footer">
@@ -302,7 +351,7 @@ la primera página. Con `?include=` lo que se pida (`all`, todo).</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: November 23, 2026</li>
+        <li>Last updated: December 7, 2026</li>
     </ul>
 </div>
 
@@ -631,10 +680,10 @@ añade <code>device:{id}</code>. No emite nunca el comodín ni la ability de ses
     --data "{
     \"device_id\": 16,
     \"abilities\": [
-        \"smartplant:read\"
+        \"energy:read\"
     ],
     \"name\": \"n\",
-    \"expires_at\": \"2052-12-16\"
+    \"expires_at\": \"2052-12-30\"
 }"
 </code></pre></div>
 
@@ -652,10 +701,10 @@ const headers = {
 let body = {
     "device_id": 16,
     "abilities": [
-        "smartplant:read"
+        "energy:read"
     ],
     "name": "n",
-    "expires_at": "2052-12-16"
+    "expires_at": "2052-12-30"
 };
 
 fetch(url, {
@@ -787,10 +836,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="expires_at"                data-endpoint="POSTapi-v2-auth-tokens-devices"
-               value="2052-12-16"
+               value="2052-12-30"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2052-12-16</code></p>
+<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2052-12-30</code></p>
         </div>
         </form>
 
@@ -6278,7 +6327,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"duration\": 22,
-    \"read_at\": \"2022-12-17\",
+    \"read_at\": \"2022-12-31\",
     \"energy\": []
 }"
 </code></pre></div>
@@ -6297,7 +6346,7 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "duration": 22,
-    "read_at": "2022-12-17",
+    "read_at": "2022-12-31",
     "energy": []
 };
 
@@ -6438,10 +6487,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="read_at"                data-endpoint="POSTapi-v2-energy-readings"
-               value="2022-12-17"
+               value="2022-12-31"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-11-23 12:29:21</code>. Example: <code>2022-12-17</code></p>
+<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-07 12:11:41</code>. Example: <code>2022-12-31</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>energy</code></b>&nbsp;&nbsp;
@@ -7693,8 +7742,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-11-23 11:29:21\",
-    \"end_at\": \"2052-12-16\",
+    \"start_at\": \"2026-12-07 11:11:41\",
+    \"end_at\": \"2052-12-30\",
     \"duration\": 39,
     \"pulsations\": 84,
     \"pulsations_special_keys\": 12,
@@ -7718,8 +7767,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-11-23 11:29:21",
-    "end_at": "2052-12-16",
+    "start_at": "2026-12-07 11:11:41",
+    "end_at": "2052-12-30",
     "duration": 39,
     "pulsations": 84,
     "pulsations_special_keys": 12,
@@ -7853,10 +7902,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2026-11-23 11:29:21"
+               value="2026-12-07 11:11:41"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-11-23 11:29:21</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-07 11:11:41</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -7865,10 +7914,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2052-12-16"
+               value="2052-12-30"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-16</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-30</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -7963,8 +8012,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-11-23 11:29:21\",
-    \"end_at\": \"2052-12-16\",
+    \"start_at\": \"2026-12-07 11:11:41\",
+    \"end_at\": \"2052-12-30\",
     \"duration\": 39,
     \"clicks_left\": 84,
     \"clicks_right\": 12,
@@ -7989,8 +8038,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-11-23 11:29:21",
-    "end_at": "2052-12-16",
+    "start_at": "2026-12-07 11:11:41",
+    "end_at": "2052-12-30",
     "duration": 39,
     "clicks_left": 84,
     "clicks_right": 12,
@@ -8125,10 +8174,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2026-11-23 11:29:21"
+               value="2026-12-07 11:11:41"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-11-23 11:29:21</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-07 11:11:41</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -8137,10 +8186,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2052-12-16"
+               value="2052-12-30"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-16</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-30</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -8204,7 +8253,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>clicks_average</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
+<small>number</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
@@ -8541,7 +8590,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"soil_humidity\": 15,
     \"soil_humidity_raw\": 8,
     \"full_water_tank\": false,
-    \"waterpump_enabled\": true,
+    \"waterpump_enabled\": false,
     \"vaporizer_enabled\": true
 }"
 </code></pre></div>
@@ -8567,7 +8616,7 @@ let body = {
     "soil_humidity": 15,
     "soil_humidity_raw": 8,
     "full_water_tank": false,
-    "waterpump_enabled": true,
+    "waterpump_enabled": false,
     "vaporizer_enabled": true
 };
 
@@ -8816,7 +8865,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>vaporizer_enabled</code></b>&nbsp;&nbsp;
@@ -8861,9 +8910,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"sensors\": [
-        \"pressure\"
+        \"lightning\"
     ],
-    \"location_type\": \"indoor\"
+    \"location_type\": \"outdoor\"
 }"
 </code></pre></div>
 
@@ -8880,9 +8929,9 @@ const headers = {
 
 let body = {
     "sensors": [
-        "pressure"
+        "lightning"
     ],
-    "location_type": "indoor"
+    "location_type": "outdoor"
 };
 
 fetch(url, {
@@ -9015,10 +9064,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="location_type"                data-endpoint="GETapi-v2-weather-stations"
-               value="indoor"
+               value="outdoor"
                data-component="body">
     <br>
-<p>Example: <code>indoor</code></p>
+<p>Example: <code>outdoor</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>indoor</code></li> <li><code>outdoor</code></li></ul>
         </div>
@@ -9042,7 +9091,7 @@ Must be one of:
     --header "Accept: application/json" \
     --data "{
     \"sensors\": [
-        \"pressure\"
+        \"wind\"
     ]
 }"
 </code></pre></div>
@@ -9060,7 +9109,7 @@ const headers = {
 
 let body = {
     "sensors": [
-        "pressure"
+        "wind"
     ]
 };
 
@@ -11734,7 +11783,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"format\": \"architecto\",
     \"note\": \"n\",
     \"priority\": -100,
-    \"is_favorite\": false
+    \"is_favorite\": true
 }"
 </code></pre></div>
 
@@ -11754,7 +11803,7 @@ let body = {
     "format": "architecto",
     "note": "n",
     "priority": -100,
-    "is_favorite": false
+    "is_favorite": true
 };
 
 fetch(url, {
@@ -11922,7 +11971,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -12088,7 +12137,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"is_favorite\": true
+    \"is_favorite\": false
 }"
 </code></pre></div>
 
@@ -12104,7 +12153,7 @@ const headers = {
 };
 
 let body = {
-    "is_favorite": true
+    "is_favorite": false
 };
 
 fetch(url, {
@@ -12222,7 +12271,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
         </form>
 
@@ -12506,8 +12555,8 @@ de la ejecución del ticket.</p>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"status\": \"completed\",
-    \"error_message\": \"v\"
+    \"status\": \"failed\",
+    \"error_message\": \"b\"
 }"
 </code></pre></div>
 
@@ -12523,8 +12572,8 @@ const headers = {
 };
 
 let body = {
-    "status": "completed",
-    "error_message": "v"
+    "status": "failed",
+    "error_message": "b"
 };
 
 fetch(url, {
@@ -12629,10 +12678,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PATCHapi-v2-printers-jobs--job_id--status"
-               value="completed"
+               value="failed"
                data-component="body">
     <br>
-<p>Example: <code>completed</code></p>
+<p>Example: <code>failed</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>completed</code></li> <li><code>failed</code></li> <li><code>out_of_paper</code></li></ul>
         </div>
@@ -12643,10 +12692,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="error_message"                data-endpoint="PATCHapi-v2-printers-jobs--job_id--status"
-               value="v"
+               value="b"
                data-component="body">
     <br>
-<p>This field is required when <code>status</code> is <code>failed</code>. Must not be greater than 1000 characters. Example: <code>v</code></p>
+<p>This field is required when <code>status</code> is <code>failed</code>. Must not be greater than 1000 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>hardware_device_info</code></b>&nbsp;&nbsp;
@@ -12818,6 +12867,4594 @@ Must be one of:
                data-component="body">
     <br>
 
+        </div>
+        </form>
+
+                <h1 id="ingesta-de-contenidos">Ingesta de Contenidos</h1>
+
+    
+
+                                <h2 id="ingesta-de-contenidos-GETapi-v2-content-collections">Descubre las colecciones habilitadas, sus alias, el idioma soportado (`es`)
+y las plataformas disponibles para el parámetro obligatorio `platform`.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-content-collections">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/content/collections" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/collections"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-content-collections">
+            <blockquote>
+            <p>Example response (200, Colecciones y plataformas activas):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Operaci&oacute;n exitosa&quot;,
+    &quot;data&quot;: {
+        &quot;collections&quot;: [
+            {
+                &quot;key&quot;: &quot;blog&quot;,
+                &quot;label&quot;: &quot;Blog / Art&iacute;culos&quot;,
+                &quot;type_slug&quot;: &quot;blog&quot;,
+                &quot;aliases&quot;: [
+                    &quot;posts&quot;
+                ],
+                &quot;content_format&quot;: &quot;markdown&quot;,
+                &quot;supports_translations&quot;: false,
+                &quot;available_locales&quot;: [
+                    &quot;es&quot;
+                ],
+                &quot;requires_platform&quot;: true
+            }
+        ],
+        &quot;platforms&quot;: [
+            {
+                &quot;slug&quot;: &quot;portfolio&quot;,
+                &quot;name&quot;: &quot;Portfolio&quot;
+            }
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-content-collections" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-content-collections"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-content-collections"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-content-collections" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-content-collections">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-content-collections" data-method="GET"
+      data-path="api/v2/content/collections"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-content-collections', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-content-collections"
+                    onclick="tryItOut('GETapi-v2-content-collections');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-content-collections"
+                    onclick="cancelTryOut('GETapi-v2-content-collections');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-content-collections"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/content/collections</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v2-content-collections"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-content-collections"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-content-collections"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="ingesta-de-contenidos-POSTapi-v2-content-media">Sube una imagen segura o PDF, optimizando las imágenes convertibles a WebP sin EXIF
+con hasta 5 miniaturas y conservando GIF/PDF sin miniaturas WebP.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v2-content-media">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "https://api.raupulus.dev/api/v2/content/media" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: multipart/form-data" \
+    --header "Accept: application/json" \
+    --form "module=content"\
+    --form "alt=Diagrama de antena LoRa"\
+    --form "title=Esquema RF 868 MHz"\
+    --form "is_private="\
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php1vmsl5np5l1j5eOpbvW" </code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/media"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "multipart/form-data",
+    "Accept": "application/json",
+};
+
+const body = new FormData();
+body.append('module', 'content');
+body.append('alt', 'Diagrama de antena LoRa');
+body.append('title', 'Esquema RF 868 MHz');
+body.append('is_private', '');
+body.append('file', document.querySelector('input[name="file"]').files[0]);
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v2-content-media">
+            <blockquote>
+            <p>Example response (201, Archivo multimedia subido):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Archivo multimedia subido correctamente.&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 42,
+        &quot;module&quot;: &quot;content&quot;,
+        &quot;name&quot;: &quot;portada.webp&quot;,
+        &quot;original_name&quot;: &quot;portada.png&quot;,
+        &quot;mime_type&quot;: &quot;image/webp&quot;,
+        &quot;is_image&quot;: true,
+        &quot;extension&quot;: &quot;webp&quot;,
+        &quot;size&quot;: 48210,
+        &quot;width&quot;: 1280,
+        &quot;height&quot;: 720,
+        &quot;alt&quot;: &quot;Portada del art&iacute;culo&quot;,
+        &quot;title&quot;: &quot;Portada principal&quot;,
+        &quot;is_private&quot;: false,
+        &quot;url&quot;: &quot;https://api.raupulus.dev/file/get/content/42/portada.webp&quot;,
+        &quot;download_url&quot;: &quot;https://api.raupulus.dev/file/download/content/42/portada.webp&quot;,
+        &quot;thumbnails&quot;: {
+            &quot;micro&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp&quot;,
+            &quot;small&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp&quot;,
+            &quot;medium&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp&quot;,
+            &quot;normal&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp&quot;,
+            &quot;large&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp&quot;
+        },
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Archivo inválido o límites excedidos):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;El archivo enviado no tiene un formato seguro permitido o excede los l&iacute;mites admitidos.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-v2-content-media" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v2-content-media"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v2-content-media"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v2-content-media" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v2-content-media">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v2-content-media" data-method="POST"
+      data-path="api/v2/content/media"
+      data-authed="1"
+      data-hasfiles="1"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v2-content-media', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v2-content-media"
+                    onclick="tryItOut('POSTapi-v2-content-media');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v2-content-media"
+                    onclick="cancelTryOut('POSTapi-v2-content-media');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v2-content-media"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v2/content/media</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v2-content-media"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v2-content-media"
+               value="multipart/form-data"
+               data-component="header">
+    <br>
+<p>Example: <code>multipart/form-data</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v2-content-media"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>file</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="file" style="display: none"
+                              name="file"                data-endpoint="POSTapi-v2-content-media"
+               value=""
+               data-component="body">
+    <br>
+<p>Archivo binario (<code>multipart/form-data</code>, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php1vmsl5np5l1j5eOpbvW</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>module</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="module"                data-endpoint="POSTapi-v2-content-media"
+               value="content"
+               data-component="body">
+    <br>
+<p>Subcarpeta lógica de destino en <code>files</code> (<code>[a-z0-9_-]+</code>, máx. 64 caracteres). Por defecto <code>content</code>. Must match the regex /^[a-z0-9_-]+$/. Must not be greater than 64 characters. Example: <code>content</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>alt</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="alt"                data-endpoint="POSTapi-v2-content-media"
+               value="Diagrama de antena LoRa"
+               data-component="body">
+    <br>
+<p>Texto alternativo accesible de la imagen (máx. 511 caracteres; <code>null</code> se guarda como cadena vacía <code>""</code>). Must not be greater than 511 characters. Example: <code>Diagrama de antena LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="POSTapi-v2-content-media"
+               value="Esquema RF 868 MHz"
+               data-component="body">
+    <br>
+<p>Título descriptivo opcional del archivo (máx. 511 caracteres; <code>null</code> se guarda como cadena vacía <code>""</code>). Must not be greater than 511 characters. Example: <code>Esquema RF 868 MHz</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_private</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-v2-content-media" style="display: none">
+            <input type="radio" name="is_private"
+                   value="true"
+                   data-endpoint="POSTapi-v2-content-media"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v2-content-media" style="display: none">
+            <input type="radio" name="is_private"
+                   value="false"
+                   data-endpoint="POSTapi-v2-content-media"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Si es <code>true</code>, almacena el archivo en el espacio privado protegido por <code>FilePolicy</code>. Acepta <code>"true"</code>, <code>"false"</code>, <code>"1"</code>, <code>"0"</code>. Por defecto <code>false</code>. Example: <code>false</code></p>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-GETapi-v2-content-media--file_id-">Consulta los metadatos, dimensiones y miniaturas de un archivo multimedia autorizado por `FilePolicy`.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-content-media--file_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/content/media/2" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/media/2"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-content-media--file_id-">
+            <blockquote>
+            <p>Example response (200, Detalle del archivo):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Operaci&oacute;n exitosa&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 42,
+        &quot;module&quot;: &quot;content&quot;,
+        &quot;name&quot;: &quot;portada.webp&quot;,
+        &quot;original_name&quot;: &quot;portada.png&quot;,
+        &quot;mime_type&quot;: &quot;image/webp&quot;,
+        &quot;is_image&quot;: true,
+        &quot;extension&quot;: &quot;webp&quot;,
+        &quot;size&quot;: 48210,
+        &quot;width&quot;: 1280,
+        &quot;height&quot;: 720,
+        &quot;alt&quot;: &quot;Portada del art&iacute;culo&quot;,
+        &quot;title&quot;: &quot;Portada principal&quot;,
+        &quot;is_private&quot;: false,
+        &quot;url&quot;: &quot;https://api.raupulus.dev/file/get/content/42/portada.webp&quot;,
+        &quot;download_url&quot;: &quot;https://api.raupulus.dev/file/download/content/42/portada.webp&quot;,
+        &quot;thumbnails&quot;: {
+            &quot;micro&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp&quot;,
+            &quot;small&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp&quot;,
+            &quot;medium&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp&quot;,
+            &quot;normal&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp&quot;,
+            &quot;large&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp&quot;
+        },
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre el archivo privado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Archivo no encontrado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Recurso no encontrado&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-content-media--file_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-content-media--file_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-content-media--file_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-content-media--file_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-content-media--file_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-content-media--file_id-" data-method="GET"
+      data-path="api/v2/content/media/{file_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-content-media--file_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-content-media--file_id-"
+                    onclick="tryItOut('GETapi-v2-content-media--file_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-content-media--file_id-"
+                    onclick="cancelTryOut('GETapi-v2-content-media--file_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-content-media--file_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/content/media/{file_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v2-content-media--file_id-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file_id"                data-endpoint="GETapi-v2-content-media--file_id-"
+               value="2"
+               data-component="url">
+    <br>
+<p>The ID of the file. Example: <code>2</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file"                data-endpoint="GETapi-v2-content-media--file_id-"
+               value="42"
+               data-component="url">
+    <br>
+<p>Identificador del archivo en <code>files</code>. Example: <code>42</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="ingesta-de-contenidos-PATCHapi-v2-content-media--file_id-">Actualiza los textos accesibles (`alt` y/o `title`) de un archivo autorizado sin alterar el binario.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Si llega <code>null</code>, se almacena como cadena vacía <code>""</code>.</p>
+
+<span id="example-requests-PATCHapi-v2-content-media--file_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "https://api.raupulus.dev/api/v2/content/media/2" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"alt\": \"Esquema de antena exterior actualizado\",
+    \"title\": \"Antena exterior 868 MHz\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/media/2"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "alt": "Esquema de antena exterior actualizado",
+    "title": "Antena exterior 868 MHz"
+};
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-v2-content-media--file_id-">
+            <blockquote>
+            <p>Example response (200, Metadatos actualizados):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Metadatos del archivo actualizados correctamente.&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 42,
+        &quot;module&quot;: &quot;content&quot;,
+        &quot;name&quot;: &quot;portada.webp&quot;,
+        &quot;original_name&quot;: &quot;portada.png&quot;,
+        &quot;mime_type&quot;: &quot;image/webp&quot;,
+        &quot;is_image&quot;: true,
+        &quot;extension&quot;: &quot;webp&quot;,
+        &quot;size&quot;: 48210,
+        &quot;width&quot;: 1280,
+        &quot;height&quot;: 720,
+        &quot;alt&quot;: &quot;Nuevo texto alternativo&quot;,
+        &quot;title&quot;: &quot;Nuevo t&iacute;tulo&quot;,
+        &quot;is_private&quot;: false,
+        &quot;url&quot;: &quot;https://api.raupulus.dev/file/get/content/42/portada.webp&quot;,
+        &quot;download_url&quot;: &quot;https://api.raupulus.dev/file/download/content/42/portada.webp&quot;,
+        &quot;thumbnails&quot;: {
+            &quot;micro&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp&quot;,
+            &quot;small&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp&quot;,
+            &quot;medium&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp&quot;,
+            &quot;normal&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp&quot;,
+            &quot;large&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp&quot;
+        },
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:05:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre el archivo):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PATCHapi-v2-content-media--file_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-v2-content-media--file_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-v2-content-media--file_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-v2-content-media--file_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-v2-content-media--file_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-v2-content-media--file_id-" data-method="PATCH"
+      data-path="api/v2/content/media/{file_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v2-content-media--file_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-v2-content-media--file_id-"
+                    onclick="tryItOut('PATCHapi-v2-content-media--file_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-v2-content-media--file_id-"
+                    onclick="cancelTryOut('PATCHapi-v2-content-media--file_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-v2-content-media--file_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/v2/content/media/{file_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file_id"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="2"
+               data-component="url">
+    <br>
+<p>The ID of the file. Example: <code>2</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="42"
+               data-component="url">
+    <br>
+<p>Identificador del archivo en <code>files</code>. Example: <code>42</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>alt</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="alt"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="Esquema de antena exterior actualizado"
+               data-component="body">
+    <br>
+<p>Nuevo texto alternativo accesible del archivo (máx. 511 caracteres; <code>null</code> se guarda como <code>""</code>). Must not be greater than 511 characters. Example: <code>Esquema de antena exterior actualizado</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="PATCHapi-v2-content-media--file_id-"
+               value="Antena exterior 868 MHz"
+               data-component="body">
+    <br>
+<p>Nuevo título descriptivo del archivo (máx. 511 caracteres; <code>null</code> se guarda como <code>""</code>). Must not be greater than 511 characters. Example: <code>Antena exterior 868 MHz</code></p>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-POSTapi-v2-content-media--file_id--replace">Sustituye los píxeles de una imagen convertible existente manteniendo exactamente su
+mismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PDF o GIF.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-POSTapi-v2-content-media--file_id--replace">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "https://api.raupulus.dev/api/v2/content/media/2/replace" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: multipart/form-data" \
+    --header "Accept: application/json" \
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpc9h44pg2l8en2YjBfRf" </code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/media/2/replace"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "multipart/form-data",
+    "Accept": "application/json",
+};
+
+const body = new FormData();
+body.append('file', document.querySelector('input[name="file"]').files[0]);
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v2-content-media--file_id--replace">
+            <blockquote>
+            <p>Example response (200, Imagen reemplazada in-place):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Imagen reemplazada correctamente manteniendo su identificador.&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 42,
+        &quot;module&quot;: &quot;content&quot;,
+        &quot;name&quot;: &quot;portada.webp&quot;,
+        &quot;original_name&quot;: &quot;portada-v2.png&quot;,
+        &quot;mime_type&quot;: &quot;image/webp&quot;,
+        &quot;is_image&quot;: true,
+        &quot;extension&quot;: &quot;webp&quot;,
+        &quot;size&quot;: 51200,
+        &quot;width&quot;: 1600,
+        &quot;height&quot;: 900,
+        &quot;alt&quot;: &quot;Portada del art&iacute;culo&quot;,
+        &quot;title&quot;: &quot;Portada principal&quot;,
+        &quot;is_private&quot;: false,
+        &quot;url&quot;: &quot;https://api.raupulus.dev/file/get/content/42/portada.webp&quot;,
+        &quot;download_url&quot;: &quot;https://api.raupulus.dev/file/download/content/42/portada.webp&quot;,
+        &quot;thumbnails&quot;: {
+            &quot;micro&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp&quot;,
+            &quot;small&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp&quot;,
+            &quot;medium&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp&quot;,
+            &quot;normal&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp&quot;,
+            &quot;large&quot;: &quot;https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp&quot;
+        },
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:10:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre el archivo):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Archivo destino no convertible (PDF/GIF) o imagen inválida):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;El archivo enviado no tiene un formato seguro permitido o excede los l&iacute;mites admitidos.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-v2-content-media--file_id--replace" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v2-content-media--file_id--replace"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v2-content-media--file_id--replace"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v2-content-media--file_id--replace" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v2-content-media--file_id--replace">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v2-content-media--file_id--replace" data-method="POST"
+      data-path="api/v2/content/media/{file_id}/replace"
+      data-authed="1"
+      data-hasfiles="1"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v2-content-media--file_id--replace', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v2-content-media--file_id--replace"
+                    onclick="tryItOut('POSTapi-v2-content-media--file_id--replace');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v2-content-media--file_id--replace"
+                    onclick="cancelTryOut('POSTapi-v2-content-media--file_id--replace');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v2-content-media--file_id--replace"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v2/content/media/{file_id}/replace</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value="multipart/form-data"
+               data-component="header">
+    <br>
+<p>Example: <code>multipart/form-data</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file_id"                data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value="2"
+               data-component="url">
+    <br>
+<p>The ID of the file. Example: <code>2</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file"                data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value="42"
+               data-component="url">
+    <br>
+<p>Identificador de la imagen a reemplazar. Example: <code>42</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>file</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="file" style="display: none"
+                              name="file"                data-endpoint="POSTapi-v2-content-media--file_id--replace"
+               value=""
+               data-component="body">
+    <br>
+<p>Nueva imagen binaria (<code>multipart/form-data</code>, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo <code>id</code> y URLs. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpc9h44pg2l8en2YjBfRf</code></p>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-DELETEapi-v2-content-media--file_id-">Elimina un archivo autorizado junto con sus miniaturas y ficheros físicos en disco.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-DELETEapi-v2-content-media--file_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "https://api.raupulus.dev/api/v2/content/media/2" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/media/2"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-v2-content-media--file_id-">
+            <blockquote>
+            <p>Example response (204, Archivo eliminado):</p>
+        </blockquote>
+                <pre>
+<code>Empty response</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre el archivo):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-v2-content-media--file_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-v2-content-media--file_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-v2-content-media--file_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-v2-content-media--file_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-v2-content-media--file_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-v2-content-media--file_id-" data-method="DELETE"
+      data-path="api/v2/content/media/{file_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v2-content-media--file_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-v2-content-media--file_id-"
+                    onclick="tryItOut('DELETEapi-v2-content-media--file_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-v2-content-media--file_id-"
+                    onclick="cancelTryOut('DELETEapi-v2-content-media--file_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-v2-content-media--file_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/v2/content/media/{file_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v2-content-media--file_id-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-v2-content-media--file_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file_id"                data-endpoint="DELETEapi-v2-content-media--file_id-"
+               value="2"
+               data-component="url">
+    <br>
+<p>The ID of the file. Example: <code>2</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>file</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="file"                data-endpoint="DELETEapi-v2-content-media--file_id-"
+               value="42"
+               data-component="url">
+    <br>
+<p>Identificador del archivo a eliminar. Example: <code>42</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="ingesta-de-contenidos-GETapi-v2-content--collection-">Lista de forma paginada las entradas de la colección indicada para una plataforma
+obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-content--collection-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/content/blog?platform=portfolio&amp;per_page=25&amp;status=draft&amp;locale=es&amp;updated_since=2026-12-01T00%3A00%3A00Z&amp;q=lora" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"b\",
+    \"per_page\": 22,
+    \"status\": \"architecto\",
+    \"locale\": \"sr_BA\",
+    \"updated_since\": \"2026-12-07T11:11:41\",
+    \"q\": \"n\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog"
+);
+
+const params = {
+    "platform": "portfolio",
+    "per_page": "25",
+    "status": "draft",
+    "locale": "es",
+    "updated_since": "2026-12-01T00:00:00Z",
+    "q": "lora",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "b",
+    "per_page": 22,
+    "status": "architecto",
+    "locale": "sr_BA",
+    "updated_since": "2026-12-07T11:11:41",
+    "q": "n"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-content--collection-">
+            <blockquote>
+            <p>Example response (200, Listado paginado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Operaci&oacute;n exitosa&quot;,
+    &quot;data&quot;: [
+        {
+            &quot;collection&quot;: &quot;blog&quot;,
+            &quot;platform&quot;: {
+                &quot;id&quot;: 1,
+                &quot;slug&quot;: &quot;portfolio&quot;,
+                &quot;name&quot;: &quot;Portfolio&quot;
+            },
+            &quot;id&quot;: 10,
+            &quot;slug&quot;: &quot;guia-antenas-lora&quot;,
+            &quot;type&quot;: &quot;blog&quot;,
+            &quot;locale&quot;: &quot;es&quot;,
+            &quot;available_locales&quot;: [
+                &quot;es&quot;
+            ],
+            &quot;title&quot;: &quot;Gu&iacute;a pr&aacute;ctica de antenas LoRa&quot;,
+            &quot;status&quot;: &quot;draft&quot;,
+            &quot;is_active&quot;: true,
+            &quot;featured&quot;: false,
+            &quot;is_obsolete&quot;: false,
+            &quot;public_url&quot;: &quot;https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora&quot;,
+            &quot;scheduled_at&quot;: null,
+            &quot;published_at&quot;: null,
+            &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+            &quot;updated_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;
+        }
+    ],
+    &quot;meta&quot;: {
+        &quot;total&quot;: 1,
+        &quot;per_page&quot;: 25,
+        &quot;current_page&quot;: 1,
+        &quot;last_page&quot;: 1,
+        &quot;from&quot;: 1,
+        &quot;to&quot;: 1
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Colección no registrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;La colecci&oacute;n solicitada no est&aacute; registrada en esta instancia.&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Falta platform o filtros inválidos):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;platform&quot;: [
+            &quot;El par&aacute;metro platform es obligatorio.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-content--collection-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-content--collection-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-content--collection-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-content--collection-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-content--collection-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-content--collection-" data-method="GET"
+      data-path="api/v2/content/{collection}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-content--collection-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-content--collection-"
+                    onclick="tryItOut('GETapi-v2-content--collection-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-content--collection-"
+                    onclick="cancelTryOut('GETapi-v2-content--collection-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-content--collection-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/content/{collection}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v2-content--collection-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-content--collection-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-content--collection-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="GETapi-v2-content--collection-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products). Example: <code>blog</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="GETapi-v2-content--collection-"
+               value="portfolio"
+               data-component="query">
+    <br>
+<p>Slug de la plataforma destino (sin valor por defecto). Example: <code>portfolio</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-v2-content--collection-"
+               value="25"
+               data-component="query">
+    <br>
+<p>Elementos por página (1 a 100, por defecto 25). Example: <code>25</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="GETapi-v2-content--collection-"
+               value="draft"
+               data-component="query">
+    <br>
+<p>Filtrar por estado (<code>draft</code>, <code>programmed</code>, <code>scheduled</code>, <code>published</code>, <code>not-published</code>, <code>copyright-protected</code>, <code>to-remove</code>). Example: <code>draft</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="GETapi-v2-content--collection-"
+               value="es"
+               data-component="query">
+    <br>
+<p>Idioma (<code>es</code>). Example: <code>es</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>updated_since</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="updated_since"                data-endpoint="GETapi-v2-content--collection-"
+               value="2026-12-01T00:00:00Z"
+               data-component="query">
+    <br>
+<p>Fecha ISO 8601 mínima de <code>updated_at</code> (normalizada a UTC). Example: <code>2026-12-01T00:00:00Z</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>q</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="q"                data-endpoint="GETapi-v2-content--collection-"
+               value="lora"
+               data-component="query">
+    <br>
+<p>Búsqueda parcial por slug o título. Example: <code>lora</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="GETapi-v2-content--collection-"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-v2-content--collection-"
+               value="22"
+               data-component="body">
+    <br>
+<p>Must be at least 1. Must not be greater than 100. Example: <code>22</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="GETapi-v2-content--collection-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="GETapi-v2-content--collection-"
+               value="sr_BA"
+               data-component="body">
+    <br>
+<p>Example: <code>sr_BA</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>updated_since</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="updated_since"                data-endpoint="GETapi-v2-content--collection-"
+               value="2026-12-07T11:11:41"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2026-12-07T11:11:41</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>q</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="q"                data-endpoint="GETapi-v2-content--collection-"
+               value="n"
+               data-component="body">
+    <br>
+<p>Must not be greater than 120 characters. Example: <code>n</code></p>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-POSTapi-v2-content--collection-">Crea una nueva entrada en la colección y plataforma indicadas.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+<p>Devuelve <code>409 Conflict</code> si el slug ya existe en esa plataforma (incluso en papelera).</p>
+
+<span id="example-requests-POSTapi-v2-content--collection-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "https://api.raupulus.dev/api/v2/content/blog" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"portfolio\",
+    \"locale\": \"es\",
+    \"slug\": \"guia-antenas-lora\",
+    \"title\": \"Guía práctica de antenas LoRa\",
+    \"status\": \"draft\",
+    \"is_active\": true,
+    \"featured\": false,
+    \"description\": \"Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.\",
+    \"content\": \"## Introducción\\n\\nContenido en **Markdown** nativo.\",
+    \"category\": \"Electrónica\",
+    \"subcategory\": \"Radiofrecuencia\",
+    \"categories\": [
+        \"Hardware\"
+    ],
+    \"tag\": \"LoRa\",
+    \"tags\": [
+        \"Programación\"
+    ],
+    \"cover_file_id\": 41,
+    \"inline_file_ids\": [
+        42
+    ],
+    \"gallery\": [
+        {
+            \"file_id\": 43,
+            \"caption\": \"Mástil en azotea despejada\",
+            \"position\": 0
+        }
+    ],
+    \"youtube_url\": \"https:\\/\\/www.youtube.com\\/watch?v=dQw4w9WgXcQ\",
+    \"seo\": {
+        \"title\": \"Guía de antenas LoRa\",
+        \"description\": \"Cómo elegir antenas y calcular ganancia en redes LoRa.\",
+        \"keywords\": \"lora, antenas, dbi\"
+    },
+    \"published_at\": \"2026-12-07T10:00:00+01:00\",
+    \"created_at\": \"2026-12-01T09:00:00+01:00\",
+    \"updated_at\": \"2026-12-07T10:00:00+01:00\",
+    \"extra\": {
+        \"technologies\": [
+            \"Laravel\",
+            \"ESP32\"
+        ],
+        \"is_obsolete\": false,
+        \"visibility\": {
+            \"home\": true,
+            \"search\": true
+        },
+        \"comments\": {
+            \"enabled\": true,
+            \"anonymous\": false
+        },
+        \"seo\": {
+            \"image_id\": 16
+        }
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "portfolio",
+    "locale": "es",
+    "slug": "guia-antenas-lora",
+    "title": "Guía práctica de antenas LoRa",
+    "status": "draft",
+    "is_active": true,
+    "featured": false,
+    "description": "Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.",
+    "content": "## Introducción\n\nContenido en **Markdown** nativo.",
+    "category": "Electrónica",
+    "subcategory": "Radiofrecuencia",
+    "categories": [
+        "Hardware"
+    ],
+    "tag": "LoRa",
+    "tags": [
+        "Programación"
+    ],
+    "cover_file_id": 41,
+    "inline_file_ids": [
+        42
+    ],
+    "gallery": [
+        {
+            "file_id": 43,
+            "caption": "Mástil en azotea despejada",
+            "position": 0
+        }
+    ],
+    "youtube_url": "https:\/\/www.youtube.com\/watch?v=dQw4w9WgXcQ",
+    "seo": {
+        "title": "Guía de antenas LoRa",
+        "description": "Cómo elegir antenas y calcular ganancia en redes LoRa.",
+        "keywords": "lora, antenas, dbi"
+    },
+    "published_at": "2026-12-07T10:00:00+01:00",
+    "created_at": "2026-12-01T09:00:00+01:00",
+    "updated_at": "2026-12-07T10:00:00+01:00",
+    "extra": {
+        "technologies": [
+            "Laravel",
+            "ESP32"
+        ],
+        "is_obsolete": false,
+        "visibility": {
+            "home": true,
+            "search": true
+        },
+        "comments": {
+            "enabled": true,
+            "anonymous": false
+        },
+        "seo": {
+            "image_id": 16
+        }
+    }
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-v2-content--collection-">
+            <blockquote>
+            <p>Example response (201, Contenido creado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Contenido creado correctamente.&quot;,
+    &quot;data&quot;: {
+        &quot;collection&quot;: &quot;blog&quot;,
+        &quot;platform&quot;: {
+            &quot;id&quot;: 1,
+            &quot;slug&quot;: &quot;portfolio&quot;,
+            &quot;name&quot;: &quot;Portfolio&quot;
+        },
+        &quot;id&quot;: 10,
+        &quot;slug&quot;: &quot;guia-antenas-lora&quot;,
+        &quot;type&quot;: &quot;blog&quot;,
+        &quot;locale&quot;: &quot;es&quot;,
+        &quot;available_locales&quot;: [
+            &quot;es&quot;
+        ],
+        &quot;title&quot;: &quot;Gu&iacute;a pr&aacute;ctica de antenas LoRa&quot;,
+        &quot;description&quot;: &quot;Resumen conciso.&quot;,
+        &quot;content&quot;: &quot;## Introducci&oacute;n\n\nContenido en **Markdown**.&quot;,
+        &quot;status&quot;: &quot;draft&quot;,
+        &quot;is_active&quot;: true,
+        &quot;featured&quot;: false,
+        &quot;is_obsolete&quot;: false,
+        &quot;public_url&quot;: &quot;https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora&quot;,
+        &quot;youtube_url&quot;: null,
+        &quot;youtube_embed_url&quot;: null,
+        &quot;cover&quot;: null,
+        &quot;gallery&quot;: [],
+        &quot;inline_files&quot;: [],
+        &quot;categories&quot;: [],
+        &quot;tags&quot;: [],
+        &quot;technologies&quot;: [],
+        &quot;seo&quot;: {
+            &quot;title&quot;: &quot;Gu&iacute;a pr&aacute;ctica de antenas LoRa&quot;,
+            &quot;description&quot;: &quot;Resumen conciso.&quot;,
+            &quot;keywords&quot;: null,
+            &quot;image_id&quot;: null,
+            &quot;image_alt&quot;: null,
+            &quot;distribution&quot;: &quot;global&quot;,
+            &quot;revisit_after&quot;: &quot;7 days&quot;,
+            &quot;robots&quot;: &quot;index, follow&quot;,
+            &quot;og_type&quot;: &quot;website&quot;,
+            &quot;twitter_card&quot;: &quot;summary&quot;,
+            &quot;twitter_creator&quot;: null
+        },
+        &quot;metadata&quot;: {
+            &quot;web&quot;: null,
+            &quot;telegram_channel&quot;: null,
+            &quot;youtube_channel&quot;: null,
+            &quot;youtube_video&quot;: null,
+            &quot;youtube_video_id&quot;: null,
+            &quot;gitlab&quot;: null,
+            &quot;github&quot;: null,
+            &quot;mastodon&quot;: null,
+            &quot;twitter&quot;: null
+        },
+        &quot;visibility&quot;: {
+            &quot;home&quot;: false,
+            &quot;menu&quot;: false,
+            &quot;footer&quot;: false,
+            &quot;sidebar&quot;: false,
+            &quot;search&quot;: true,
+            &quot;archive&quot;: false,
+            &quot;rss&quot;: false,
+            &quot;sitemap&quot;: false,
+            &quot;sitemap_news&quot;: false
+        },
+        &quot;comments&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;anonymous&quot;: false
+        },
+        &quot;scheduled_at&quot;: null,
+        &quot;published_at&quot;: null,
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (409, Slug duplicado en la plataforma):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Ya existe un contenido con ese slug en la plataforma indicada.&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Datos inválidos):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;platform&quot;: [
+            &quot;El par&aacute;metro platform es obligatorio.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-v2-content--collection-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-v2-content--collection-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-v2-content--collection-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-v2-content--collection-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-v2-content--collection-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-v2-content--collection-" data-method="POST"
+      data-path="api/v2/content/{collection}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v2-content--collection-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-v2-content--collection-"
+                    onclick="tryItOut('POSTapi-v2-content--collection-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-v2-content--collection-"
+                    onclick="cancelTryOut('POSTapi-v2-content--collection-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-v2-content--collection-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/v2/content/{collection}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v2-content--collection-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-v2-content--collection-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-v2-content--collection-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="POSTapi-v2-content--collection-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias. Example: <code>blog</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="POSTapi-v2-content--collection-"
+               value="portfolio"
+               data-component="body">
+    <br>
+<p>Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar <code>GET /api/v2/content/collections</code>). Must not be greater than 255 characters. Example: <code>portfolio</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="POSTapi-v2-content--collection-"
+               value="es"
+               data-component="body">
+    <br>
+<p>Idioma del contenido (instancia monolingüe; solo acepta <code>es</code> o <code>null</code>). Example: <code>es</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>es</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="POSTapi-v2-content--collection-"
+               value="guia-antenas-lora"
+               data-component="body">
+    <br>
+<p>Identificador URL único por plataforma en kebab-case (obligatorio en POST; no admite slugs reservados como <code>highlights</code>). Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters. Example: <code>guia-antenas-lora</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Guía práctica de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título de la entrada (máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Guía práctica de antenas LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-v2-content--collection-"
+               value="draft"
+               data-component="body">
+    <br>
+<p>Estado de publicación (<code>draft</code>, <code>programmed</code>, <code>scheduled</code>, <code>published</code>, <code>not-published</code>, <code>copyright-protected</code>, <code>to-remove</code>). Por defecto <code>draft</code> al crear; nunca se degrada si llega <code>null</code> en PATCH. Un contenido publicado no puede retroceder a otro estado. Example: <code>draft</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>draft</code></li> <li><code>programmed</code></li> <li><code>scheduled</code></li> <li><code>published</code></li> <li><code>not-published</code></li> <li><code>copyright-protected</code></li> <li><code>to-remove</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-v2-content--collection-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="POSTapi-v2-content--collection-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v2-content--collection-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="POSTapi-v2-content--collection-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Indica si el contenido está activo. Un contenido se sirve públicamente cuando <code>status = published</code> e <code>is_active = true</code>. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>featured</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="POSTapi-v2-content--collection-" style="display: none">
+            <input type="radio" name="featured"
+                   value="true"
+                   data-endpoint="POSTapi-v2-content--collection-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="POSTapi-v2-content--collection-" style="display: none">
+            <input type="radio" name="featured"
+                   value="false"
+                   data-endpoint="POSTapi-v2-content--collection-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Marca si el contenido es destacado (<code>is_featured</code>). Por defecto <code>false</code>. Example: <code>false</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM."
+               data-component="body">
+    <br>
+<p>Extracto o resumen editorial (<code>contents.excerpt</code>, máx. 1023 caracteres). Must not be greater than 1023 characters. Example: <code>Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>content</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="content"                data-endpoint="POSTapi-v2-content--collection-"
+               value="## Introducción
+
+Contenido en **Markdown** nativo."
+               data-component="body">
+    <br>
+<p>Cuerpo principal en Markdown nativo (saneado obligatoriamente contra XSS). Example: `## Introducción</p>
+<p>Contenido en <strong>Markdown</strong> nativo.`</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>category</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="category"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Electrónica"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la categoría principal (<code>is_main = true</code>). Must not be greater than 100 characters. Example: <code>Electrónica</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>subcategory</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="subcategory"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Radiofrecuencia"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la subcategoría secundaria (se crea como hija de <code>category</code> si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters. Example: <code>Radiofrecuencia</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>categories</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="categories[0]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="categories[1]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tag</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tag"                data-endpoint="POSTapi-v2-content--collection-"
+               value="LoRa"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la etiqueta principal. Must not be greater than 100 characters. Example: <code>LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tags</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tags[0]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="tags[1]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>cover_file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="cover_file_id"                data-endpoint="POSTapi-v2-content--collection-"
+               value="41"
+               data-component="body">
+    <br>
+<p>ID de un archivo de imagen subido previamente vía <code>POST /api/v2/content/media</code>. Example: <code>41</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>inline_file_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="inline_file_ids[0]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="inline_file_ids[1]"                data-endpoint="POSTapi-v2-content--collection-"
+               data-component="body">
+    <br>
+<p>ID numérico de un registro <code>File</code> existente en disco y autorizado para el actor.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>gallery</code></b>&nbsp;&nbsp;
+<small>object[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Imágenes ordenadas de la galería propia (<code>aspect_ratio = free</code>, máx. 30). El texto <code>alt</code> vive en <code>files.alt</code>. Must not have more than 30 items.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.file_id"                data-endpoint="POSTapi-v2-content--collection-"
+               value="43"
+               data-component="body">
+    <br>
+<p>ID de un registro <code>File</code> de tipo imagen válido en BD y disco. Example: <code>43</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>caption</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="gallery.0.caption"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Mástil en azotea despejada"
+               data-component="body">
+    <br>
+<p>Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>Mástil en azotea despejada</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>position</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.position"                data-endpoint="POSTapi-v2-content--collection-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Posición de ordenación en la galería (<code>0</code> a <code>1000</code>). Must be at least 0. Must not be greater than 1000. Example: <code>0</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>youtube_url</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="youtube_url"                data-endpoint="POSTapi-v2-content--collection-"
+               value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+               data-component="body">
+    <br>
+<p>URL opcional de vídeo de YouTube (<code>watch?v=</code>, <code>youtu.be/</code>, <code>embed/</code>, <code>shorts/</code>). Se normaliza en <code>content_metadata</code>. Must match the regex #^https?://(?:www.|m.)?(?:youtube.com/(?:watch\?(?:.<em>&amp;)?v=|embed/|shorts/)|youtu.be/|youtube-nocookie.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&amp;][^\s]</em>)?$#i. Must not be greater than 255 characters. Example: <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Metadatos SEO (<code>content_seo</code>). En PATCH solo se actualizan las subclaves enviadas.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.title"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Guía de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título Open Graph / SEO (<code>content_seo.og_title</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Guía de antenas LoRa</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.description"                data-endpoint="POSTapi-v2-content--collection-"
+               value="Cómo elegir antenas y calcular ganancia en redes LoRa."
+               data-component="body">
+    <br>
+<p>Meta descripción SEO (<code>content_seo.description</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Cómo elegir antenas y calcular ganancia en redes LoRa.</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>keywords</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.keywords"                data-endpoint="POSTapi-v2-content--collection-"
+               value="lora, antenas, dbi"
+               data-component="body">
+    <br>
+<p>Palabras clave SEO separadas por comas (<code>content_seo.keywords</code>, máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>lora, antenas, dbi</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>published_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="published_at"                data-endpoint="POSTapi-v2-content--collection-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>created_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="created_at"                data-endpoint="POSTapi-v2-content--collection-"
+               value="2026-12-01T09:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-01T09:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>updated_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="updated_at"                data-endpoint="POSTapi-v2-content--collection-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>extra</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Opciones extendidas de <code>Content</code>: <code>technologies</code>, <code>visibility</code>, <code>comments</code>, <code>is_obsolete</code>, <code>scheduled_at</code>, <code>metadata</code> y campos avanzados de <code>seo</code>.</p>
+            </summary>
+                                                <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>image_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra.seo.image_id"                data-endpoint="POSTapi-v2-content--collection-"
+               value="16"
+               data-component="body">
+    <br>
+<p>Example: <code>16</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                        </details>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-GETapi-v2-content--collection---slug-">Consulta una entrada por colección, slug y plataforma obligatoria (incluyendo borradores e inactivas).</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-content--collection---slug-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora?platform=portfolio&amp;locale=es" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"b\",
+    \"locale\": \"sr_BA\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora"
+);
+
+const params = {
+    "platform": "portfolio",
+    "locale": "es",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "b",
+    "locale": "sr_BA"
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-content--collection---slug-">
+            <blockquote>
+            <p>Example response (200, Detalle de entrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Operaci&oacute;n exitosa&quot;,
+    &quot;data&quot;: {
+        &quot;collection&quot;: &quot;blog&quot;,
+        &quot;platform&quot;: {
+            &quot;id&quot;: 1,
+            &quot;slug&quot;: &quot;portfolio&quot;,
+            &quot;name&quot;: &quot;Portfolio&quot;
+        },
+        &quot;id&quot;: 10,
+        &quot;slug&quot;: &quot;guia-antenas-lora&quot;,
+        &quot;type&quot;: &quot;blog&quot;,
+        &quot;locale&quot;: &quot;es&quot;,
+        &quot;available_locales&quot;: [
+            &quot;es&quot;
+        ],
+        &quot;title&quot;: &quot;Gu&iacute;a pr&aacute;ctica de antenas LoRa&quot;,
+        &quot;description&quot;: &quot;Resumen conciso.&quot;,
+        &quot;content&quot;: &quot;## Introducci&oacute;n\n\nContenido en **Markdown**.&quot;,
+        &quot;status&quot;: &quot;draft&quot;,
+        &quot;is_active&quot;: true,
+        &quot;featured&quot;: false,
+        &quot;is_obsolete&quot;: false,
+        &quot;public_url&quot;: &quot;https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora&quot;,
+        &quot;youtube_url&quot;: null,
+        &quot;youtube_embed_url&quot;: null,
+        &quot;cover&quot;: null,
+        &quot;gallery&quot;: [],
+        &quot;inline_files&quot;: [],
+        &quot;categories&quot;: [],
+        &quot;tags&quot;: [],
+        &quot;technologies&quot;: [],
+        &quot;seo&quot;: {
+            &quot;title&quot;: &quot;Gu&iacute;a pr&aacute;ctica de antenas LoRa&quot;,
+            &quot;description&quot;: &quot;Resumen conciso.&quot;,
+            &quot;keywords&quot;: null,
+            &quot;image_id&quot;: null,
+            &quot;image_alt&quot;: null,
+            &quot;distribution&quot;: &quot;global&quot;,
+            &quot;revisit_after&quot;: &quot;7 days&quot;,
+            &quot;robots&quot;: &quot;index, follow&quot;,
+            &quot;og_type&quot;: &quot;website&quot;,
+            &quot;twitter_card&quot;: &quot;summary&quot;,
+            &quot;twitter_creator&quot;: null
+        },
+        &quot;metadata&quot;: {
+            &quot;web&quot;: null,
+            &quot;telegram_channel&quot;: null,
+            &quot;youtube_channel&quot;: null,
+            &quot;youtube_video&quot;: null,
+            &quot;youtube_video_id&quot;: null,
+            &quot;gitlab&quot;: null,
+            &quot;github&quot;: null,
+            &quot;mastodon&quot;: null,
+            &quot;twitter&quot;: null
+        },
+        &quot;visibility&quot;: {
+            &quot;home&quot;: false,
+            &quot;menu&quot;: false,
+            &quot;footer&quot;: false,
+            &quot;sidebar&quot;: false,
+            &quot;search&quot;: true,
+            &quot;archive&quot;: false,
+            &quot;rss&quot;: false,
+            &quot;sitemap&quot;: false,
+            &quot;sitemap_news&quot;: false
+        },
+        &quot;comments&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;anonymous&quot;: false
+        },
+        &quot;scheduled_at&quot;: null,
+        &quot;published_at&quot;: null,
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos (Admin sobre contenido de SuperAdmin)):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Colección o entrada no encontrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Recurso no encontrado&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Falta platform o locale inválido):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;platform&quot;: [
+            &quot;El par&aacute;metro platform es obligatorio.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-content--collection---slug-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-content--collection---slug-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-content--collection---slug-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-content--collection---slug-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-content--collection---slug-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-content--collection---slug-" data-method="GET"
+      data-path="api/v2/content/{collection}/{slug}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-content--collection---slug-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-content--collection---slug-"
+                    onclick="tryItOut('GETapi-v2-content--collection---slug-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-content--collection---slug-"
+                    onclick="cancelTryOut('GETapi-v2-content--collection---slug-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-content--collection---slug-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/content/{collection}/{slug}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v2-content--collection---slug-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias. Example: <code>blog</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="url">
+    <br>
+<p>Slug de la entrada. Example: <code>guia-antenas-lora</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="portfolio"
+               data-component="query">
+    <br>
+<p>Slug de la plataforma destino. Example: <code>portfolio</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="es"
+               data-component="query">
+    <br>
+<p>Idioma (<code>es</code>). Example: <code>es</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="GETapi-v2-content--collection---slug-"
+               value="sr_BA"
+               data-component="body">
+    <br>
+<p>Example: <code>sr_BA</code></p>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-PUTapi-v2-content--collection---slug-">Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial
+sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-v2-content--collection---slug-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"portfolio\",
+    \"locale\": \"es\",
+    \"slug\": \"guia-antenas-lora\",
+    \"title\": \"Guía práctica de antenas LoRa\",
+    \"status\": \"draft\",
+    \"is_active\": true,
+    \"featured\": false,
+    \"description\": \"Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.\",
+    \"content\": \"## Introducción\\n\\nContenido en **Markdown** nativo.\",
+    \"category\": \"Electrónica\",
+    \"subcategory\": \"Radiofrecuencia\",
+    \"categories\": [
+        \"Hardware\"
+    ],
+    \"tag\": \"LoRa\",
+    \"tags\": [
+        \"Programación\"
+    ],
+    \"cover_file_id\": 41,
+    \"inline_file_ids\": [
+        42
+    ],
+    \"gallery\": [
+        {
+            \"file_id\": 43,
+            \"caption\": \"Mástil en azotea despejada\",
+            \"position\": 0
+        }
+    ],
+    \"youtube_url\": \"https:\\/\\/www.youtube.com\\/watch?v=dQw4w9WgXcQ\",
+    \"seo\": {
+        \"title\": \"Guía de antenas LoRa\",
+        \"description\": \"Cómo elegir antenas y calcular ganancia en redes LoRa.\",
+        \"keywords\": \"lora, antenas, dbi\"
+    },
+    \"published_at\": \"2026-12-07T10:00:00+01:00\",
+    \"created_at\": \"2026-12-01T09:00:00+01:00\",
+    \"updated_at\": \"2026-12-07T10:00:00+01:00\",
+    \"extra\": {
+        \"technologies\": [
+            \"Laravel\",
+            \"ESP32\"
+        ],
+        \"is_obsolete\": false,
+        \"visibility\": {
+            \"home\": true,
+            \"search\": true
+        },
+        \"comments\": {
+            \"enabled\": true,
+            \"anonymous\": false
+        },
+        \"seo\": {
+            \"image_id\": 16
+        }
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "portfolio",
+    "locale": "es",
+    "slug": "guia-antenas-lora",
+    "title": "Guía práctica de antenas LoRa",
+    "status": "draft",
+    "is_active": true,
+    "featured": false,
+    "description": "Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.",
+    "content": "## Introducción\n\nContenido en **Markdown** nativo.",
+    "category": "Electrónica",
+    "subcategory": "Radiofrecuencia",
+    "categories": [
+        "Hardware"
+    ],
+    "tag": "LoRa",
+    "tags": [
+        "Programación"
+    ],
+    "cover_file_id": 41,
+    "inline_file_ids": [
+        42
+    ],
+    "gallery": [
+        {
+            "file_id": 43,
+            "caption": "Mástil en azotea despejada",
+            "position": 0
+        }
+    ],
+    "youtube_url": "https:\/\/www.youtube.com\/watch?v=dQw4w9WgXcQ",
+    "seo": {
+        "title": "Guía de antenas LoRa",
+        "description": "Cómo elegir antenas y calcular ganancia en redes LoRa.",
+        "keywords": "lora, antenas, dbi"
+    },
+    "published_at": "2026-12-07T10:00:00+01:00",
+    "created_at": "2026-12-01T09:00:00+01:00",
+    "updated_at": "2026-12-07T10:00:00+01:00",
+    "extra": {
+        "technologies": [
+            "Laravel",
+            "ESP32"
+        ],
+        "is_obsolete": false,
+        "visibility": {
+            "home": true,
+            "search": true
+        },
+        "comments": {
+            "enabled": true,
+            "anonymous": false
+        },
+        "seo": {
+            "image_id": 16
+        }
+    }
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-v2-content--collection---slug-">
+            <blockquote>
+            <p>Example response (200, Contenido actualizado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Contenido actualizado correctamente.&quot;,
+    &quot;data&quot;: {
+        &quot;collection&quot;: &quot;blog&quot;,
+        &quot;platform&quot;: {
+            &quot;id&quot;: 1,
+            &quot;slug&quot;: &quot;portfolio&quot;,
+            &quot;name&quot;: &quot;Portfolio&quot;
+        },
+        &quot;id&quot;: 10,
+        &quot;slug&quot;: &quot;guia-antenas-lora&quot;,
+        &quot;type&quot;: &quot;blog&quot;,
+        &quot;locale&quot;: &quot;es&quot;,
+        &quot;available_locales&quot;: [
+            &quot;es&quot;
+        ],
+        &quot;title&quot;: &quot;Gu&iacute;a actualizada&quot;,
+        &quot;description&quot;: &quot;Resumen actualizado.&quot;,
+        &quot;content&quot;: &quot;## Introducci&oacute;n\n\nContenido actualizado.&quot;,
+        &quot;status&quot;: &quot;published&quot;,
+        &quot;is_active&quot;: true,
+        &quot;featured&quot;: true,
+        &quot;is_obsolete&quot;: false,
+        &quot;public_url&quot;: &quot;https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora&quot;,
+        &quot;youtube_url&quot;: null,
+        &quot;youtube_embed_url&quot;: null,
+        &quot;cover&quot;: null,
+        &quot;gallery&quot;: [],
+        &quot;inline_files&quot;: [],
+        &quot;categories&quot;: [],
+        &quot;tags&quot;: [],
+        &quot;technologies&quot;: [],
+        &quot;seo&quot;: {
+            &quot;title&quot;: &quot;Gu&iacute;a actualizada&quot;,
+            &quot;description&quot;: &quot;Resumen actualizado.&quot;,
+            &quot;keywords&quot;: null,
+            &quot;image_id&quot;: null,
+            &quot;image_alt&quot;: null,
+            &quot;distribution&quot;: &quot;global&quot;,
+            &quot;revisit_after&quot;: &quot;7 days&quot;,
+            &quot;robots&quot;: &quot;index, follow&quot;,
+            &quot;og_type&quot;: &quot;website&quot;,
+            &quot;twitter_card&quot;: &quot;summary&quot;,
+            &quot;twitter_creator&quot;: null
+        },
+        &quot;metadata&quot;: {
+            &quot;web&quot;: null,
+            &quot;telegram_channel&quot;: null,
+            &quot;youtube_channel&quot;: null,
+            &quot;youtube_video&quot;: null,
+            &quot;youtube_video_id&quot;: null,
+            &quot;gitlab&quot;: null,
+            &quot;github&quot;: null,
+            &quot;mastodon&quot;: null,
+            &quot;twitter&quot;: null
+        },
+        &quot;visibility&quot;: {
+            &quot;home&quot;: false,
+            &quot;menu&quot;: false,
+            &quot;footer&quot;: false,
+            &quot;sidebar&quot;: false,
+            &quot;search&quot;: true,
+            &quot;archive&quot;: false,
+            &quot;rss&quot;: false,
+            &quot;sitemap&quot;: false,
+            &quot;sitemap_news&quot;: false
+        },
+        &quot;comments&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;anonymous&quot;: false
+        },
+        &quot;scheduled_at&quot;: null,
+        &quot;published_at&quot;: &quot;2026-12-07T09:05:00.000000Z&quot;,
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:05:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre la entrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Colección o entrada no encontrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Recurso no encontrado&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (409, Página bloqueada por otro editor):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;La p&aacute;gina est&aacute; bloqueada por otro editor en este momento.&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Validación o transición de estado inválida):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;status_id&quot;: [
+            &quot;Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca &laquo;Activo&raquo;; para quitarlo del todo, elim&iacute;nalo.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-v2-content--collection---slug-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-v2-content--collection---slug-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-v2-content--collection---slug-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-v2-content--collection---slug-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-v2-content--collection---slug-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-v2-content--collection---slug-" data-method="PUT"
+      data-path="api/v2/content/{collection}/{slug}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-v2-content--collection---slug-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-v2-content--collection---slug-"
+                    onclick="tryItOut('PUTapi-v2-content--collection---slug-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-v2-content--collection---slug-"
+                    onclick="cancelTryOut('PUTapi-v2-content--collection---slug-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-v2-content--collection---slug-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/v2/content/{collection}/{slug}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias. Example: <code>blog</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="url">
+    <br>
+<p>Slug de la entrada existente. Example: <code>guia-antenas-lora</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="portfolio"
+               data-component="body">
+    <br>
+<p>Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar <code>GET /api/v2/content/collections</code>). Must not be greater than 255 characters. Example: <code>portfolio</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="es"
+               data-component="body">
+    <br>
+<p>Idioma del contenido (instancia monolingüe; solo acepta <code>es</code> o <code>null</code>). Example: <code>es</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>es</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="body">
+    <br>
+<p>Slug URL opcional; se utiliza el de la ruta. Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters. Example: <code>guia-antenas-lora</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Guía práctica de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título de la entrada (máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Guía práctica de antenas LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="draft"
+               data-component="body">
+    <br>
+<p>Estado de publicación (<code>draft</code>, <code>programmed</code>, <code>scheduled</code>, <code>published</code>, <code>not-published</code>, <code>copyright-protected</code>, <code>to-remove</code>). Por defecto <code>draft</code> al crear; nunca se degrada si llega <code>null</code> en PATCH. Un contenido publicado no puede retroceder a otro estado. Example: <code>draft</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>draft</code></li> <li><code>programmed</code></li> <li><code>scheduled</code></li> <li><code>published</code></li> <li><code>not-published</code></li> <li><code>copyright-protected</code></li> <li><code>to-remove</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="PUTapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="PUTapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Indica si el contenido está activo. Un contenido se sirve públicamente cuando <code>status = published</code> e <code>is_active = true</code>. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>featured</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PUTapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="featured"
+                   value="true"
+                   data-endpoint="PUTapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PUTapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="featured"
+                   value="false"
+                   data-endpoint="PUTapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Marca si el contenido es destacado (<code>is_featured</code>). Por defecto <code>false</code>. Example: <code>false</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM."
+               data-component="body">
+    <br>
+<p>Extracto o resumen editorial (<code>contents.excerpt</code>, máx. 1023 caracteres). Must not be greater than 1023 characters. Example: <code>Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>content</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="content"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="## Introducción
+
+Contenido en **Markdown** nativo."
+               data-component="body">
+    <br>
+<p>Cuerpo principal en Markdown nativo (saneado obligatoriamente contra XSS). Example: `## Introducción</p>
+<p>Contenido en <strong>Markdown</strong> nativo.`</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>category</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="category"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Electrónica"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la categoría principal (<code>is_main = true</code>). Must not be greater than 100 characters. Example: <code>Electrónica</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>subcategory</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="subcategory"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Radiofrecuencia"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la subcategoría secundaria (se crea como hija de <code>category</code> si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters. Example: <code>Radiofrecuencia</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>categories</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="categories[0]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="categories[1]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tag</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tag"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="LoRa"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la etiqueta principal. Must not be greater than 100 characters. Example: <code>LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tags</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tags[0]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="tags[1]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>cover_file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="cover_file_id"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="41"
+               data-component="body">
+    <br>
+<p>ID de un archivo de imagen subido previamente vía <code>POST /api/v2/content/media</code>. Example: <code>41</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>inline_file_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="inline_file_ids[0]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="inline_file_ids[1]"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>ID numérico de un registro <code>File</code> existente en disco y autorizado para el actor.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>gallery</code></b>&nbsp;&nbsp;
+<small>object[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Imágenes ordenadas de la galería propia (<code>aspect_ratio = free</code>, máx. 30). El texto <code>alt</code> vive en <code>files.alt</code>. Must not have more than 30 items.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.file_id"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="43"
+               data-component="body">
+    <br>
+<p>ID de un registro <code>File</code> de tipo imagen válido en BD y disco. Example: <code>43</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>caption</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="gallery.0.caption"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Mástil en azotea despejada"
+               data-component="body">
+    <br>
+<p>Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>Mástil en azotea despejada</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>position</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.position"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Posición de ordenación en la galería (<code>0</code> a <code>1000</code>). Must be at least 0. Must not be greater than 1000. Example: <code>0</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>youtube_url</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="youtube_url"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+               data-component="body">
+    <br>
+<p>URL opcional de vídeo de YouTube (<code>watch?v=</code>, <code>youtu.be/</code>, <code>embed/</code>, <code>shorts/</code>). Se normaliza en <code>content_metadata</code>. Must match the regex #^https?://(?:www.|m.)?(?:youtube.com/(?:watch\?(?:.<em>&amp;)?v=|embed/|shorts/)|youtu.be/|youtube-nocookie.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&amp;][^\s]</em>)?$#i. Must not be greater than 255 characters. Example: <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Metadatos SEO (<code>content_seo</code>). En PATCH solo se actualizan las subclaves enviadas.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.title"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Guía de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título Open Graph / SEO (<code>content_seo.og_title</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Guía de antenas LoRa</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.description"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="Cómo elegir antenas y calcular ganancia en redes LoRa."
+               data-component="body">
+    <br>
+<p>Meta descripción SEO (<code>content_seo.description</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Cómo elegir antenas y calcular ganancia en redes LoRa.</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>keywords</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.keywords"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="lora, antenas, dbi"
+               data-component="body">
+    <br>
+<p>Palabras clave SEO separadas por comas (<code>content_seo.keywords</code>, máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>lora, antenas, dbi</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>published_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="published_at"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>created_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="created_at"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="2026-12-01T09:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-01T09:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>updated_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="updated_at"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>extra</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Opciones extendidas de <code>Content</code>: <code>technologies</code>, <code>visibility</code>, <code>comments</code>, <code>is_obsolete</code>, <code>scheduled_at</code>, <code>metadata</code> y campos avanzados de <code>seo</code>.</p>
+            </summary>
+                                                <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>image_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra.seo.image_id"                data-endpoint="PUTapi-v2-content--collection---slug-"
+               value="16"
+               data-component="body">
+    <br>
+<p>Example: <code>16</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                        </details>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-PATCHapi-v2-content--collection---slug-">Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial
+sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PATCHapi-v2-content--collection---slug-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"portfolio\",
+    \"locale\": \"es\",
+    \"slug\": \"guia-antenas-lora\",
+    \"title\": \"Guía práctica de antenas LoRa\",
+    \"status\": \"draft\",
+    \"is_active\": true,
+    \"featured\": false,
+    \"description\": \"Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.\",
+    \"content\": \"## Introducción\\n\\nContenido en **Markdown** nativo.\",
+    \"category\": \"Electrónica\",
+    \"subcategory\": \"Radiofrecuencia\",
+    \"categories\": [
+        \"Hardware\"
+    ],
+    \"tag\": \"LoRa\",
+    \"tags\": [
+        \"Programación\"
+    ],
+    \"cover_file_id\": 41,
+    \"inline_file_ids\": [
+        42
+    ],
+    \"gallery\": [
+        {
+            \"file_id\": 43,
+            \"caption\": \"Mástil en azotea despejada\",
+            \"position\": 0
+        }
+    ],
+    \"youtube_url\": \"https:\\/\\/www.youtube.com\\/watch?v=dQw4w9WgXcQ\",
+    \"seo\": {
+        \"title\": \"Guía de antenas LoRa\",
+        \"description\": \"Cómo elegir antenas y calcular ganancia en redes LoRa.\",
+        \"keywords\": \"lora, antenas, dbi\"
+    },
+    \"published_at\": \"2026-12-07T10:00:00+01:00\",
+    \"created_at\": \"2026-12-01T09:00:00+01:00\",
+    \"updated_at\": \"2026-12-07T10:00:00+01:00\",
+    \"extra\": {
+        \"technologies\": [
+            \"Laravel\",
+            \"ESP32\"
+        ],
+        \"is_obsolete\": false,
+        \"visibility\": {
+            \"home\": true,
+            \"search\": true
+        },
+        \"comments\": {
+            \"enabled\": true,
+            \"anonymous\": false
+        },
+        \"seo\": {
+            \"image_id\": 16
+        }
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora"
+);
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "portfolio",
+    "locale": "es",
+    "slug": "guia-antenas-lora",
+    "title": "Guía práctica de antenas LoRa",
+    "status": "draft",
+    "is_active": true,
+    "featured": false,
+    "description": "Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.",
+    "content": "## Introducción\n\nContenido en **Markdown** nativo.",
+    "category": "Electrónica",
+    "subcategory": "Radiofrecuencia",
+    "categories": [
+        "Hardware"
+    ],
+    "tag": "LoRa",
+    "tags": [
+        "Programación"
+    ],
+    "cover_file_id": 41,
+    "inline_file_ids": [
+        42
+    ],
+    "gallery": [
+        {
+            "file_id": 43,
+            "caption": "Mástil en azotea despejada",
+            "position": 0
+        }
+    ],
+    "youtube_url": "https:\/\/www.youtube.com\/watch?v=dQw4w9WgXcQ",
+    "seo": {
+        "title": "Guía de antenas LoRa",
+        "description": "Cómo elegir antenas y calcular ganancia en redes LoRa.",
+        "keywords": "lora, antenas, dbi"
+    },
+    "published_at": "2026-12-07T10:00:00+01:00",
+    "created_at": "2026-12-01T09:00:00+01:00",
+    "updated_at": "2026-12-07T10:00:00+01:00",
+    "extra": {
+        "technologies": [
+            "Laravel",
+            "ESP32"
+        ],
+        "is_obsolete": false,
+        "visibility": {
+            "home": true,
+            "search": true
+        },
+        "comments": {
+            "enabled": true,
+            "anonymous": false
+        },
+        "seo": {
+            "image_id": 16
+        }
+    }
+};
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-v2-content--collection---slug-">
+            <blockquote>
+            <p>Example response (200, Contenido actualizado):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Contenido actualizado correctamente.&quot;,
+    &quot;data&quot;: {
+        &quot;collection&quot;: &quot;blog&quot;,
+        &quot;platform&quot;: {
+            &quot;id&quot;: 1,
+            &quot;slug&quot;: &quot;portfolio&quot;,
+            &quot;name&quot;: &quot;Portfolio&quot;
+        },
+        &quot;id&quot;: 10,
+        &quot;slug&quot;: &quot;guia-antenas-lora&quot;,
+        &quot;type&quot;: &quot;blog&quot;,
+        &quot;locale&quot;: &quot;es&quot;,
+        &quot;available_locales&quot;: [
+            &quot;es&quot;
+        ],
+        &quot;title&quot;: &quot;Gu&iacute;a actualizada&quot;,
+        &quot;description&quot;: &quot;Resumen actualizado.&quot;,
+        &quot;content&quot;: &quot;## Introducci&oacute;n\n\nContenido actualizado.&quot;,
+        &quot;status&quot;: &quot;published&quot;,
+        &quot;is_active&quot;: true,
+        &quot;featured&quot;: true,
+        &quot;is_obsolete&quot;: false,
+        &quot;public_url&quot;: &quot;https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora&quot;,
+        &quot;youtube_url&quot;: null,
+        &quot;youtube_embed_url&quot;: null,
+        &quot;cover&quot;: null,
+        &quot;gallery&quot;: [],
+        &quot;inline_files&quot;: [],
+        &quot;categories&quot;: [],
+        &quot;tags&quot;: [],
+        &quot;technologies&quot;: [],
+        &quot;seo&quot;: {
+            &quot;title&quot;: &quot;Gu&iacute;a actualizada&quot;,
+            &quot;description&quot;: &quot;Resumen actualizado.&quot;,
+            &quot;keywords&quot;: null,
+            &quot;image_id&quot;: null,
+            &quot;image_alt&quot;: null,
+            &quot;distribution&quot;: &quot;global&quot;,
+            &quot;revisit_after&quot;: &quot;7 days&quot;,
+            &quot;robots&quot;: &quot;index, follow&quot;,
+            &quot;og_type&quot;: &quot;website&quot;,
+            &quot;twitter_card&quot;: &quot;summary&quot;,
+            &quot;twitter_creator&quot;: null
+        },
+        &quot;metadata&quot;: {
+            &quot;web&quot;: null,
+            &quot;telegram_channel&quot;: null,
+            &quot;youtube_channel&quot;: null,
+            &quot;youtube_video&quot;: null,
+            &quot;youtube_video_id&quot;: null,
+            &quot;gitlab&quot;: null,
+            &quot;github&quot;: null,
+            &quot;mastodon&quot;: null,
+            &quot;twitter&quot;: null
+        },
+        &quot;visibility&quot;: {
+            &quot;home&quot;: false,
+            &quot;menu&quot;: false,
+            &quot;footer&quot;: false,
+            &quot;sidebar&quot;: false,
+            &quot;search&quot;: true,
+            &quot;archive&quot;: false,
+            &quot;rss&quot;: false,
+            &quot;sitemap&quot;: false,
+            &quot;sitemap_news&quot;: false
+        },
+        &quot;comments&quot;: {
+            &quot;enabled&quot;: false,
+            &quot;anonymous&quot;: false
+        },
+        &quot;scheduled_at&quot;: null,
+        &quot;published_at&quot;: &quot;2026-12-07T09:05:00.000000Z&quot;,
+        &quot;created_at&quot;: &quot;2026-12-07T09:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2026-12-07T09:05:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre la entrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Colección o entrada no encontrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Recurso no encontrado&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (409, Página bloqueada por otro editor):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;La p&aacute;gina est&aacute; bloqueada por otro editor en este momento.&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Validación o transición de estado inválida):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;status_id&quot;: [
+            &quot;Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca &laquo;Activo&raquo;; para quitarlo del todo, elim&iacute;nalo.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PATCHapi-v2-content--collection---slug-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-v2-content--collection---slug-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-v2-content--collection---slug-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-v2-content--collection---slug-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-v2-content--collection---slug-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-v2-content--collection---slug-" data-method="PATCH"
+      data-path="api/v2/content/{collection}/{slug}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v2-content--collection---slug-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-v2-content--collection---slug-"
+                    onclick="tryItOut('PATCHapi-v2-content--collection---slug-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-v2-content--collection---slug-"
+                    onclick="cancelTryOut('PATCHapi-v2-content--collection---slug-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-v2-content--collection---slug-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/v2/content/{collection}/{slug}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias. Example: <code>blog</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="url">
+    <br>
+<p>Slug de la entrada existente. Example: <code>guia-antenas-lora</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="portfolio"
+               data-component="body">
+    <br>
+<p>Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar <code>GET /api/v2/content/collections</code>). Must not be greater than 255 characters. Example: <code>portfolio</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>locale</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="locale"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="es"
+               data-component="body">
+    <br>
+<p>Idioma del contenido (instancia monolingüe; solo acepta <code>es</code> o <code>null</code>). Example: <code>es</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>es</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="body">
+    <br>
+<p>Slug URL opcional; se utiliza el de la ruta. Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters. Example: <code>guia-antenas-lora</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Guía práctica de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título de la entrada (máx. 255 caracteres; opcional en PATCH). Must not be greater than 255 characters. Example: <code>Guía práctica de antenas LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="draft"
+               data-component="body">
+    <br>
+<p>Estado de publicación (<code>draft</code>, <code>programmed</code>, <code>scheduled</code>, <code>published</code>, <code>not-published</code>, <code>copyright-protected</code>, <code>to-remove</code>). Por defecto <code>draft</code> al crear; nunca se degrada si llega <code>null</code> en PATCH. Un contenido publicado no puede retroceder a otro estado. Example: <code>draft</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>draft</code></li> <li><code>programmed</code></li> <li><code>scheduled</code></li> <li><code>published</code></li> <li><code>not-published</code></li> <li><code>copyright-protected</code></li> <li><code>to-remove</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>is_active</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PATCHapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="true"
+                   data-endpoint="PATCHapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PATCHapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="is_active"
+                   value="false"
+                   data-endpoint="PATCHapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Indica si el contenido está activo. Un contenido se sirve públicamente cuando <code>status = published</code> e <code>is_active = true</code>. Example: <code>true</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>featured</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="PATCHapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="featured"
+                   value="true"
+                   data-endpoint="PATCHapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="PATCHapi-v2-content--collection---slug-" style="display: none">
+            <input type="radio" name="featured"
+                   value="false"
+                   data-endpoint="PATCHapi-v2-content--collection---slug-"
+                   data-component="body"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Marca si el contenido es destacado (<code>is_featured</code>). Por defecto <code>false</code>. Example: <code>false</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM."
+               data-component="body">
+    <br>
+<p>Extracto o resumen editorial (<code>contents.excerpt</code>, máx. 1023 caracteres). Must not be greater than 1023 characters. Example: <code>Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>content</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="content"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="## Introducción
+
+Contenido en **Markdown** nativo."
+               data-component="body">
+    <br>
+<p>Cuerpo principal en Markdown nativo (opcional en PATCH; saneado obligatoriamente contra XSS). Example: `## Introducción</p>
+<p>Contenido en <strong>Markdown</strong> nativo.`</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>category</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="category"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Electrónica"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la categoría principal (<code>is_main = true</code>). Must not be greater than 100 characters. Example: <code>Electrónica</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>subcategory</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="subcategory"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Radiofrecuencia"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la subcategoría secundaria (se crea como hija de <code>category</code> si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters. Example: <code>Radiofrecuencia</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>categories</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="categories[0]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="categories[1]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tag</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tag"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="LoRa"
+               data-component="body">
+    <br>
+<p>Nombre o slug de la etiqueta principal. Must not be greater than 100 characters. Example: <code>LoRa</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>tags</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="tags[0]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="tags[1]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>cover_file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="cover_file_id"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="41"
+               data-component="body">
+    <br>
+<p>ID de un archivo de imagen subido previamente vía <code>POST /api/v2/content/media</code>. Example: <code>41</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>inline_file_ids</code></b>&nbsp;&nbsp;
+<small>integer[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="inline_file_ids[0]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+        <input type="number" style="display: none"
+               name="inline_file_ids[1]"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               data-component="body">
+    <br>
+<p>ID numérico de un registro <code>File</code> existente en disco y autorizado para el actor.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>gallery</code></b>&nbsp;&nbsp;
+<small>object[]</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Imágenes ordenadas de la galería propia (<code>aspect_ratio = free</code>, máx. 30). El texto <code>alt</code> vive en <code>files.alt</code>. Must not have more than 30 items.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>file_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.file_id"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="43"
+               data-component="body">
+    <br>
+<p>ID de un registro <code>File</code> de tipo imagen válido en BD y disco. Example: <code>43</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>caption</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="gallery.0.caption"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Mástil en azotea despejada"
+               data-component="body">
+    <br>
+<p>Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>Mástil en azotea despejada</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>position</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="gallery.0.position"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Posición de ordenación en la galería (<code>0</code> a <code>1000</code>). Must be at least 0. Must not be greater than 1000. Example: <code>0</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>youtube_url</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="youtube_url"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+               data-component="body">
+    <br>
+<p>URL opcional de vídeo de YouTube (<code>watch?v=</code>, <code>youtu.be/</code>, <code>embed/</code>, <code>shorts/</code>). Se normaliza en <code>content_metadata</code>. Must match the regex #^https?://(?:www.|m.)?(?:youtube.com/(?:watch\?(?:.<em>&amp;)?v=|embed/|shorts/)|youtu.be/|youtube-nocookie.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&amp;][^\s]</em>)?$#i. Must not be greater than 255 characters. Example: <code>https://www.youtube.com/watch?v=dQw4w9WgXcQ</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Metadatos SEO (<code>content_seo</code>). En PATCH solo se actualizan las subclaves enviadas.</p>
+            </summary>
+                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.title"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Guía de antenas LoRa"
+               data-component="body">
+    <br>
+<p>Título Open Graph / SEO (<code>content_seo.og_title</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Guía de antenas LoRa</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.description"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="Cómo elegir antenas y calcular ganancia en redes LoRa."
+               data-component="body">
+    <br>
+<p>Meta descripción SEO (<code>content_seo.description</code>, máx. 255 caracteres). Must not be greater than 255 characters. Example: <code>Cómo elegir antenas y calcular ganancia en redes LoRa.</code></p>
+                    </div>
+                                                                <div style="margin-left: 14px; clear: unset;">
+                        <b style="line-height: 2;"><code>keywords</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="seo.keywords"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="lora, antenas, dbi"
+               data-component="body">
+    <br>
+<p>Palabras clave SEO separadas por comas (<code>content_seo.keywords</code>, máx. 511 caracteres). Must not be greater than 511 characters. Example: <code>lora, antenas, dbi</code></p>
+                    </div>
+                                    </details>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>published_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="published_at"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>created_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="created_at"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="2026-12-01T09:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-01T09:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>updated_at</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="updated_at"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="2026-12-07T10:00:00+01:00"
+               data-component="body">
+    <br>
+<p>Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date. Example: <code>2026-12-07T10:00:00+01:00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>extra</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+<p>Opciones extendidas de <code>Content</code>: <code>technologies</code>, <code>visibility</code>, <code>comments</code>, <code>is_obsolete</code>, <code>scheduled_at</code>, <code>metadata</code> y campos avanzados de <code>seo</code>.</p>
+            </summary>
+                                                <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>seo</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>image_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="extra.seo.image_id"                data-endpoint="PATCHapi-v2-content--collection---slug-"
+               value="16"
+               data-component="body">
+    <br>
+<p>Example: <code>16</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                        </details>
+        </div>
+        </form>
+
+                    <h2 id="ingesta-de-contenidos-DELETEapi-v2-content--collection---slug-">Elimina lógicamente (`SoftDeletes`) la entrada indicada para la plataforma obligatoria.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-DELETEapi-v2-content--collection---slug-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora?platform=portfolio" \
+    --header "Authorization: Bearer {TU_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"platform\": \"b\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/content/blog/guia-antenas-lora"
+);
+
+const params = {
+    "platform": "portfolio",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Authorization": "Bearer {TU_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "platform": "b"
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-v2-content--collection---slug-">
+            <blockquote>
+            <p>Example response (204, Entrada eliminada):</p>
+        </blockquote>
+                <pre>
+<code>Empty response</code>
+ </pre>
+            <blockquote>
+            <p>Example response (403, Sin permisos sobre la entrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;No autorizado para realizar esta acci&oacute;n&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (404, Entrada no encontrada):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Recurso no encontrado&quot;
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422, Falta platform):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Los datos proporcionados no son v&aacute;lidos.&quot;,
+    &quot;errors&quot;: {
+        &quot;platform&quot;: [
+            &quot;El par&aacute;metro platform es obligatorio.&quot;
+        ]
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-v2-content--collection---slug-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-v2-content--collection---slug-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-v2-content--collection---slug-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-v2-content--collection---slug-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-v2-content--collection---slug-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-v2-content--collection---slug-" data-method="DELETE"
+      data-path="api/v2/content/{collection}/{slug}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v2-content--collection---slug-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-v2-content--collection---slug-"
+                    onclick="tryItOut('DELETEapi-v2-content--collection---slug-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-v2-content--collection---slug-"
+                    onclick="cancelTryOut('DELETEapi-v2-content--collection---slug-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-v2-content--collection---slug-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/v2/content/{collection}/{slug}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="Bearer {TU_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {TU_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>collection</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="collection"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="blog"
+               data-component="url">
+    <br>
+<p>Colección destino o alias. Example: <code>blog</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>slug</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="slug"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="guia-antenas-lora"
+               data-component="url">
+    <br>
+<p>Slug de la entrada a eliminar. Example: <code>guia-antenas-lora</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="portfolio"
+               data-component="query">
+    <br>
+<p>Slug de la plataforma destino. Example: <code>portfolio</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>platform</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="platform"                data-endpoint="DELETEapi-v2-content--collection---slug-"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
         </form>
 

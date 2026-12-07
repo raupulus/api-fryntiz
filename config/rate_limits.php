@@ -150,4 +150,11 @@ return [
     'content_ai_per_minute' => (int) env('RATE_LIMIT_CONTENT_AI', 20),
     'content_ai_per_hour' => (int) env('RATE_LIMIT_CONTENT_AI_HOUR', 300),
 
+    /*
+     * API V2 administrativa de ingesta y sincronización de contenidos (`/api/v2/content/*`).
+     * Repartido por token Sanctum para que cada cliente/agente tenga su propia cuota.
+     */
+    'content_ingestion_per_minute' => (int) env('RATE_LIMIT_CONTENT_INGESTION', 60),
+    'content_ingestion_media_per_minute' => (int) env('RATE_LIMIT_CONTENT_INGESTION_MEDIA', 30),
+
 ];

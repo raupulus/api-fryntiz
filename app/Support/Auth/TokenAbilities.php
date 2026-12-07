@@ -67,6 +67,36 @@ final class TokenAbilities
     public const PRINTERS_WRITE = 'printers:write';
 
     /**
+     * Ingesta y sincronización administrativa de contenidos (`/api/v2/content/*`).
+     *
+     * Pertenece exclusivamente al catálogo administrativo ({@see self::ADMIN_ABILITIES})
+     * y NUNCA a {@see self::MODULE_ABILITIES}, para mantener `deviceRequest() === false`
+     * y aislarlo completamente de los tokens IoT y del panel Tenant.
+     */
+    public const CONTENT_WRITE = 'content:write';
+
+    /**
+     * Abilities administrativas reservadas a usuarios con rol Admin o SuperAdmin.
+     *
+     * Nunca se mezclan con {@see self::MODULE_ABILITIES} (tokens IoT de dispositivo)
+     * ni con {@see self::SESSION} (sesión humana de login).
+     *
+     * @var array<string, string>
+     */
+    public const ADMIN_ABILITIES = [
+        self::CONTENT_WRITE => 'Ingesta de contenidos',
+    ];
+
+    /**
+     * Descripción detallada de cada ability administrativa para el panel Admin.
+     *
+     * @var array<string, string>
+     */
+    public const ADMIN_ABILITY_HINTS = [
+        self::CONTENT_WRITE => 'Crear, consultar (incluidos borradores), actualizar y eliminar contenidos y archivos multimedia mediante la API V2 de ingesta (/api/v2/content/*).',
+    ];
+
+    /**
      * Abilities de módulo que puede llevar un token de dispositivo, con su
      * etiqueta para el panel. No incluye `device:{id}`, que se añade sola.
      *

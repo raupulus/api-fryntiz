@@ -13,6 +13,9 @@ tags:
   -
     name: Impresoras
     description: ''
+  -
+    name: 'Ingesta de Contenidos'
+    description: ''
 components:
   securitySchemes:
     default:
@@ -100,7 +103,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - 'smartplant:read'
+                    - 'energy:read'
                   items:
                     type: string
                     enum:
@@ -126,7 +129,7 @@ paths:
                 expires_at:
                   type: string
                   description: 'Must be a valid date. Must be a date after <code>now</code>.'
-                  example: '2052-12-16'
+                  example: '2052-12-30'
                   nullable: true
               required:
                 - device_id
@@ -1721,8 +1724,8 @@ paths:
                   nullable: true
                 read_at:
                   type: string
-                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-11-23 12:29:21</code>.'
-                  example: '2022-12-17'
+                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-07 12:11:41</code>.'
+                  example: '2022-12-31'
                   nullable: true
                 energy:
                   type: object
@@ -1961,11 +1964,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-11-23 11:29:21'
+                  example: '2026-12-07 11:11:41'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2052-12-16'
+                  example: '2052-12-30'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2059,11 +2062,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-11-23 11:29:21'
+                  example: '2026-12-07 11:11:41'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2052-12-16'
+                  example: '2052-12-30'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2085,7 +2088,7 @@ paths:
                   description: 'Must be at least 0.'
                   example: 8
                 clicks_average:
-                  type: integer
+                  type: number
                   description: 'Must be at least 0.'
                   example: 76
                 weekday:
@@ -2292,7 +2295,7 @@ paths:
                 waterpump_enabled:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
                 vaporizer_enabled:
                   type: boolean
@@ -2349,7 +2352,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - pressure
+                    - lightning
                   items:
                     type: string
                     enum:
@@ -2364,7 +2367,7 @@ paths:
                 location_type:
                   type: string
                   description: ''
-                  example: indoor
+                  example: outdoor
                   enum:
                     - indoor
                     - outdoor
@@ -2406,7 +2409,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - pressure
+                    - wind
                   items:
                     type: string
                     enum:
@@ -2974,7 +2977,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
               required:
                 - content
@@ -3117,7 +3120,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
       security: []
     parameters:
@@ -3179,7 +3182,7 @@ paths:
                 status:
                   type: string
                   description: ''
-                  example: completed
+                  example: failed
                   enum:
                     - completed
                     - failed
@@ -3187,7 +3190,7 @@ paths:
                 error_message:
                   type: string
                   description: 'This field is required when <code>status</code> is <code>failed</code>. Must not be greater than 1000 characters.'
-                  example: v
+                  example: b
                   nullable: true
                 hardware_device_info:
                   type: string
@@ -3250,3 +3253,3391 @@ paths:
         required: true
         schema:
           type: integer
+  /api/v2/content/collections:
+    get:
+      summary: "Descubre las colecciones habilitadas, sus alias, el idioma soportado (`es`)\ny las plataformas disponibles para el parámetro obligatorio `platform`."
+      operationId: descubreLasColeccionesHabilitadasSusAliasElIdiomaSoportadoesYLasPlataformasDisponiblesParaElParmetroObligatorioplatform
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Colecciones y plataformas activas'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    collections:
+                      -
+                        key: blog
+                        label: 'Blog / Artículos'
+                        type_slug: blog
+                        aliases:
+                          - posts
+                        content_format: markdown
+                        supports_translations: false
+                        available_locales:
+                          - es
+                        requires_platform: true
+                    platforms:
+                      -
+                        slug: portfolio
+                        name: Portfolio
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: object
+                    properties:
+                      collections:
+                        type: array
+                        example:
+                          -
+                            key: blog
+                            label: 'Blog / Artículos'
+                            type_slug: blog
+                            aliases:
+                              - posts
+                            content_format: markdown
+                            supports_translations: false
+                            available_locales:
+                              - es
+                            requires_platform: true
+                        items:
+                          type: object
+                          properties:
+                            key:
+                              type: string
+                              example: blog
+                            label:
+                              type: string
+                              example: 'Blog / Artículos'
+                            type_slug:
+                              type: string
+                              example: blog
+                            aliases:
+                              type: array
+                              example:
+                                - posts
+                              items:
+                                type: string
+                            content_format:
+                              type: string
+                              example: markdown
+                            supports_translations:
+                              type: boolean
+                              example: false
+                            available_locales:
+                              type: array
+                              example:
+                                - es
+                              items:
+                                type: string
+                            requires_platform:
+                              type: boolean
+                              example: true
+                      platforms:
+                        type: array
+                        example:
+                          -
+                            slug: portfolio
+                            name: Portfolio
+                        items:
+                          type: object
+                          properties:
+                            slug:
+                              type: string
+                              example: portfolio
+                            name:
+                              type: string
+                              example: Portfolio
+      tags:
+        - 'Ingesta de Contenidos'
+  /api/v2/content/media:
+    post:
+      summary: "Sube una imagen segura o PDF, optimizando las imágenes convertibles a WebP sin EXIF\ncon hasta 5 miniaturas y conservando GIF/PDF sin miniaturas WebP."
+      operationId: subeUnaImagenSeguraOPDFOptimizandoLasImgenesConvertiblesAWebPSinEXIFConHasta5MiniaturasYConservandoGIFPDFSinMiniaturasWebP
+      description: ''
+      parameters: []
+      responses:
+        201:
+          description: 'Archivo multimedia subido'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Archivo multimedia subido correctamente.'
+                  data:
+                    id: 42
+                    module: content
+                    name: portada.webp
+                    original_name: portada.png
+                    mime_type: image/webp
+                    is_image: true
+                    extension: webp
+                    size: 48210
+                    width: 1280
+                    height: 720
+                    alt: 'Portada del artículo'
+                    title: 'Portada principal'
+                    is_private: false
+                    url: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                    download_url: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                    thumbnails:
+                      micro: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                      small: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                      medium: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                      normal: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                      large: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:00:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Archivo multimedia subido correctamente.'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 42
+                      module:
+                        type: string
+                        example: content
+                      name:
+                        type: string
+                        example: portada.webp
+                      original_name:
+                        type: string
+                        example: portada.png
+                      mime_type:
+                        type: string
+                        example: image/webp
+                      is_image:
+                        type: boolean
+                        example: true
+                      extension:
+                        type: string
+                        example: webp
+                      size:
+                        type: integer
+                        example: 48210
+                      width:
+                        type: integer
+                        example: 1280
+                      height:
+                        type: integer
+                        example: 720
+                      alt:
+                        type: string
+                        example: 'Portada del artículo'
+                      title:
+                        type: string
+                        example: 'Portada principal'
+                      is_private:
+                        type: boolean
+                        example: false
+                      url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                      download_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                      thumbnails:
+                        type: object
+                        properties:
+                          micro:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                          small:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                          medium:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                          normal:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                          large:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+        422:
+          description: 'Archivo inválido o límites excedidos'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'El archivo enviado no tiene un formato seguro permitido o excede los límites admitidos.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'El archivo enviado no tiene un formato seguro permitido o excede los límites admitidos.'
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: 'Archivo binario (`multipart/form-data`, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes.'
+                module:
+                  type: string
+                  description: 'Subcarpeta lógica de destino en `files` (`[a-z0-9_-]+`, máx. 64 caracteres). Por defecto `content`. Must match the regex /^[a-z0-9_-]+$/. Must not be greater than 64 characters.'
+                  example: content
+                  nullable: true
+                alt:
+                  type: string
+                  description: 'Texto alternativo accesible de la imagen (máx. 511 caracteres; `null` se guarda como cadena vacía `""`). Must not be greater than 511 characters.'
+                  example: 'Diagrama de antena LoRa'
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Título descriptivo opcional del archivo (máx. 511 caracteres; `null` se guarda como cadena vacía `""`). Must not be greater than 511 characters.'
+                  example: 'Esquema RF 868 MHz'
+                  nullable: true
+                is_private:
+                  type: boolean
+                  description: 'Si es `true`, almacena el archivo en el espacio privado protegido por `FilePolicy`. Acepta `"true"`, `"false"`, `"1"`, `"0"`. Por defecto `false`.'
+                  example: false
+                  nullable: true
+              required:
+                - file
+  '/api/v2/content/media/{file_id}':
+    get:
+      summary: 'Consulta los metadatos, dimensiones y miniaturas de un archivo multimedia autorizado por `FilePolicy`.'
+      operationId: consultaLosMetadatosDimensionesYMiniaturasDeUnArchivoMultimediaAutorizadoPorFilePolicy
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Detalle del archivo'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    id: 42
+                    module: content
+                    name: portada.webp
+                    original_name: portada.png
+                    mime_type: image/webp
+                    is_image: true
+                    extension: webp
+                    size: 48210
+                    width: 1280
+                    height: 720
+                    alt: 'Portada del artículo'
+                    title: 'Portada principal'
+                    is_private: false
+                    url: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                    download_url: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                    thumbnails:
+                      micro: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                      small: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                      medium: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                      normal: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                      large: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:00:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 42
+                      module:
+                        type: string
+                        example: content
+                      name:
+                        type: string
+                        example: portada.webp
+                      original_name:
+                        type: string
+                        example: portada.png
+                      mime_type:
+                        type: string
+                        example: image/webp
+                      is_image:
+                        type: boolean
+                        example: true
+                      extension:
+                        type: string
+                        example: webp
+                      size:
+                        type: integer
+                        example: 48210
+                      width:
+                        type: integer
+                        example: 1280
+                      height:
+                        type: integer
+                        example: 720
+                      alt:
+                        type: string
+                        example: 'Portada del artículo'
+                      title:
+                        type: string
+                        example: 'Portada principal'
+                      is_private:
+                        type: boolean
+                        example: false
+                      url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                      download_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                      thumbnails:
+                        type: object
+                        properties:
+                          micro:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                          small:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                          medium:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                          normal:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                          large:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+        403:
+          description: 'Sin permisos sobre el archivo privado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        404:
+          description: 'Archivo no encontrado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Recurso no encontrado'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Recurso no encontrado'
+      tags:
+        - 'Ingesta de Contenidos'
+    patch:
+      summary: 'Actualiza los textos accesibles (`alt` y/o `title`) de un archivo autorizado sin alterar el binario.'
+      operationId: actualizaLosTextosAccesiblesaltYotitleDeUnArchivoAutorizadoSinAlterarElBinario
+      description: 'Si llega `null`, se almacena como cadena vacía `""`.'
+      parameters: []
+      responses:
+        200:
+          description: 'Metadatos actualizados'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Metadatos del archivo actualizados correctamente.'
+                  data:
+                    id: 42
+                    module: content
+                    name: portada.webp
+                    original_name: portada.png
+                    mime_type: image/webp
+                    is_image: true
+                    extension: webp
+                    size: 48210
+                    width: 1280
+                    height: 720
+                    alt: 'Nuevo texto alternativo'
+                    title: 'Nuevo título'
+                    is_private: false
+                    url: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                    download_url: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                    thumbnails:
+                      micro: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                      small: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                      medium: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                      normal: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                      large: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:05:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Metadatos del archivo actualizados correctamente.'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 42
+                      module:
+                        type: string
+                        example: content
+                      name:
+                        type: string
+                        example: portada.webp
+                      original_name:
+                        type: string
+                        example: portada.png
+                      mime_type:
+                        type: string
+                        example: image/webp
+                      is_image:
+                        type: boolean
+                        example: true
+                      extension:
+                        type: string
+                        example: webp
+                      size:
+                        type: integer
+                        example: 48210
+                      width:
+                        type: integer
+                        example: 1280
+                      height:
+                        type: integer
+                        example: 720
+                      alt:
+                        type: string
+                        example: 'Nuevo texto alternativo'
+                      title:
+                        type: string
+                        example: 'Nuevo título'
+                      is_private:
+                        type: boolean
+                        example: false
+                      url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                      download_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                      thumbnails:
+                        type: object
+                        properties:
+                          micro:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                          small:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                          medium:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                          normal:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                          large:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:05:00.000000Z'
+        403:
+          description: 'Sin permisos sobre el archivo'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                alt:
+                  type: string
+                  description: 'Nuevo texto alternativo accesible del archivo (máx. 511 caracteres; `null` se guarda como `""`). Must not be greater than 511 characters.'
+                  example: 'Esquema de antena exterior actualizado'
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Nuevo título descriptivo del archivo (máx. 511 caracteres; `null` se guarda como `""`). Must not be greater than 511 characters.'
+                  example: 'Antena exterior 868 MHz'
+                  nullable: true
+    delete:
+      summary: 'Elimina un archivo autorizado junto con sus miniaturas y ficheros físicos en disco.'
+      operationId: eliminaUnArchivoAutorizadoJuntoConSusMiniaturasYFicherosFsicosEnDisco
+      description: ''
+      parameters: []
+      responses:
+        204:
+          description: 'Archivo eliminado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {}
+                properties: {}
+        403:
+          description: 'Sin permisos sobre el archivo'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+      tags:
+        - 'Ingesta de Contenidos'
+    parameters:
+      -
+        in: path
+        name: file_id
+        description: 'The ID of the file.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: file
+        description: 'Identificador del archivo en `files`.'
+        example: 42
+        required: true
+        schema:
+          type: integer
+  '/api/v2/content/media/{file_id}/replace':
+    post:
+      summary: "Sustituye los píxeles de una imagen convertible existente manteniendo exactamente su\nmismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PDF o GIF."
+      operationId: sustituyeLosPxelesDeUnaImagenConvertibleExistenteManteniendoExactamenteSuMismoidYURLsYRegenerandoSusMiniaturasInPlaceResponde422SobrePDFOGIF
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Imagen reemplazada in-place'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Imagen reemplazada correctamente manteniendo su identificador.'
+                  data:
+                    id: 42
+                    module: content
+                    name: portada.webp
+                    original_name: portada-v2.png
+                    mime_type: image/webp
+                    is_image: true
+                    extension: webp
+                    size: 51200
+                    width: 1600
+                    height: 900
+                    alt: 'Portada del artículo'
+                    title: 'Portada principal'
+                    is_private: false
+                    url: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                    download_url: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                    thumbnails:
+                      micro: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                      small: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                      medium: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                      normal: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                      large: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:10:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Imagen reemplazada correctamente manteniendo su identificador.'
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 42
+                      module:
+                        type: string
+                        example: content
+                      name:
+                        type: string
+                        example: portada.webp
+                      original_name:
+                        type: string
+                        example: portada-v2.png
+                      mime_type:
+                        type: string
+                        example: image/webp
+                      is_image:
+                        type: boolean
+                        example: true
+                      extension:
+                        type: string
+                        example: webp
+                      size:
+                        type: integer
+                        example: 51200
+                      width:
+                        type: integer
+                        example: 1600
+                      height:
+                        type: integer
+                        example: 900
+                      alt:
+                        type: string
+                        example: 'Portada del artículo'
+                      title:
+                        type: string
+                        example: 'Portada principal'
+                      is_private:
+                        type: boolean
+                        example: false
+                      url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/get/content/42/portada.webp'
+                      download_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/file/download/content/42/portada.webp'
+                      thumbnails:
+                        type: object
+                        properties:
+                          micro:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/1/portada.webp'
+                          small:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/2/portada.webp'
+                          medium:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/3/portada.webp'
+                          normal:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/4/portada.webp'
+                          large:
+                            type: string
+                            example: 'https://api.raupulus.dev/file/thumbnail/get/content/5/portada.webp'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:10:00.000000Z'
+        403:
+          description: 'Sin permisos sobre el archivo'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        422:
+          description: 'Archivo destino no convertible (PDF/GIF) o imagen inválida'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'El archivo enviado no tiene un formato seguro permitido o excede los límites admitidos.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'El archivo enviado no tiene un formato seguro permitido o excede los límites admitidos.'
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: 'Nueva imagen binaria (`multipart/form-data`, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo `id` y URLs. Must be a file. Must not be greater than 20480 kilobytes.'
+              required:
+                - file
+    parameters:
+      -
+        in: path
+        name: file_id
+        description: 'The ID of the file.'
+        example: 2
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: file
+        description: 'Identificador de la imagen a reemplazar.'
+        example: 42
+        required: true
+        schema:
+          type: integer
+  '/api/v2/content/{collection}':
+    get:
+      summary: "Lista de forma paginada las entradas de la colección indicada para una plataforma\nobligatoria (incluyendo borradores e inactivas) con filtros incrementales."
+      operationId: listaDeFormaPaginadaLasEntradasDeLaColeccinIndicadaParaUnaPlataformaObligatoriaincluyendoBorradoresEInactivasConFiltrosIncrementales
+      description: ''
+      parameters:
+        -
+          in: query
+          name: platform
+          description: 'Slug de la plataforma destino (sin valor por defecto).'
+          example: portfolio
+          required: true
+          schema:
+            type: string
+            description: 'Slug de la plataforma destino (sin valor por defecto).'
+            example: portfolio
+        -
+          in: query
+          name: per_page
+          description: 'Elementos por página (1 a 100, por defecto 25).'
+          example: 25
+          required: false
+          schema:
+            type: integer
+            description: 'Elementos por página (1 a 100, por defecto 25).'
+            example: 25
+        -
+          in: query
+          name: status
+          description: 'Filtrar por estado (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`).'
+          example: draft
+          required: false
+          schema:
+            type: string
+            description: 'Filtrar por estado (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`).'
+            example: draft
+        -
+          in: query
+          name: locale
+          description: 'Idioma (`es`).'
+          example: es
+          required: false
+          schema:
+            type: string
+            description: 'Idioma (`es`).'
+            example: es
+        -
+          in: query
+          name: updated_since
+          description: 'Fecha ISO 8601 mínima de `updated_at` (normalizada a UTC).'
+          example: '2026-12-01T00:00:00Z'
+          required: false
+          schema:
+            type: string
+            description: 'Fecha ISO 8601 mínima de `updated_at` (normalizada a UTC).'
+            example: '2026-12-01T00:00:00Z'
+        -
+          in: query
+          name: q
+          description: 'Búsqueda parcial por slug o título.'
+          example: lora
+          required: false
+          schema:
+            type: string
+            description: 'Búsqueda parcial por slug o título.'
+            example: lora
+      responses:
+        200:
+          description: 'Listado paginado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    -
+                      collection: blog
+                      platform:
+                        id: 1
+                        slug: portfolio
+                        name: Portfolio
+                      id: 10
+                      slug: guia-antenas-lora
+                      type: blog
+                      locale: es
+                      available_locales:
+                        - es
+                      title: 'Guía práctica de antenas LoRa'
+                      status: draft
+                      is_active: true
+                      featured: false
+                      is_obsolete: false
+                      public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                      scheduled_at: null
+                      published_at: null
+                      created_at: '2026-12-07T09:00:00.000000Z'
+                      updated_at: '2026-12-07T09:00:00.000000Z'
+                  meta:
+                    total: 1
+                    per_page: 25
+                    current_page: 1
+                    last_page: 1
+                    from: 1
+                    to: 1
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: array
+                    example:
+                      -
+                        collection: blog
+                        platform:
+                          id: 1
+                          slug: portfolio
+                          name: Portfolio
+                        id: 10
+                        slug: guia-antenas-lora
+                        type: blog
+                        locale: es
+                        available_locales:
+                          - es
+                        title: 'Guía práctica de antenas LoRa'
+                        status: draft
+                        is_active: true
+                        featured: false
+                        is_obsolete: false
+                        public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                        scheduled_at: null
+                        published_at: null
+                        created_at: '2026-12-07T09:00:00.000000Z'
+                        updated_at: '2026-12-07T09:00:00.000000Z'
+                    items:
+                      type: object
+                      properties:
+                        collection:
+                          type: string
+                          example: blog
+                        platform:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            slug:
+                              type: string
+                              example: portfolio
+                            name:
+                              type: string
+                              example: Portfolio
+                        id:
+                          type: integer
+                          example: 10
+                        slug:
+                          type: string
+                          example: guia-antenas-lora
+                        type:
+                          type: string
+                          example: blog
+                        locale:
+                          type: string
+                          example: es
+                        available_locales:
+                          type: array
+                          example:
+                            - es
+                          items:
+                            type: string
+                        title:
+                          type: string
+                          example: 'Guía práctica de antenas LoRa'
+                        status:
+                          type: string
+                          example: draft
+                        is_active:
+                          type: boolean
+                          example: true
+                        featured:
+                          type: boolean
+                          example: false
+                        is_obsolete:
+                          type: boolean
+                          example: false
+                        public_url:
+                          type: string
+                          example: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                        scheduled_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        published_at:
+                          type: string
+                          example: null
+                          nullable: true
+                        created_at:
+                          type: string
+                          example: '2026-12-07T09:00:00.000000Z'
+                        updated_at:
+                          type: string
+                          example: '2026-12-07T09:00:00.000000Z'
+                  meta:
+                    type: object
+                    properties:
+                      total:
+                        type: integer
+                        example: 1
+                      per_page:
+                        type: integer
+                        example: 25
+                      current_page:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      from:
+                        type: integer
+                        example: 1
+                      to:
+                        type: integer
+                        example: 1
+        404:
+          description: 'Colección no registrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'La colección solicitada no está registrada en esta instancia.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'La colección solicitada no está registrada en esta instancia.'
+        422:
+          description: 'Falta platform o filtros inválidos'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    platform:
+                      - 'El parámetro platform es obligatorio.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      platform:
+                        type: array
+                        example:
+                          - 'El parámetro platform es obligatorio.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                per_page:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 100.'
+                  example: 22
+                  nullable: true
+                status:
+                  type: string
+                  description: ''
+                  example: architecto
+                  nullable: true
+                locale:
+                  type: string
+                  description: ''
+                  example: sr_BA
+                  nullable: true
+                updated_since:
+                  type: string
+                  description: 'Must be a valid date.'
+                  example: '2026-12-07T11:11:41'
+                  nullable: true
+                q:
+                  type: string
+                  description: 'Must not be greater than 120 characters.'
+                  example: 'n'
+                  nullable: true
+              required:
+                - platform
+    post:
+      summary: 'Crea una nueva entrada en la colección y plataforma indicadas.'
+      operationId: creaUnaNuevaEntradaEnLaColeccinYPlataformaIndicadas
+      description: 'Devuelve `409 Conflict` si el slug ya existe en esa plataforma (incluso en papelera).'
+      parameters: []
+      responses:
+        201:
+          description: 'Contenido creado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Contenido creado correctamente.'
+                  data:
+                    collection: blog
+                    platform:
+                      id: 1
+                      slug: portfolio
+                      name: Portfolio
+                    id: 10
+                    slug: guia-antenas-lora
+                    type: blog
+                    locale: es
+                    available_locales:
+                      - es
+                    title: 'Guía práctica de antenas LoRa'
+                    description: 'Resumen conciso.'
+                    content: "## Introducción\n\nContenido en **Markdown**."
+                    status: draft
+                    is_active: true
+                    featured: false
+                    is_obsolete: false
+                    public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                    youtube_url: null
+                    youtube_embed_url: null
+                    cover: null
+                    gallery: []
+                    inline_files: []
+                    categories: []
+                    tags: []
+                    technologies: []
+                    seo:
+                      title: 'Guía práctica de antenas LoRa'
+                      description: 'Resumen conciso.'
+                      keywords: null
+                      image_id: null
+                      image_alt: null
+                      distribution: global
+                      revisit_after: '7 days'
+                      robots: 'index, follow'
+                      og_type: website
+                      twitter_card: summary
+                      twitter_creator: null
+                    metadata:
+                      web: null
+                      telegram_channel: null
+                      youtube_channel: null
+                      youtube_video: null
+                      youtube_video_id: null
+                      gitlab: null
+                      github: null
+                      mastodon: null
+                      twitter: null
+                    visibility:
+                      home: false
+                      menu: false
+                      footer: false
+                      sidebar: false
+                      search: true
+                      archive: false
+                      rss: false
+                      sitemap: false
+                      sitemap_news: false
+                    comments:
+                      enabled: false
+                      anonymous: false
+                    scheduled_at: null
+                    published_at: null
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:00:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Contenido creado correctamente.'
+                  data:
+                    type: object
+                    properties:
+                      collection:
+                        type: string
+                        example: blog
+                      platform:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          slug:
+                            type: string
+                            example: portfolio
+                          name:
+                            type: string
+                            example: Portfolio
+                      id:
+                        type: integer
+                        example: 10
+                      slug:
+                        type: string
+                        example: guia-antenas-lora
+                      type:
+                        type: string
+                        example: blog
+                      locale:
+                        type: string
+                        example: es
+                      available_locales:
+                        type: array
+                        example:
+                          - es
+                        items:
+                          type: string
+                      title:
+                        type: string
+                        example: 'Guía práctica de antenas LoRa'
+                      description:
+                        type: string
+                        example: 'Resumen conciso.'
+                      content:
+                        type: string
+                        example: "## Introducción\n\nContenido en **Markdown**."
+                      status:
+                        type: string
+                        example: draft
+                      is_active:
+                        type: boolean
+                        example: true
+                      featured:
+                        type: boolean
+                        example: false
+                      is_obsolete:
+                        type: boolean
+                        example: false
+                      public_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                      youtube_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      youtube_embed_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      cover:
+                        type: string
+                        example: null
+                        nullable: true
+                      gallery:
+                        type: array
+                        example: []
+                      inline_files:
+                        type: array
+                        example: []
+                      categories:
+                        type: array
+                        example: []
+                      tags:
+                        type: array
+                        example: []
+                      technologies:
+                        type: array
+                        example: []
+                      seo:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            example: 'Guía práctica de antenas LoRa'
+                          description:
+                            type: string
+                            example: 'Resumen conciso.'
+                          keywords:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_alt:
+                            type: string
+                            example: null
+                            nullable: true
+                          distribution:
+                            type: string
+                            example: global
+                          revisit_after:
+                            type: string
+                            example: '7 days'
+                          robots:
+                            type: string
+                            example: 'index, follow'
+                          og_type:
+                            type: string
+                            example: website
+                          twitter_card:
+                            type: string
+                            example: summary
+                          twitter_creator:
+                            type: string
+                            example: null
+                            nullable: true
+                      metadata:
+                        type: object
+                        properties:
+                          web:
+                            type: string
+                            example: null
+                            nullable: true
+                          telegram_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          gitlab:
+                            type: string
+                            example: null
+                            nullable: true
+                          github:
+                            type: string
+                            example: null
+                            nullable: true
+                          mastodon:
+                            type: string
+                            example: null
+                            nullable: true
+                          twitter:
+                            type: string
+                            example: null
+                            nullable: true
+                      visibility:
+                        type: object
+                        properties:
+                          home:
+                            type: boolean
+                            example: false
+                          menu:
+                            type: boolean
+                            example: false
+                          footer:
+                            type: boolean
+                            example: false
+                          sidebar:
+                            type: boolean
+                            example: false
+                          search:
+                            type: boolean
+                            example: true
+                          archive:
+                            type: boolean
+                            example: false
+                          rss:
+                            type: boolean
+                            example: false
+                          sitemap:
+                            type: boolean
+                            example: false
+                          sitemap_news:
+                            type: boolean
+                            example: false
+                      comments:
+                        type: object
+                        properties:
+                          enabled:
+                            type: boolean
+                            example: false
+                          anonymous:
+                            type: boolean
+                            example: false
+                      scheduled_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      published_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+        409:
+          description: 'Slug duplicado en la plataforma'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Ya existe un contenido con ese slug en la plataforma indicada.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Ya existe un contenido con ese slug en la plataforma indicada.'
+        422:
+          description: 'Datos inválidos'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    platform:
+                      - 'El parámetro platform es obligatorio.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      platform:
+                        type: array
+                        example:
+                          - 'El parámetro platform es obligatorio.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar `GET /api/v2/content/collections`). Must not be greater than 255 characters.'
+                  example: portfolio
+                locale:
+                  type: string
+                  description: 'Idioma del contenido (instancia monolingüe; solo acepta `es` o `null`).'
+                  example: es
+                  enum:
+                    - es
+                  nullable: true
+                slug:
+                  type: string
+                  description: 'Identificador URL único por plataforma en kebab-case (obligatorio en POST; no admite slugs reservados como `highlights`). Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters.'
+                  example: guia-antenas-lora
+                title:
+                  type: string
+                  description: 'Título de la entrada (máx. 255 caracteres). Must not be greater than 255 characters.'
+                  example: 'Guía práctica de antenas LoRa'
+                status:
+                  type: string
+                  description: 'Estado de publicación (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`). Por defecto `draft` al crear; nunca se degrada si llega `null` en PATCH. Un contenido publicado no puede retroceder a otro estado.'
+                  example: draft
+                  enum:
+                    - draft
+                    - programmed
+                    - scheduled
+                    - published
+                    - not-published
+                    - copyright-protected
+                    - to-remove
+                  nullable: true
+                is_active:
+                  type: boolean
+                  description: 'Indica si el contenido está activo. Un contenido se sirve públicamente cuando `status = published` e `is_active = true`.'
+                  example: true
+                  nullable: true
+                featured:
+                  type: boolean
+                  description: 'Marca si el contenido es destacado (`is_featured`). Por defecto `false`.'
+                  example: false
+                  nullable: true
+                description:
+                  type: string
+                  description: 'Extracto o resumen editorial (`contents.excerpt`, máx. 1023 caracteres). Must not be greater than 1023 characters.'
+                  example: 'Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.'
+                  nullable: true
+                content:
+                  type: string
+                  description: 'Cuerpo principal en Markdown nativo (saneado obligatoriamente contra XSS).'
+                  example: "## Introducción\n\nContenido en **Markdown** nativo."
+                category:
+                  type: string
+                  description: 'Nombre o slug de la categoría principal (`is_main = true`). Must not be greater than 100 characters.'
+                  example: Electrónica
+                  nullable: true
+                subcategory:
+                  type: string
+                  description: 'Nombre o slug de la subcategoría secundaria (se crea como hija de `category` si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters.'
+                  example: Radiofrecuencia
+                  nullable: true
+                categories:
+                  type: array
+                  description: 'Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Hardware
+                  items:
+                    type: string
+                tag:
+                  type: string
+                  description: 'Nombre o slug de la etiqueta principal. Must not be greater than 100 characters.'
+                  example: LoRa
+                  nullable: true
+                tags:
+                  type: array
+                  description: 'Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Programación
+                  items:
+                    type: string
+                cover_file_id:
+                  type: integer
+                  description: 'ID de un archivo de imagen subido previamente vía `POST /api/v2/content/media`.'
+                  example: 41
+                  nullable: true
+                inline_file_ids:
+                  type: array
+                  description: 'ID numérico de un registro `File` existente en disco y autorizado para el actor.'
+                  example:
+                    - 42
+                  items:
+                    type: integer
+                gallery:
+                  type: array
+                  description: 'Imágenes ordenadas de la galería propia (`aspect_ratio = free`, máx. 30). El texto `alt` vive en `files.alt`. Must not have more than 30 items.'
+                  example:
+                    -
+                      file_id: 43
+                      caption: 'Mástil en azotea despejada'
+                      position: 0
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      file_id:
+                        type: integer
+                        description: 'ID de un registro `File` de tipo imagen válido en BD y disco.'
+                        example: 43
+                      caption:
+                        type: string
+                        description: 'Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters.'
+                        example: 'Mástil en azotea despejada'
+                        nullable: true
+                      position:
+                        type: integer
+                        description: 'Posición de ordenación en la galería (`0` a `1000`). Must be at least 0. Must not be greater than 1000.'
+                        example: 0
+                        nullable: true
+                    required:
+                      - file_id
+                youtube_url:
+                  type: string
+                  description: 'URL opcional de vídeo de YouTube (`watch?v=`, `youtu.be/`, `embed/`, `shorts/`). Se normaliza en `content_metadata`. Must match the regex #^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/|youtube-nocookie\.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&][^\s]*)?$#i. Must not be greater than 255 characters.'
+                  example: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+                  nullable: true
+                seo:
+                  type: object
+                  description: 'Metadatos SEO (`content_seo`). En PATCH solo se actualizan las subclaves enviadas.'
+                  example:
+                    title: 'Guía de antenas LoRa'
+                    description: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                    keywords: 'lora, antenas, dbi'
+                  properties:
+                    title:
+                      type: string
+                      description: 'Título Open Graph / SEO (`content_seo.og_title`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Guía de antenas LoRa'
+                      nullable: true
+                    description:
+                      type: string
+                      description: 'Meta descripción SEO (`content_seo.description`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                      nullable: true
+                    keywords:
+                      type: string
+                      description: 'Palabras clave SEO separadas por comas (`content_seo.keywords`, máx. 511 caracteres). Must not be greater than 511 characters.'
+                      example: 'lora, antenas, dbi'
+                      nullable: true
+                  nullable: true
+                published_at:
+                  type: string
+                  description: 'Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                created_at:
+                  type: string
+                  description: 'Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-01T09:00:00+01:00'
+                  nullable: true
+                updated_at:
+                  type: string
+                  description: 'Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                extra:
+                  type: object
+                  description: 'Opciones extendidas de `Content`: `technologies`, `visibility`, `comments`, `is_obsolete`, `scheduled_at`, `metadata` y campos avanzados de `seo`.'
+                  example:
+                    technologies:
+                      - Laravel
+                      - ESP32
+                    is_obsolete: false
+                    visibility:
+                      home: true
+                      search: true
+                    comments:
+                      enabled: true
+                      anonymous: false
+                  properties:
+                    seo:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        image_id:
+                          type: integer
+                          description: ''
+                          example: 16
+                          nullable: true
+                  nullable: true
+              required:
+                - platform
+                - slug
+                - title
+                - content
+    parameters:
+      -
+        in: path
+        name: collection
+        description: 'Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products).'
+        example: blog
+        required: true
+        schema:
+          type: string
+  '/api/v2/content/{collection}/{slug}':
+    get:
+      summary: 'Consulta una entrada por colección, slug y plataforma obligatoria (incluyendo borradores e inactivas).'
+      operationId: consultaUnaEntradaPorColeccinSlugYPlataformaObligatoriaincluyendoBorradoresEInactivas
+      description: ''
+      parameters:
+        -
+          in: query
+          name: platform
+          description: 'Slug de la plataforma destino.'
+          example: portfolio
+          required: true
+          schema:
+            type: string
+            description: 'Slug de la plataforma destino.'
+            example: portfolio
+        -
+          in: query
+          name: locale
+          description: 'Idioma (`es`).'
+          example: es
+          required: false
+          schema:
+            type: string
+            description: 'Idioma (`es`).'
+            example: es
+      responses:
+        200:
+          description: 'Detalle de entrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Operación exitosa'
+                  data:
+                    collection: blog
+                    platform:
+                      id: 1
+                      slug: portfolio
+                      name: Portfolio
+                    id: 10
+                    slug: guia-antenas-lora
+                    type: blog
+                    locale: es
+                    available_locales:
+                      - es
+                    title: 'Guía práctica de antenas LoRa'
+                    description: 'Resumen conciso.'
+                    content: "## Introducción\n\nContenido en **Markdown**."
+                    status: draft
+                    is_active: true
+                    featured: false
+                    is_obsolete: false
+                    public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                    youtube_url: null
+                    youtube_embed_url: null
+                    cover: null
+                    gallery: []
+                    inline_files: []
+                    categories: []
+                    tags: []
+                    technologies: []
+                    seo:
+                      title: 'Guía práctica de antenas LoRa'
+                      description: 'Resumen conciso.'
+                      keywords: null
+                      image_id: null
+                      image_alt: null
+                      distribution: global
+                      revisit_after: '7 days'
+                      robots: 'index, follow'
+                      og_type: website
+                      twitter_card: summary
+                      twitter_creator: null
+                    metadata:
+                      web: null
+                      telegram_channel: null
+                      youtube_channel: null
+                      youtube_video: null
+                      youtube_video_id: null
+                      gitlab: null
+                      github: null
+                      mastodon: null
+                      twitter: null
+                    visibility:
+                      home: false
+                      menu: false
+                      footer: false
+                      sidebar: false
+                      search: true
+                      archive: false
+                      rss: false
+                      sitemap: false
+                      sitemap_news: false
+                    comments:
+                      enabled: false
+                      anonymous: false
+                    scheduled_at: null
+                    published_at: null
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:00:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Operación exitosa'
+                  data:
+                    type: object
+                    properties:
+                      collection:
+                        type: string
+                        example: blog
+                      platform:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          slug:
+                            type: string
+                            example: portfolio
+                          name:
+                            type: string
+                            example: Portfolio
+                      id:
+                        type: integer
+                        example: 10
+                      slug:
+                        type: string
+                        example: guia-antenas-lora
+                      type:
+                        type: string
+                        example: blog
+                      locale:
+                        type: string
+                        example: es
+                      available_locales:
+                        type: array
+                        example:
+                          - es
+                        items:
+                          type: string
+                      title:
+                        type: string
+                        example: 'Guía práctica de antenas LoRa'
+                      description:
+                        type: string
+                        example: 'Resumen conciso.'
+                      content:
+                        type: string
+                        example: "## Introducción\n\nContenido en **Markdown**."
+                      status:
+                        type: string
+                        example: draft
+                      is_active:
+                        type: boolean
+                        example: true
+                      featured:
+                        type: boolean
+                        example: false
+                      is_obsolete:
+                        type: boolean
+                        example: false
+                      public_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                      youtube_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      youtube_embed_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      cover:
+                        type: string
+                        example: null
+                        nullable: true
+                      gallery:
+                        type: array
+                        example: []
+                      inline_files:
+                        type: array
+                        example: []
+                      categories:
+                        type: array
+                        example: []
+                      tags:
+                        type: array
+                        example: []
+                      technologies:
+                        type: array
+                        example: []
+                      seo:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            example: 'Guía práctica de antenas LoRa'
+                          description:
+                            type: string
+                            example: 'Resumen conciso.'
+                          keywords:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_alt:
+                            type: string
+                            example: null
+                            nullable: true
+                          distribution:
+                            type: string
+                            example: global
+                          revisit_after:
+                            type: string
+                            example: '7 days'
+                          robots:
+                            type: string
+                            example: 'index, follow'
+                          og_type:
+                            type: string
+                            example: website
+                          twitter_card:
+                            type: string
+                            example: summary
+                          twitter_creator:
+                            type: string
+                            example: null
+                            nullable: true
+                      metadata:
+                        type: object
+                        properties:
+                          web:
+                            type: string
+                            example: null
+                            nullable: true
+                          telegram_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          gitlab:
+                            type: string
+                            example: null
+                            nullable: true
+                          github:
+                            type: string
+                            example: null
+                            nullable: true
+                          mastodon:
+                            type: string
+                            example: null
+                            nullable: true
+                          twitter:
+                            type: string
+                            example: null
+                            nullable: true
+                      visibility:
+                        type: object
+                        properties:
+                          home:
+                            type: boolean
+                            example: false
+                          menu:
+                            type: boolean
+                            example: false
+                          footer:
+                            type: boolean
+                            example: false
+                          sidebar:
+                            type: boolean
+                            example: false
+                          search:
+                            type: boolean
+                            example: true
+                          archive:
+                            type: boolean
+                            example: false
+                          rss:
+                            type: boolean
+                            example: false
+                          sitemap:
+                            type: boolean
+                            example: false
+                          sitemap_news:
+                            type: boolean
+                            example: false
+                      comments:
+                        type: object
+                        properties:
+                          enabled:
+                            type: boolean
+                            example: false
+                          anonymous:
+                            type: boolean
+                            example: false
+                      scheduled_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      published_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+        403:
+          description: 'Sin permisos (Admin sobre contenido de SuperAdmin)'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        404:
+          description: 'Colección o entrada no encontrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Recurso no encontrado'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Recurso no encontrado'
+        422:
+          description: 'Falta platform o locale inválido'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    platform:
+                      - 'El parámetro platform es obligatorio.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      platform:
+                        type: array
+                        example:
+                          - 'El parámetro platform es obligatorio.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                locale:
+                  type: string
+                  description: ''
+                  example: sr_BA
+                  nullable: true
+              required:
+                - platform
+    put:
+      summary: "Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial\nsin pisar subclaves SEO omitidas ni degradar `status` si llega `null`)."
+      operationId: actualizaUnaEntradaExistentePUTActualizacinCompletaOPATCHActualizacinParcialSinPisarSubclavesSEOOmitidasNiDegradarstatusSiLleganull
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Contenido actualizado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Contenido actualizado correctamente.'
+                  data:
+                    collection: blog
+                    platform:
+                      id: 1
+                      slug: portfolio
+                      name: Portfolio
+                    id: 10
+                    slug: guia-antenas-lora
+                    type: blog
+                    locale: es
+                    available_locales:
+                      - es
+                    title: 'Guía actualizada'
+                    description: 'Resumen actualizado.'
+                    content: "## Introducción\n\nContenido actualizado."
+                    status: published
+                    is_active: true
+                    featured: true
+                    is_obsolete: false
+                    public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                    youtube_url: null
+                    youtube_embed_url: null
+                    cover: null
+                    gallery: []
+                    inline_files: []
+                    categories: []
+                    tags: []
+                    technologies: []
+                    seo:
+                      title: 'Guía actualizada'
+                      description: 'Resumen actualizado.'
+                      keywords: null
+                      image_id: null
+                      image_alt: null
+                      distribution: global
+                      revisit_after: '7 days'
+                      robots: 'index, follow'
+                      og_type: website
+                      twitter_card: summary
+                      twitter_creator: null
+                    metadata:
+                      web: null
+                      telegram_channel: null
+                      youtube_channel: null
+                      youtube_video: null
+                      youtube_video_id: null
+                      gitlab: null
+                      github: null
+                      mastodon: null
+                      twitter: null
+                    visibility:
+                      home: false
+                      menu: false
+                      footer: false
+                      sidebar: false
+                      search: true
+                      archive: false
+                      rss: false
+                      sitemap: false
+                      sitemap_news: false
+                    comments:
+                      enabled: false
+                      anonymous: false
+                    scheduled_at: null
+                    published_at: '2026-12-07T09:05:00.000000Z'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:05:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Contenido actualizado correctamente.'
+                  data:
+                    type: object
+                    properties:
+                      collection:
+                        type: string
+                        example: blog
+                      platform:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          slug:
+                            type: string
+                            example: portfolio
+                          name:
+                            type: string
+                            example: Portfolio
+                      id:
+                        type: integer
+                        example: 10
+                      slug:
+                        type: string
+                        example: guia-antenas-lora
+                      type:
+                        type: string
+                        example: blog
+                      locale:
+                        type: string
+                        example: es
+                      available_locales:
+                        type: array
+                        example:
+                          - es
+                        items:
+                          type: string
+                      title:
+                        type: string
+                        example: 'Guía actualizada'
+                      description:
+                        type: string
+                        example: 'Resumen actualizado.'
+                      content:
+                        type: string
+                        example: "## Introducción\n\nContenido actualizado."
+                      status:
+                        type: string
+                        example: published
+                      is_active:
+                        type: boolean
+                        example: true
+                      featured:
+                        type: boolean
+                        example: true
+                      is_obsolete:
+                        type: boolean
+                        example: false
+                      public_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                      youtube_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      youtube_embed_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      cover:
+                        type: string
+                        example: null
+                        nullable: true
+                      gallery:
+                        type: array
+                        example: []
+                      inline_files:
+                        type: array
+                        example: []
+                      categories:
+                        type: array
+                        example: []
+                      tags:
+                        type: array
+                        example: []
+                      technologies:
+                        type: array
+                        example: []
+                      seo:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            example: 'Guía actualizada'
+                          description:
+                            type: string
+                            example: 'Resumen actualizado.'
+                          keywords:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_alt:
+                            type: string
+                            example: null
+                            nullable: true
+                          distribution:
+                            type: string
+                            example: global
+                          revisit_after:
+                            type: string
+                            example: '7 days'
+                          robots:
+                            type: string
+                            example: 'index, follow'
+                          og_type:
+                            type: string
+                            example: website
+                          twitter_card:
+                            type: string
+                            example: summary
+                          twitter_creator:
+                            type: string
+                            example: null
+                            nullable: true
+                      metadata:
+                        type: object
+                        properties:
+                          web:
+                            type: string
+                            example: null
+                            nullable: true
+                          telegram_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          gitlab:
+                            type: string
+                            example: null
+                            nullable: true
+                          github:
+                            type: string
+                            example: null
+                            nullable: true
+                          mastodon:
+                            type: string
+                            example: null
+                            nullable: true
+                          twitter:
+                            type: string
+                            example: null
+                            nullable: true
+                      visibility:
+                        type: object
+                        properties:
+                          home:
+                            type: boolean
+                            example: false
+                          menu:
+                            type: boolean
+                            example: false
+                          footer:
+                            type: boolean
+                            example: false
+                          sidebar:
+                            type: boolean
+                            example: false
+                          search:
+                            type: boolean
+                            example: true
+                          archive:
+                            type: boolean
+                            example: false
+                          rss:
+                            type: boolean
+                            example: false
+                          sitemap:
+                            type: boolean
+                            example: false
+                          sitemap_news:
+                            type: boolean
+                            example: false
+                      comments:
+                        type: object
+                        properties:
+                          enabled:
+                            type: boolean
+                            example: false
+                          anonymous:
+                            type: boolean
+                            example: false
+                      scheduled_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      published_at:
+                        type: string
+                        example: '2026-12-07T09:05:00.000000Z'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:05:00.000000Z'
+        403:
+          description: 'Sin permisos sobre la entrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        404:
+          description: 'Colección o entrada no encontrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Recurso no encontrado'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Recurso no encontrado'
+        409:
+          description: 'Página bloqueada por otro editor'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'La página está bloqueada por otro editor en este momento.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'La página está bloqueada por otro editor en este momento.'
+        422:
+          description: 'Validación o transición de estado inválida'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    status_id:
+                      - 'Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca «Activo»; para quitarlo del todo, elimínalo.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      status_id:
+                        type: array
+                        example:
+                          - 'Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca «Activo»; para quitarlo del todo, elimínalo.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar `GET /api/v2/content/collections`). Must not be greater than 255 characters.'
+                  example: portfolio
+                locale:
+                  type: string
+                  description: 'Idioma del contenido (instancia monolingüe; solo acepta `es` o `null`).'
+                  example: es
+                  enum:
+                    - es
+                  nullable: true
+                slug:
+                  type: string
+                  description: 'Slug URL opcional; se utiliza el de la ruta. Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters.'
+                  example: guia-antenas-lora
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Título de la entrada (máx. 255 caracteres). Must not be greater than 255 characters.'
+                  example: 'Guía práctica de antenas LoRa'
+                status:
+                  type: string
+                  description: 'Estado de publicación (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`). Por defecto `draft` al crear; nunca se degrada si llega `null` en PATCH. Un contenido publicado no puede retroceder a otro estado.'
+                  example: draft
+                  enum:
+                    - draft
+                    - programmed
+                    - scheduled
+                    - published
+                    - not-published
+                    - copyright-protected
+                    - to-remove
+                  nullable: true
+                is_active:
+                  type: boolean
+                  description: 'Indica si el contenido está activo. Un contenido se sirve públicamente cuando `status = published` e `is_active = true`.'
+                  example: true
+                  nullable: true
+                featured:
+                  type: boolean
+                  description: 'Marca si el contenido es destacado (`is_featured`). Por defecto `false`.'
+                  example: false
+                  nullable: true
+                description:
+                  type: string
+                  description: 'Extracto o resumen editorial (`contents.excerpt`, máx. 1023 caracteres). Must not be greater than 1023 characters.'
+                  example: 'Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.'
+                  nullable: true
+                content:
+                  type: string
+                  description: 'Cuerpo principal en Markdown nativo (saneado obligatoriamente contra XSS).'
+                  example: "## Introducción\n\nContenido en **Markdown** nativo."
+                category:
+                  type: string
+                  description: 'Nombre o slug de la categoría principal (`is_main = true`). Must not be greater than 100 characters.'
+                  example: Electrónica
+                  nullable: true
+                subcategory:
+                  type: string
+                  description: 'Nombre o slug de la subcategoría secundaria (se crea como hija de `category` si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters.'
+                  example: Radiofrecuencia
+                  nullable: true
+                categories:
+                  type: array
+                  description: 'Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Hardware
+                  items:
+                    type: string
+                tag:
+                  type: string
+                  description: 'Nombre o slug de la etiqueta principal. Must not be greater than 100 characters.'
+                  example: LoRa
+                  nullable: true
+                tags:
+                  type: array
+                  description: 'Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Programación
+                  items:
+                    type: string
+                cover_file_id:
+                  type: integer
+                  description: 'ID de un archivo de imagen subido previamente vía `POST /api/v2/content/media`.'
+                  example: 41
+                  nullable: true
+                inline_file_ids:
+                  type: array
+                  description: 'ID numérico de un registro `File` existente en disco y autorizado para el actor.'
+                  example:
+                    - 42
+                  items:
+                    type: integer
+                gallery:
+                  type: array
+                  description: 'Imágenes ordenadas de la galería propia (`aspect_ratio = free`, máx. 30). El texto `alt` vive en `files.alt`. Must not have more than 30 items.'
+                  example:
+                    -
+                      file_id: 43
+                      caption: 'Mástil en azotea despejada'
+                      position: 0
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      file_id:
+                        type: integer
+                        description: 'ID de un registro `File` de tipo imagen válido en BD y disco.'
+                        example: 43
+                      caption:
+                        type: string
+                        description: 'Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters.'
+                        example: 'Mástil en azotea despejada'
+                        nullable: true
+                      position:
+                        type: integer
+                        description: 'Posición de ordenación en la galería (`0` a `1000`). Must be at least 0. Must not be greater than 1000.'
+                        example: 0
+                        nullable: true
+                    required:
+                      - file_id
+                youtube_url:
+                  type: string
+                  description: 'URL opcional de vídeo de YouTube (`watch?v=`, `youtu.be/`, `embed/`, `shorts/`). Se normaliza en `content_metadata`. Must match the regex #^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/|youtube-nocookie\.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&][^\s]*)?$#i. Must not be greater than 255 characters.'
+                  example: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+                  nullable: true
+                seo:
+                  type: object
+                  description: 'Metadatos SEO (`content_seo`). En PATCH solo se actualizan las subclaves enviadas.'
+                  example:
+                    title: 'Guía de antenas LoRa'
+                    description: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                    keywords: 'lora, antenas, dbi'
+                  properties:
+                    title:
+                      type: string
+                      description: 'Título Open Graph / SEO (`content_seo.og_title`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Guía de antenas LoRa'
+                      nullable: true
+                    description:
+                      type: string
+                      description: 'Meta descripción SEO (`content_seo.description`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                      nullable: true
+                    keywords:
+                      type: string
+                      description: 'Palabras clave SEO separadas por comas (`content_seo.keywords`, máx. 511 caracteres). Must not be greater than 511 characters.'
+                      example: 'lora, antenas, dbi'
+                      nullable: true
+                  nullable: true
+                published_at:
+                  type: string
+                  description: 'Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                created_at:
+                  type: string
+                  description: 'Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-01T09:00:00+01:00'
+                  nullable: true
+                updated_at:
+                  type: string
+                  description: 'Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                extra:
+                  type: object
+                  description: 'Opciones extendidas de `Content`: `technologies`, `visibility`, `comments`, `is_obsolete`, `scheduled_at`, `metadata` y campos avanzados de `seo`.'
+                  example:
+                    technologies:
+                      - Laravel
+                      - ESP32
+                    is_obsolete: false
+                    visibility:
+                      home: true
+                      search: true
+                    comments:
+                      enabled: true
+                      anonymous: false
+                  properties:
+                    seo:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        image_id:
+                          type: integer
+                          description: ''
+                          example: 16
+                          nullable: true
+                  nullable: true
+              required:
+                - platform
+                - title
+                - content
+    patch:
+      summary: "Actualiza una entrada existente (`PUT` actualización completa o `PATCH` actualización parcial\nsin pisar subclaves SEO omitidas ni degradar `status` si llega `null`)."
+      operationId: actualizaUnaEntradaExistentePUTActualizacinCompletaOPATCHActualizacinParcialSinPisarSubclavesSEOOmitidasNiDegradarstatusSiLleganull
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: 'Contenido actualizado'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: true
+                  message: 'Contenido actualizado correctamente.'
+                  data:
+                    collection: blog
+                    platform:
+                      id: 1
+                      slug: portfolio
+                      name: Portfolio
+                    id: 10
+                    slug: guia-antenas-lora
+                    type: blog
+                    locale: es
+                    available_locales:
+                      - es
+                    title: 'Guía actualizada'
+                    description: 'Resumen actualizado.'
+                    content: "## Introducción\n\nContenido actualizado."
+                    status: published
+                    is_active: true
+                    featured: true
+                    is_obsolete: false
+                    public_url: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                    youtube_url: null
+                    youtube_embed_url: null
+                    cover: null
+                    gallery: []
+                    inline_files: []
+                    categories: []
+                    tags: []
+                    technologies: []
+                    seo:
+                      title: 'Guía actualizada'
+                      description: 'Resumen actualizado.'
+                      keywords: null
+                      image_id: null
+                      image_alt: null
+                      distribution: global
+                      revisit_after: '7 days'
+                      robots: 'index, follow'
+                      og_type: website
+                      twitter_card: summary
+                      twitter_creator: null
+                    metadata:
+                      web: null
+                      telegram_channel: null
+                      youtube_channel: null
+                      youtube_video: null
+                      youtube_video_id: null
+                      gitlab: null
+                      github: null
+                      mastodon: null
+                      twitter: null
+                    visibility:
+                      home: false
+                      menu: false
+                      footer: false
+                      sidebar: false
+                      search: true
+                      archive: false
+                      rss: false
+                      sitemap: false
+                      sitemap_news: false
+                    comments:
+                      enabled: false
+                      anonymous: false
+                    scheduled_at: null
+                    published_at: '2026-12-07T09:05:00.000000Z'
+                    created_at: '2026-12-07T09:00:00.000000Z'
+                    updated_at: '2026-12-07T09:05:00.000000Z'
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: 'Contenido actualizado correctamente.'
+                  data:
+                    type: object
+                    properties:
+                      collection:
+                        type: string
+                        example: blog
+                      platform:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                            example: 1
+                          slug:
+                            type: string
+                            example: portfolio
+                          name:
+                            type: string
+                            example: Portfolio
+                      id:
+                        type: integer
+                        example: 10
+                      slug:
+                        type: string
+                        example: guia-antenas-lora
+                      type:
+                        type: string
+                        example: blog
+                      locale:
+                        type: string
+                        example: es
+                      available_locales:
+                        type: array
+                        example:
+                          - es
+                        items:
+                          type: string
+                      title:
+                        type: string
+                        example: 'Guía actualizada'
+                      description:
+                        type: string
+                        example: 'Resumen actualizado.'
+                      content:
+                        type: string
+                        example: "## Introducción\n\nContenido actualizado."
+                      status:
+                        type: string
+                        example: published
+                      is_active:
+                        type: boolean
+                        example: true
+                      featured:
+                        type: boolean
+                        example: true
+                      is_obsolete:
+                        type: boolean
+                        example: false
+                      public_url:
+                        type: string
+                        example: 'https://api.raupulus.dev/api/v2/platforms/portfolio/contents/guia-antenas-lora'
+                      youtube_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      youtube_embed_url:
+                        type: string
+                        example: null
+                        nullable: true
+                      cover:
+                        type: string
+                        example: null
+                        nullable: true
+                      gallery:
+                        type: array
+                        example: []
+                      inline_files:
+                        type: array
+                        example: []
+                      categories:
+                        type: array
+                        example: []
+                      tags:
+                        type: array
+                        example: []
+                      technologies:
+                        type: array
+                        example: []
+                      seo:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                            example: 'Guía actualizada'
+                          description:
+                            type: string
+                            example: 'Resumen actualizado.'
+                          keywords:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          image_alt:
+                            type: string
+                            example: null
+                            nullable: true
+                          distribution:
+                            type: string
+                            example: global
+                          revisit_after:
+                            type: string
+                            example: '7 days'
+                          robots:
+                            type: string
+                            example: 'index, follow'
+                          og_type:
+                            type: string
+                            example: website
+                          twitter_card:
+                            type: string
+                            example: summary
+                          twitter_creator:
+                            type: string
+                            example: null
+                            nullable: true
+                      metadata:
+                        type: object
+                        properties:
+                          web:
+                            type: string
+                            example: null
+                            nullable: true
+                          telegram_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_channel:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video:
+                            type: string
+                            example: null
+                            nullable: true
+                          youtube_video_id:
+                            type: string
+                            example: null
+                            nullable: true
+                          gitlab:
+                            type: string
+                            example: null
+                            nullable: true
+                          github:
+                            type: string
+                            example: null
+                            nullable: true
+                          mastodon:
+                            type: string
+                            example: null
+                            nullable: true
+                          twitter:
+                            type: string
+                            example: null
+                            nullable: true
+                      visibility:
+                        type: object
+                        properties:
+                          home:
+                            type: boolean
+                            example: false
+                          menu:
+                            type: boolean
+                            example: false
+                          footer:
+                            type: boolean
+                            example: false
+                          sidebar:
+                            type: boolean
+                            example: false
+                          search:
+                            type: boolean
+                            example: true
+                          archive:
+                            type: boolean
+                            example: false
+                          rss:
+                            type: boolean
+                            example: false
+                          sitemap:
+                            type: boolean
+                            example: false
+                          sitemap_news:
+                            type: boolean
+                            example: false
+                      comments:
+                        type: object
+                        properties:
+                          enabled:
+                            type: boolean
+                            example: false
+                          anonymous:
+                            type: boolean
+                            example: false
+                      scheduled_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      published_at:
+                        type: string
+                        example: '2026-12-07T09:05:00.000000Z'
+                      created_at:
+                        type: string
+                        example: '2026-12-07T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-12-07T09:05:00.000000Z'
+        403:
+          description: 'Sin permisos sobre la entrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        404:
+          description: 'Colección o entrada no encontrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Recurso no encontrado'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Recurso no encontrado'
+        409:
+          description: 'Página bloqueada por otro editor'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'La página está bloqueada por otro editor en este momento.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'La página está bloqueada por otro editor en este momento.'
+        422:
+          description: 'Validación o transición de estado inválida'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    status_id:
+                      - 'Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca «Activo»; para quitarlo del todo, elimínalo.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      status_id:
+                        type: array
+                        example:
+                          - 'Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca «Activo»; para quitarlo del todo, elimínalo.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Slug obligatorio de la plataforma destino (sin plataforma por defecto; consultar `GET /api/v2/content/collections`). Must not be greater than 255 characters.'
+                  example: portfolio
+                locale:
+                  type: string
+                  description: 'Idioma del contenido (instancia monolingüe; solo acepta `es` o `null`).'
+                  example: es
+                  enum:
+                    - es
+                  nullable: true
+                slug:
+                  type: string
+                  description: 'Slug URL opcional; se utiliza el de la ruta. Must match the regex /^[a-z0-9]+(?:-[a-z0-9]+)*$/. Must not be one of <code>highlights</code> Must not be greater than 255 characters.'
+                  example: guia-antenas-lora
+                  nullable: true
+                title:
+                  type: string
+                  description: 'Título de la entrada (máx. 255 caracteres; opcional en PATCH). Must not be greater than 255 characters.'
+                  example: 'Guía práctica de antenas LoRa'
+                status:
+                  type: string
+                  description: 'Estado de publicación (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`). Por defecto `draft` al crear; nunca se degrada si llega `null` en PATCH. Un contenido publicado no puede retroceder a otro estado.'
+                  example: draft
+                  enum:
+                    - draft
+                    - programmed
+                    - scheduled
+                    - published
+                    - not-published
+                    - copyright-protected
+                    - to-remove
+                  nullable: true
+                is_active:
+                  type: boolean
+                  description: 'Indica si el contenido está activo. Un contenido se sirve públicamente cuando `status = published` e `is_active = true`.'
+                  example: true
+                  nullable: true
+                featured:
+                  type: boolean
+                  description: 'Marca si el contenido es destacado (`is_featured`). Por defecto `false`.'
+                  example: false
+                  nullable: true
+                description:
+                  type: string
+                  description: 'Extracto o resumen editorial (`contents.excerpt`, máx. 1023 caracteres). Must not be greater than 1023 characters.'
+                  example: 'Resumen conciso sobre ganancia dBi y línea de visión en bandas ISM.'
+                  nullable: true
+                content:
+                  type: string
+                  description: 'Cuerpo principal en Markdown nativo (opcional en PATCH; saneado obligatoriamente contra XSS).'
+                  example: "## Introducción\n\nContenido en **Markdown** nativo."
+                category:
+                  type: string
+                  description: 'Nombre o slug de la categoría principal (`is_main = true`). Must not be greater than 100 characters.'
+                  example: Electrónica
+                  nullable: true
+                subcategory:
+                  type: string
+                  description: 'Nombre o slug de la subcategoría secundaria (se crea como hija de `category` si no existe; nunca reparenta categorías raíz existentes). Must not be greater than 100 characters.'
+                  example: Radiofrecuencia
+                  nullable: true
+                categories:
+                  type: array
+                  description: 'Nombre o slug de cada categoría adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Hardware
+                  items:
+                    type: string
+                tag:
+                  type: string
+                  description: 'Nombre o slug de la etiqueta principal. Must not be greater than 100 characters.'
+                  example: LoRa
+                  nullable: true
+                tags:
+                  type: array
+                  description: 'Nombre o slug de cada etiqueta adicional (máx. 100 caracteres). Must not be greater than 100 characters.'
+                  example:
+                    - Programación
+                  items:
+                    type: string
+                cover_file_id:
+                  type: integer
+                  description: 'ID de un archivo de imagen subido previamente vía `POST /api/v2/content/media`.'
+                  example: 41
+                  nullable: true
+                inline_file_ids:
+                  type: array
+                  description: 'ID numérico de un registro `File` existente en disco y autorizado para el actor.'
+                  example:
+                    - 42
+                  items:
+                    type: integer
+                gallery:
+                  type: array
+                  description: 'Imágenes ordenadas de la galería propia (`aspect_ratio = free`, máx. 30). El texto `alt` vive en `files.alt`. Must not have more than 30 items.'
+                  example:
+                    -
+                      file_id: 43
+                      caption: 'Mástil en azotea despejada'
+                      position: 0
+                  items:
+                    type: object
+                    nullable: true
+                    properties:
+                      file_id:
+                        type: integer
+                        description: 'ID de un registro `File` de tipo imagen válido en BD y disco.'
+                        example: 43
+                      caption:
+                        type: string
+                        description: 'Pie de foto opcional en la galería (máx. 511 caracteres). Must not be greater than 511 characters.'
+                        example: 'Mástil en azotea despejada'
+                        nullable: true
+                      position:
+                        type: integer
+                        description: 'Posición de ordenación en la galería (`0` a `1000`). Must be at least 0. Must not be greater than 1000.'
+                        example: 0
+                        nullable: true
+                    required:
+                      - file_id
+                youtube_url:
+                  type: string
+                  description: 'URL opcional de vídeo de YouTube (`watch?v=`, `youtu.be/`, `embed/`, `shorts/`). Se normaliza en `content_metadata`. Must match the regex #^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/|youtube-nocookie\.com/embed/)([A-Za-z0-9_-]{6,20})(?:[?&][^\s]*)?$#i. Must not be greater than 255 characters.'
+                  example: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+                  nullable: true
+                seo:
+                  type: object
+                  description: 'Metadatos SEO (`content_seo`). En PATCH solo se actualizan las subclaves enviadas.'
+                  example:
+                    title: 'Guía de antenas LoRa'
+                    description: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                    keywords: 'lora, antenas, dbi'
+                  properties:
+                    title:
+                      type: string
+                      description: 'Título Open Graph / SEO (`content_seo.og_title`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Guía de antenas LoRa'
+                      nullable: true
+                    description:
+                      type: string
+                      description: 'Meta descripción SEO (`content_seo.description`, máx. 255 caracteres). Must not be greater than 255 characters.'
+                      example: 'Cómo elegir antenas y calcular ganancia en redes LoRa.'
+                      nullable: true
+                    keywords:
+                      type: string
+                      description: 'Palabras clave SEO separadas por comas (`content_seo.keywords`, máx. 511 caracteres). Must not be greater than 511 characters.'
+                      example: 'lora, antenas, dbi'
+                      nullable: true
+                  nullable: true
+                published_at:
+                  type: string
+                  description: 'Fecha de publicación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                created_at:
+                  type: string
+                  description: 'Fecha original de creación ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-01T09:00:00+01:00'
+                  nullable: true
+                updated_at:
+                  type: string
+                  description: 'Fecha de última edición ISO 8601 (normalizada a UTC). Must be a valid date.'
+                  example: '2026-12-07T10:00:00+01:00'
+                  nullable: true
+                extra:
+                  type: object
+                  description: 'Opciones extendidas de `Content`: `technologies`, `visibility`, `comments`, `is_obsolete`, `scheduled_at`, `metadata` y campos avanzados de `seo`.'
+                  example:
+                    technologies:
+                      - Laravel
+                      - ESP32
+                    is_obsolete: false
+                    visibility:
+                      home: true
+                      search: true
+                    comments:
+                      enabled: true
+                      anonymous: false
+                  properties:
+                    seo:
+                      type: object
+                      description: ''
+                      example: []
+                      properties:
+                        image_id:
+                          type: integer
+                          description: ''
+                          example: 16
+                          nullable: true
+                  nullable: true
+              required:
+                - platform
+    delete:
+      summary: 'Elimina lógicamente (`SoftDeletes`) la entrada indicada para la plataforma obligatoria.'
+      operationId: eliminaLgicamenteSoftDeletesLaEntradaIndicadaParaLaPlataformaObligatoria
+      description: ''
+      parameters:
+        -
+          in: query
+          name: platform
+          description: 'Slug de la plataforma destino.'
+          example: portfolio
+          required: true
+          schema:
+            type: string
+            description: 'Slug de la plataforma destino.'
+            example: portfolio
+      responses:
+        204:
+          description: 'Entrada eliminada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {}
+                properties: {}
+        403:
+          description: 'Sin permisos sobre la entrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'No autorizado para realizar esta acción'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'No autorizado para realizar esta acción'
+        404:
+          description: 'Entrada no encontrada'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Recurso no encontrado'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Recurso no encontrado'
+        422:
+          description: 'Falta platform'
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    platform:
+                      - 'El parámetro platform es obligatorio.'
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: 'Los datos proporcionados no son válidos.'
+                  errors:
+                    type: object
+                    properties:
+                      platform:
+                        type: array
+                        example:
+                          - 'El parámetro platform es obligatorio.'
+                        items:
+                          type: string
+      tags:
+        - 'Ingesta de Contenidos'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+              required:
+                - platform
+    parameters:
+      -
+        in: path
+        name: collection
+        description: 'Colección destino o alias.'
+        example: blog
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: slug
+        description: 'Slug de la entrada.'
+        example: guia-antenas-lora
+        required: true
+        schema:
+          type: string

@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Api Raupulus API Documentation",
-        "_postman_id": "0e3c2a34-bb90-40c8-b97c-ad93a55b26fe",
+        "_postman_id": "426c3884-9a8e-48a8-bff7-5e0969cf9979",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -152,7 +152,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"device_id\":16,\"abilities\":[\"smartplant:read\"],\"name\":\"n\",\"expires_at\":\"2052-12-16\"}"
+                            "raw": "{\"device_id\":16,\"abilities\":[\"energy:read\"],\"name\":\"n\",\"expires_at\":\"2052-12-30\"}"
                         },
                         "description": "Va por `DeviceTokenService`, que es la fuente \u00fanica: comprueba que las\nabilities est\u00e1n en el cat\u00e1logo, que el dispositivo es del usuario, y\na\u00f1ade `device:{id}`. No emite nunca el comod\u00edn ni la ability de sesi\u00f3n.",
                         "auth": {
@@ -2318,7 +2318,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2022-12-17\",\"energy\":[]}"
+                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2022-12-31\",\"energy\":[]}"
                         },
                         "description": "Requiere ability `energy:write`. Procesa subsistemas de generador, bater\u00eda y consumos.",
                         "auth": {
@@ -2890,7 +2890,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-11-23 11:29:21\",\"end_at\":\"2052-12-16\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-07 11:11:41\",\"end_at\":\"2052-12-30\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
                         },
                         "description": "",
                         "auth": {
@@ -2921,7 +2921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-11-23 11:29:21\",\"end_at\":\"2052-12-16\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-07 11:11:41\",\"end_at\":\"2052-12-30\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
                         },
                         "description": "",
                         "auth": {
@@ -3136,7 +3136,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":false,\"waterpump_enabled\":true,\"vaporizer_enabled\":true}"
+                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":false,\"waterpump_enabled\":false,\"vaporizer_enabled\":true}"
                         },
                         "description": "",
                         "auth": {
@@ -3167,7 +3167,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"pressure\"],\"location_type\":\"indoor\"}"
+                            "raw": "{\"sensors\":[\"lightning\"],\"location_type\":\"outdoor\"}"
                         },
                         "description": "?zone=chipiona\n  ?location_type=indoor|outdoor",
                         "auth": {
@@ -3258,7 +3258,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"pressure\"]}"
+                            "raw": "{\"sensors\":[\"wind\"]}"
                         },
                         "description": "",
                         "auth": {
@@ -4729,7 +4729,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"content\":\"architecto\",\"format\":\"architecto\",\"note\":\"n\",\"priority\":-100,\"is_favorite\":false}"
+                            "raw": "{\"content\":\"architecto\",\"format\":\"architecto\",\"note\":\"n\",\"priority\":-100,\"is_favorite\":true}"
                         },
                         "description": "",
                         "auth": {
@@ -4807,7 +4807,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"is_favorite\":true}"
+                            "raw": "{\"is_favorite\":false}"
                         },
                         "description": "",
                         "auth": {
@@ -4921,7 +4921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"completed\",\"error_message\":\"v\"}"
+                            "raw": "{\"status\":\"failed\",\"error_message\":\"b\"}"
                         },
                         "description": "Consumido por el microcontrolador para reportar el \u00e9xito ('completed') o fallo ('failed')\nde la ejecuci\u00f3n del ticket.",
                         "auth": {
@@ -4968,6 +4968,794 @@
                         }
                     },
                     "response": []
+                }
+            ]
+        },
+        {
+            "name": "Ingesta de Contenidos",
+            "description": "",
+            "item": [
+                {
+                    "name": "Descubre las colecciones habilitadas, sus alias, el idioma soportado (`es`)\ny las plataformas disponibles para el par\u00e1metro obligatorio `platform`.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/collections",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/collections"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Operaci\u00f3n exitosa\",\"data\":{\"collections\":[{\"key\":\"blog\",\"label\":\"Blog \/ Art\u00edculos\",\"type_slug\":\"blog\",\"aliases\":[\"posts\"],\"content_format\":\"markdown\",\"supports_translations\":false,\"available_locales\":[\"es\"],\"requires_platform\":true}],\"platforms\":[{\"slug\":\"portfolio\",\"name\":\"Portfolio\"}]}}",
+                            "name": "Colecciones y plataformas activas"
+                        }
+                    ]
+                },
+                {
+                    "name": "Sube una imagen segura o PDF, optimizando las im\u00e1genes convertibles a WebP sin EXIF\ncon hasta 5 miniaturas y conservando GIF\/PDF sin miniaturas WebP.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/media",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/media"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "module",
+                                    "value": "content",
+                                    "type": "text",
+                                    "description": "Subcarpeta l\u00f3gica de destino en `files` (`[a-z0-9_-]+`, m\u00e1x. 64 caracteres). Por defecto `content`. Must match the regex \/^[a-z0-9_-]+$\/. Must not be greater than 64 characters."
+                                },
+                                {
+                                    "key": "alt",
+                                    "value": "Diagrama de antena LoRa",
+                                    "type": "text",
+                                    "description": "Texto alternativo accesible de la imagen (m\u00e1x. 511 caracteres; `null` se guarda como cadena vac\u00eda `\"\"`). Must not be greater than 511 characters."
+                                },
+                                {
+                                    "key": "title",
+                                    "value": "Esquema RF 868 MHz",
+                                    "type": "text",
+                                    "description": "T\u00edtulo descriptivo opcional del archivo (m\u00e1x. 511 caracteres; `null` se guarda como cadena vac\u00eda `\"\"`). Must not be greater than 511 characters."
+                                },
+                                {
+                                    "key": "is_private",
+                                    "value": "",
+                                    "type": "text",
+                                    "description": "Si es `true`, almacena el archivo en el espacio privado protegido por `FilePolicy`. Acepta `\"true\"`, `\"false\"`, `\"1\"`, `\"0\"`. Por defecto `false`."
+                                },
+                                {
+                                    "key": "file",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"success\":true,\"message\":\"Archivo multimedia subido correctamente.\",\"data\":{\"id\":42,\"module\":\"content\",\"name\":\"portada.webp\",\"original_name\":\"portada.png\",\"mime_type\":\"image\/webp\",\"is_image\":true,\"extension\":\"webp\",\"size\":48210,\"width\":1280,\"height\":720,\"alt\":\"Portada del art\u00edculo\",\"title\":\"Portada principal\",\"is_private\":false,\"url\":\"https:\/\/api.raupulus.dev\/file\/get\/content\/42\/portada.webp\",\"download_url\":\"https:\/\/api.raupulus.dev\/file\/download\/content\/42\/portada.webp\",\"thumbnails\":{\"micro\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/1\/portada.webp\",\"small\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/2\/portada.webp\",\"medium\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/3\/portada.webp\",\"normal\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/4\/portada.webp\",\"large\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/5\/portada.webp\"},\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:00:00.000000Z\"}}",
+                            "name": "Archivo multimedia subido"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"El archivo enviado no tiene un formato seguro permitido o excede los l\u00edmites admitidos.\"}",
+                            "name": "Archivo inv\u00e1lido o l\u00edmites excedidos"
+                        }
+                    ]
+                },
+                {
+                    "name": "Consulta los metadatos, dimensiones y miniaturas de un archivo multimedia autorizado por `FilePolicy`.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/media\/:file_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/media\/:file_id",
+                            "variable": [
+                                {
+                                    "id": "file_id",
+                                    "key": "file_id",
+                                    "value": 2,
+                                    "description": "The ID of the file."
+                                },
+                                {
+                                    "id": "file",
+                                    "key": "file",
+                                    "value": 42,
+                                    "description": "Identificador del archivo en `files`."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Operaci\u00f3n exitosa\",\"data\":{\"id\":42,\"module\":\"content\",\"name\":\"portada.webp\",\"original_name\":\"portada.png\",\"mime_type\":\"image\/webp\",\"is_image\":true,\"extension\":\"webp\",\"size\":48210,\"width\":1280,\"height\":720,\"alt\":\"Portada del art\u00edculo\",\"title\":\"Portada principal\",\"is_private\":false,\"url\":\"https:\/\/api.raupulus.dev\/file\/get\/content\/42\/portada.webp\",\"download_url\":\"https:\/\/api.raupulus.dev\/file\/download\/content\/42\/portada.webp\",\"thumbnails\":{\"micro\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/1\/portada.webp\",\"small\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/2\/portada.webp\",\"medium\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/3\/portada.webp\",\"normal\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/4\/portada.webp\",\"large\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/5\/portada.webp\"},\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:00:00.000000Z\"}}",
+                            "name": "Detalle del archivo"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre el archivo privado"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Recurso no encontrado\"}",
+                            "name": "Archivo no encontrado"
+                        }
+                    ]
+                },
+                {
+                    "name": "Actualiza los textos accesibles (`alt` y\/o `title`) de un archivo autorizado sin alterar el binario.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/media\/:file_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/media\/:file_id",
+                            "variable": [
+                                {
+                                    "id": "file_id",
+                                    "key": "file_id",
+                                    "value": 2,
+                                    "description": "The ID of the file."
+                                },
+                                {
+                                    "id": "file",
+                                    "key": "file",
+                                    "value": 42,
+                                    "description": "Identificador del archivo en `files`."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"alt\":\"Esquema de antena exterior actualizado\",\"title\":\"Antena exterior 868 MHz\"}"
+                        },
+                        "description": "Si llega `null`, se almacena como cadena vac\u00eda `\"\"`."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Metadatos del archivo actualizados correctamente.\",\"data\":{\"id\":42,\"module\":\"content\",\"name\":\"portada.webp\",\"original_name\":\"portada.png\",\"mime_type\":\"image\/webp\",\"is_image\":true,\"extension\":\"webp\",\"size\":48210,\"width\":1280,\"height\":720,\"alt\":\"Nuevo texto alternativo\",\"title\":\"Nuevo t\u00edtulo\",\"is_private\":false,\"url\":\"https:\/\/api.raupulus.dev\/file\/get\/content\/42\/portada.webp\",\"download_url\":\"https:\/\/api.raupulus.dev\/file\/download\/content\/42\/portada.webp\",\"thumbnails\":{\"micro\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/1\/portada.webp\",\"small\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/2\/portada.webp\",\"medium\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/3\/portada.webp\",\"normal\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/4\/portada.webp\",\"large\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/5\/portada.webp\"},\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:05:00.000000Z\"}}",
+                            "name": "Metadatos actualizados"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre el archivo"
+                        }
+                    ]
+                },
+                {
+                    "name": "Sustituye los p\u00edxeles de una imagen convertible existente manteniendo exactamente su\nmismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PDF o GIF.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/media\/:file_id\/replace",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/media\/:file_id\/replace",
+                            "variable": [
+                                {
+                                    "id": "file_id",
+                                    "key": "file_id",
+                                    "value": 2,
+                                    "description": "The ID of the file."
+                                },
+                                {
+                                    "id": "file",
+                                    "key": "file",
+                                    "value": 42,
+                                    "description": "Identificador de la imagen a reemplazar."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "multipart\/form-data"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "src": [],
+                                    "type": "file"
+                                }
+                            ]
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Imagen reemplazada correctamente manteniendo su identificador.\",\"data\":{\"id\":42,\"module\":\"content\",\"name\":\"portada.webp\",\"original_name\":\"portada-v2.png\",\"mime_type\":\"image\/webp\",\"is_image\":true,\"extension\":\"webp\",\"size\":51200,\"width\":1600,\"height\":900,\"alt\":\"Portada del art\u00edculo\",\"title\":\"Portada principal\",\"is_private\":false,\"url\":\"https:\/\/api.raupulus.dev\/file\/get\/content\/42\/portada.webp\",\"download_url\":\"https:\/\/api.raupulus.dev\/file\/download\/content\/42\/portada.webp\",\"thumbnails\":{\"micro\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/1\/portada.webp\",\"small\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/2\/portada.webp\",\"medium\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/3\/portada.webp\",\"normal\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/4\/portada.webp\",\"large\":\"https:\/\/api.raupulus.dev\/file\/thumbnail\/get\/content\/5\/portada.webp\"},\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:10:00.000000Z\"}}",
+                            "name": "Imagen reemplazada in-place"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre el archivo"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"El archivo enviado no tiene un formato seguro permitido o excede los l\u00edmites admitidos.\"}",
+                            "name": "Archivo destino no convertible (PDF\/GIF) o imagen inv\u00e1lida"
+                        }
+                    ]
+                },
+                {
+                    "name": "Elimina un archivo autorizado junto con sus miniaturas y ficheros f\u00edsicos en disco.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/media\/:file_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/media\/:file_id",
+                            "variable": [
+                                {
+                                    "id": "file_id",
+                                    "key": "file_id",
+                                    "value": 2,
+                                    "description": "The ID of the file."
+                                },
+                                {
+                                    "id": "file",
+                                    "key": "file",
+                                    "value": 42,
+                                    "description": "Identificador del archivo a eliminar."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 204,
+                            "body": "{}",
+                            "name": "Archivo eliminado"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre el archivo"
+                        }
+                    ]
+                },
+                {
+                    "name": "Lista de forma paginada las entradas de la colecci\u00f3n indicada para una plataforma\nobligatoria (incluyendo borradores e inactivas) con filtros incrementales.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection",
+                            "query": [
+                                {
+                                    "key": "platform",
+                                    "value": "portfolio",
+                                    "description": "Slug de la plataforma destino (sin valor por defecto).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "25",
+                                    "description": "Elementos por p\u00e1gina (1 a 100, por defecto 25).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "draft",
+                                    "description": "Filtrar por estado (`draft`, `programmed`, `scheduled`, `published`, `not-published`, `copyright-protected`, `to-remove`).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "locale",
+                                    "value": "es",
+                                    "description": "Idioma (`es`).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "updated_since",
+                                    "value": "2026-12-01T00:00:00Z",
+                                    "description": "Fecha ISO 8601 m\u00ednima de `updated_at` (normalizada a UTC).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "q",
+                                    "value": "lora",
+                                    "description": "B\u00fasqueda parcial por slug o t\u00edtulo.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection?platform=portfolio&per_page=25&status=draft&locale=es&updated_since=2026-12-01T00%3A00%3A00Z&q=lora",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products)."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"b\",\"per_page\":22,\"status\":\"architecto\",\"locale\":\"sr_BA\",\"updated_since\":\"2026-12-07T11:11:41\",\"q\":\"n\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Operaci\u00f3n exitosa\",\"data\":[{\"collection\":\"blog\",\"platform\":{\"id\":1,\"slug\":\"portfolio\",\"name\":\"Portfolio\"},\"id\":10,\"slug\":\"guia-antenas-lora\",\"type\":\"blog\",\"locale\":\"es\",\"available_locales\":[\"es\"],\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"is_obsolete\":false,\"public_url\":\"https:\/\/api.raupulus.dev\/api\/v2\/platforms\/portfolio\/contents\/guia-antenas-lora\",\"scheduled_at\":null,\"published_at\":null,\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:00:00.000000Z\"}],\"meta\":{\"total\":1,\"per_page\":25,\"current_page\":1,\"last_page\":1,\"from\":1,\"to\":1}}",
+                            "name": "Listado paginado"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"La colecci\u00f3n solicitada no est\u00e1 registrada en esta instancia.\"}",
+                            "name": "Colecci\u00f3n no registrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"platform\":[\"El par\u00e1metro platform es obligatorio.\"]}}",
+                            "name": "Falta platform o filtros inv\u00e1lidos"
+                        }
+                    ]
+                },
+                {
+                    "name": "Crea una nueva entrada en la colecci\u00f3n y plataforma indicadas.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"portfolio\",\"locale\":\"es\",\"slug\":\"guia-antenas-lora\",\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"description\":\"Resumen conciso sobre ganancia dBi y l\u00ednea de visi\u00f3n en bandas ISM.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido en **Markdown** nativo.\",\"category\":\"Electr\u00f3nica\",\"subcategory\":\"Radiofrecuencia\",\"categories\":[\"Hardware\"],\"tag\":\"LoRa\",\"tags\":[\"Programaci\u00f3n\"],\"cover_file_id\":41,\"inline_file_ids\":[42],\"gallery\":[{\"file_id\":43,\"caption\":\"M\u00e1stil en azotea despejada\",\"position\":0}],\"youtube_url\":\"https:\\\/\\\/www.youtube.com\\\/watch?v=dQw4w9WgXcQ\",\"seo\":{\"title\":\"Gu\u00eda de antenas LoRa\",\"description\":\"C\u00f3mo elegir antenas y calcular ganancia en redes LoRa.\",\"keywords\":\"lora, antenas, dbi\"},\"published_at\":\"2026-12-07T10:00:00+01:00\",\"created_at\":\"2026-12-01T09:00:00+01:00\",\"updated_at\":\"2026-12-07T10:00:00+01:00\",\"extra\":{\"technologies\":[\"Laravel\",\"ESP32\"],\"is_obsolete\":false,\"visibility\":{\"home\":true,\"search\":true},\"comments\":{\"enabled\":true,\"anonymous\":false},\"seo\":{\"image_id\":16}}}"
+                        },
+                        "description": "Devuelve `409 Conflict` si el slug ya existe en esa plataforma (incluso en papelera)."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"success\":true,\"message\":\"Contenido creado correctamente.\",\"data\":{\"collection\":\"blog\",\"platform\":{\"id\":1,\"slug\":\"portfolio\",\"name\":\"Portfolio\"},\"id\":10,\"slug\":\"guia-antenas-lora\",\"type\":\"blog\",\"locale\":\"es\",\"available_locales\":[\"es\"],\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"description\":\"Resumen conciso.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido en **Markdown**.\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"is_obsolete\":false,\"public_url\":\"https:\/\/api.raupulus.dev\/api\/v2\/platforms\/portfolio\/contents\/guia-antenas-lora\",\"youtube_url\":null,\"youtube_embed_url\":null,\"cover\":null,\"gallery\":[],\"inline_files\":[],\"categories\":[],\"tags\":[],\"technologies\":[],\"seo\":{\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"description\":\"Resumen conciso.\",\"keywords\":null,\"image_id\":null,\"image_alt\":null,\"distribution\":\"global\",\"revisit_after\":\"7 days\",\"robots\":\"index, follow\",\"og_type\":\"website\",\"twitter_card\":\"summary\",\"twitter_creator\":null},\"metadata\":{\"web\":null,\"telegram_channel\":null,\"youtube_channel\":null,\"youtube_video\":null,\"youtube_video_id\":null,\"gitlab\":null,\"github\":null,\"mastodon\":null,\"twitter\":null},\"visibility\":{\"home\":false,\"menu\":false,\"footer\":false,\"sidebar\":false,\"search\":true,\"archive\":false,\"rss\":false,\"sitemap\":false,\"sitemap_news\":false},\"comments\":{\"enabled\":false,\"anonymous\":false},\"scheduled_at\":null,\"published_at\":null,\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:00:00.000000Z\"}}",
+                            "name": "Contenido creado"
+                        },
+                        {
+                            "header": [],
+                            "code": 409,
+                            "body": "{\"success\":false,\"message\":\"Ya existe un contenido con ese slug en la plataforma indicada.\"}",
+                            "name": "Slug duplicado en la plataforma"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"platform\":[\"El par\u00e1metro platform es obligatorio.\"]}}",
+                            "name": "Datos inv\u00e1lidos"
+                        }
+                    ]
+                },
+                {
+                    "name": "Consulta una entrada por colecci\u00f3n, slug y plataforma obligatoria (incluyendo borradores e inactivas).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection\/:slug",
+                            "query": [
+                                {
+                                    "key": "platform",
+                                    "value": "portfolio",
+                                    "description": "Slug de la plataforma destino.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "locale",
+                                    "value": "es",
+                                    "description": "Idioma (`es`).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection\/:slug?platform=portfolio&locale=es",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias."
+                                },
+                                {
+                                    "id": "slug",
+                                    "key": "slug",
+                                    "value": "guia-antenas-lora",
+                                    "description": "Slug de la entrada."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"b\",\"locale\":\"sr_BA\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Operaci\u00f3n exitosa\",\"data\":{\"collection\":\"blog\",\"platform\":{\"id\":1,\"slug\":\"portfolio\",\"name\":\"Portfolio\"},\"id\":10,\"slug\":\"guia-antenas-lora\",\"type\":\"blog\",\"locale\":\"es\",\"available_locales\":[\"es\"],\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"description\":\"Resumen conciso.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido en **Markdown**.\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"is_obsolete\":false,\"public_url\":\"https:\/\/api.raupulus.dev\/api\/v2\/platforms\/portfolio\/contents\/guia-antenas-lora\",\"youtube_url\":null,\"youtube_embed_url\":null,\"cover\":null,\"gallery\":[],\"inline_files\":[],\"categories\":[],\"tags\":[],\"technologies\":[],\"seo\":{\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"description\":\"Resumen conciso.\",\"keywords\":null,\"image_id\":null,\"image_alt\":null,\"distribution\":\"global\",\"revisit_after\":\"7 days\",\"robots\":\"index, follow\",\"og_type\":\"website\",\"twitter_card\":\"summary\",\"twitter_creator\":null},\"metadata\":{\"web\":null,\"telegram_channel\":null,\"youtube_channel\":null,\"youtube_video\":null,\"youtube_video_id\":null,\"gitlab\":null,\"github\":null,\"mastodon\":null,\"twitter\":null},\"visibility\":{\"home\":false,\"menu\":false,\"footer\":false,\"sidebar\":false,\"search\":true,\"archive\":false,\"rss\":false,\"sitemap\":false,\"sitemap_news\":false},\"comments\":{\"enabled\":false,\"anonymous\":false},\"scheduled_at\":null,\"published_at\":null,\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:00:00.000000Z\"}}",
+                            "name": "Detalle de entrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos (Admin sobre contenido de SuperAdmin)"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Recurso no encontrado\"}",
+                            "name": "Colecci\u00f3n o entrada no encontrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"platform\":[\"El par\u00e1metro platform es obligatorio.\"]}}",
+                            "name": "Falta platform o locale inv\u00e1lido"
+                        }
+                    ]
+                },
+                {
+                    "name": "Actualiza una entrada existente (`PUT` actualizaci\u00f3n completa o `PATCH` actualizaci\u00f3n parcial\nsin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection\/:slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection\/:slug",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias."
+                                },
+                                {
+                                    "id": "slug",
+                                    "key": "slug",
+                                    "value": "guia-antenas-lora",
+                                    "description": "Slug de la entrada existente."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"portfolio\",\"locale\":\"es\",\"slug\":\"guia-antenas-lora\",\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"description\":\"Resumen conciso sobre ganancia dBi y l\u00ednea de visi\u00f3n en bandas ISM.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido en **Markdown** nativo.\",\"category\":\"Electr\u00f3nica\",\"subcategory\":\"Radiofrecuencia\",\"categories\":[\"Hardware\"],\"tag\":\"LoRa\",\"tags\":[\"Programaci\u00f3n\"],\"cover_file_id\":41,\"inline_file_ids\":[42],\"gallery\":[{\"file_id\":43,\"caption\":\"M\u00e1stil en azotea despejada\",\"position\":0}],\"youtube_url\":\"https:\\\/\\\/www.youtube.com\\\/watch?v=dQw4w9WgXcQ\",\"seo\":{\"title\":\"Gu\u00eda de antenas LoRa\",\"description\":\"C\u00f3mo elegir antenas y calcular ganancia en redes LoRa.\",\"keywords\":\"lora, antenas, dbi\"},\"published_at\":\"2026-12-07T10:00:00+01:00\",\"created_at\":\"2026-12-01T09:00:00+01:00\",\"updated_at\":\"2026-12-07T10:00:00+01:00\",\"extra\":{\"technologies\":[\"Laravel\",\"ESP32\"],\"is_obsolete\":false,\"visibility\":{\"home\":true,\"search\":true},\"comments\":{\"enabled\":true,\"anonymous\":false},\"seo\":{\"image_id\":16}}}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Contenido actualizado correctamente.\",\"data\":{\"collection\":\"blog\",\"platform\":{\"id\":1,\"slug\":\"portfolio\",\"name\":\"Portfolio\"},\"id\":10,\"slug\":\"guia-antenas-lora\",\"type\":\"blog\",\"locale\":\"es\",\"available_locales\":[\"es\"],\"title\":\"Gu\u00eda actualizada\",\"description\":\"Resumen actualizado.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido actualizado.\",\"status\":\"published\",\"is_active\":true,\"featured\":true,\"is_obsolete\":false,\"public_url\":\"https:\/\/api.raupulus.dev\/api\/v2\/platforms\/portfolio\/contents\/guia-antenas-lora\",\"youtube_url\":null,\"youtube_embed_url\":null,\"cover\":null,\"gallery\":[],\"inline_files\":[],\"categories\":[],\"tags\":[],\"technologies\":[],\"seo\":{\"title\":\"Gu\u00eda actualizada\",\"description\":\"Resumen actualizado.\",\"keywords\":null,\"image_id\":null,\"image_alt\":null,\"distribution\":\"global\",\"revisit_after\":\"7 days\",\"robots\":\"index, follow\",\"og_type\":\"website\",\"twitter_card\":\"summary\",\"twitter_creator\":null},\"metadata\":{\"web\":null,\"telegram_channel\":null,\"youtube_channel\":null,\"youtube_video\":null,\"youtube_video_id\":null,\"gitlab\":null,\"github\":null,\"mastodon\":null,\"twitter\":null},\"visibility\":{\"home\":false,\"menu\":false,\"footer\":false,\"sidebar\":false,\"search\":true,\"archive\":false,\"rss\":false,\"sitemap\":false,\"sitemap_news\":false},\"comments\":{\"enabled\":false,\"anonymous\":false},\"scheduled_at\":null,\"published_at\":\"2026-12-07T09:05:00.000000Z\",\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:05:00.000000Z\"}}",
+                            "name": "Contenido actualizado"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre la entrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Recurso no encontrado\"}",
+                            "name": "Colecci\u00f3n o entrada no encontrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 409,
+                            "body": "{\"success\":false,\"message\":\"La p\u00e1gina est\u00e1 bloqueada por otro editor en este momento.\"}",
+                            "name": "P\u00e1gina bloqueada por otro editor"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"status_id\":[\"Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca \u00abActivo\u00bb; para quitarlo del todo, elim\u00ednalo.\"]}}",
+                            "name": "Validaci\u00f3n o transici\u00f3n de estado inv\u00e1lida"
+                        }
+                    ]
+                },
+                {
+                    "name": "Actualiza una entrada existente (`PUT` actualizaci\u00f3n completa o `PATCH` actualizaci\u00f3n parcial\nsin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection\/:slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection\/:slug",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias."
+                                },
+                                {
+                                    "id": "slug",
+                                    "key": "slug",
+                                    "value": "guia-antenas-lora",
+                                    "description": "Slug de la entrada existente."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"portfolio\",\"locale\":\"es\",\"slug\":\"guia-antenas-lora\",\"title\":\"Gu\u00eda pr\u00e1ctica de antenas LoRa\",\"status\":\"draft\",\"is_active\":true,\"featured\":false,\"description\":\"Resumen conciso sobre ganancia dBi y l\u00ednea de visi\u00f3n en bandas ISM.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido en **Markdown** nativo.\",\"category\":\"Electr\u00f3nica\",\"subcategory\":\"Radiofrecuencia\",\"categories\":[\"Hardware\"],\"tag\":\"LoRa\",\"tags\":[\"Programaci\u00f3n\"],\"cover_file_id\":41,\"inline_file_ids\":[42],\"gallery\":[{\"file_id\":43,\"caption\":\"M\u00e1stil en azotea despejada\",\"position\":0}],\"youtube_url\":\"https:\\\/\\\/www.youtube.com\\\/watch?v=dQw4w9WgXcQ\",\"seo\":{\"title\":\"Gu\u00eda de antenas LoRa\",\"description\":\"C\u00f3mo elegir antenas y calcular ganancia en redes LoRa.\",\"keywords\":\"lora, antenas, dbi\"},\"published_at\":\"2026-12-07T10:00:00+01:00\",\"created_at\":\"2026-12-01T09:00:00+01:00\",\"updated_at\":\"2026-12-07T10:00:00+01:00\",\"extra\":{\"technologies\":[\"Laravel\",\"ESP32\"],\"is_obsolete\":false,\"visibility\":{\"home\":true,\"search\":true},\"comments\":{\"enabled\":true,\"anonymous\":false},\"seo\":{\"image_id\":16}}}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"success\":true,\"message\":\"Contenido actualizado correctamente.\",\"data\":{\"collection\":\"blog\",\"platform\":{\"id\":1,\"slug\":\"portfolio\",\"name\":\"Portfolio\"},\"id\":10,\"slug\":\"guia-antenas-lora\",\"type\":\"blog\",\"locale\":\"es\",\"available_locales\":[\"es\"],\"title\":\"Gu\u00eda actualizada\",\"description\":\"Resumen actualizado.\",\"content\":\"## Introducci\u00f3n\\n\\nContenido actualizado.\",\"status\":\"published\",\"is_active\":true,\"featured\":true,\"is_obsolete\":false,\"public_url\":\"https:\/\/api.raupulus.dev\/api\/v2\/platforms\/portfolio\/contents\/guia-antenas-lora\",\"youtube_url\":null,\"youtube_embed_url\":null,\"cover\":null,\"gallery\":[],\"inline_files\":[],\"categories\":[],\"tags\":[],\"technologies\":[],\"seo\":{\"title\":\"Gu\u00eda actualizada\",\"description\":\"Resumen actualizado.\",\"keywords\":null,\"image_id\":null,\"image_alt\":null,\"distribution\":\"global\",\"revisit_after\":\"7 days\",\"robots\":\"index, follow\",\"og_type\":\"website\",\"twitter_card\":\"summary\",\"twitter_creator\":null},\"metadata\":{\"web\":null,\"telegram_channel\":null,\"youtube_channel\":null,\"youtube_video\":null,\"youtube_video_id\":null,\"gitlab\":null,\"github\":null,\"mastodon\":null,\"twitter\":null},\"visibility\":{\"home\":false,\"menu\":false,\"footer\":false,\"sidebar\":false,\"search\":true,\"archive\":false,\"rss\":false,\"sitemap\":false,\"sitemap_news\":false},\"comments\":{\"enabled\":false,\"anonymous\":false},\"scheduled_at\":null,\"published_at\":\"2026-12-07T09:05:00.000000Z\",\"created_at\":\"2026-12-07T09:00:00.000000Z\",\"updated_at\":\"2026-12-07T09:05:00.000000Z\"}}",
+                            "name": "Contenido actualizado"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre la entrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Recurso no encontrado\"}",
+                            "name": "Colecci\u00f3n o entrada no encontrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 409,
+                            "body": "{\"success\":false,\"message\":\"La p\u00e1gina est\u00e1 bloqueada por otro editor en este momento.\"}",
+                            "name": "P\u00e1gina bloqueada por otro editor"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"status_id\":[\"Un contenido publicado no cambia de estado. Para retirarlo de las webs, desmarca \u00abActivo\u00bb; para quitarlo del todo, elim\u00ednalo.\"]}}",
+                            "name": "Validaci\u00f3n o transici\u00f3n de estado inv\u00e1lida"
+                        }
+                    ]
+                },
+                {
+                    "name": "Elimina l\u00f3gicamente (`SoftDeletes`) la entrada indicada para la plataforma obligatoria.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/content\/:collection\/:slug",
+                            "query": [
+                                {
+                                    "key": "platform",
+                                    "value": "portfolio",
+                                    "description": "Slug de la plataforma destino.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/content\/:collection\/:slug?platform=portfolio",
+                            "variable": [
+                                {
+                                    "id": "collection",
+                                    "key": "collection",
+                                    "value": "blog",
+                                    "description": "Colecci\u00f3n destino o alias."
+                                },
+                                {
+                                    "id": "slug",
+                                    "key": "slug",
+                                    "value": "guia-antenas-lora",
+                                    "description": "Slug de la entrada a eliminar."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"platform\":\"b\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 204,
+                            "body": "{}",
+                            "name": "Entrada eliminada"
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"success\":false,\"message\":\"No autorizado para realizar esta acci\u00f3n\"}",
+                            "name": "Sin permisos sobre la entrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 404,
+                            "body": "{\"success\":false,\"message\":\"Recurso no encontrado\"}",
+                            "name": "Entrada no encontrada"
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"success\":false,\"message\":\"Los datos proporcionados no son v\u00e1lidos.\",\"errors\":{\"platform\":[\"El par\u00e1metro platform es obligatorio.\"]}}",
+                            "name": "Falta platform"
+                        }
+                    ]
                 }
             ]
         }

@@ -352,8 +352,20 @@ Contrato completo en [`api/v2/content.md`](api/v2/content.md).
 | GET | `/api/v2/platforms/{platform:slug}/contents/{content:slug}/files` | No | Ficheros en uso |
 
 `highlights` es una ruta, así que el slug `highlights` está reservado:
-`ContentResource` (panel) no deja ponérselo a un contenido
+`ContentResource` (panel) y la API de ingesta no dejan ponérselo a un contenido
 (`ContentApiService::RESERVED_SLUGS`).
+
+### API V2 de ingesta administrativa (`/api/v2/content/*`)
+
+Además de las rutas públicas de lectura anteriores, el módulo dispone de una
+API administrativa de escritura y sincronización en Markdown nativo bajo
+`/api/v2/content/*` (descubrimiento de colecciones/plataformas, gestión
+multimedia y CRUD completo con `platform` obligatorio, token `content:write`
+aislado de IoT y saneado XSS obligatorio):
+
+- Diseño interno y mantenimiento: [`content-ingestion.md`](content-ingestion.md)
+- Contrato HTTP completo: [`api/v2/content-ingestion.md`](api/v2/content-ingestion.md)
+- Contrato copy-paste para agentes IA: [`api/v2/content-ingestion-agent-contract.md`](api/v2/content-ingestion-agent-contract.md)
 
 ## Comando de debug
 
@@ -1585,4 +1597,4 @@ responde, pero la cuenta estaba sin saldo. OpenAI: sin clave todavía.
 
 ---
 
-> Creado: 2026-05-25 · Última revisión: 2026-10-27
+> Creado: 2026-05-25 · Última revisión: 2026-12-07

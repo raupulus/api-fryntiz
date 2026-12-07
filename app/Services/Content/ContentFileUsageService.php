@@ -80,6 +80,25 @@ class ContentFileUsageService
     }
 
     /**
+     * Comprueba si un fichero sigue referenciado en cualquier lugar de la base:
+     * filas activas de `content_files`, texto de cualquier página/versión/borrador
+     * o cualquier columna con clave foránea a `files` (portadas, SEO, galerías,
+     * plataformas, categorías, tecnologías…).
+     */
+    public function isFileReferenced(int $fileId): bool
+    {
+        if ($this->referencedByForeignKeys([$fileId]) !== []) {
+            return true;
+        }
+
+        if (ContentFile::query()->where('file_id', $fileId)->whereNull('unused_since')->exists()) {
+            return true;
+        }
+
+        return in_array($fileId, $this->referencedInTexts(null), true);
+    }
+
+    /**
      * Ids de los ficheros que usa un contenido.
      *
      * @return list<int>

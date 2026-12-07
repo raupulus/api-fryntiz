@@ -7,6 +7,7 @@ use App\Exceptions\JsonValidationException;
 use App\Http\Middleware\EnsurePaginationIsSameOrigin;
 use App\Http\Middleware\EnsureRequestIsSameOrigin;
 use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\EnsureUserIsActiveAdmin;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -18,6 +19,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -125,6 +127,10 @@ return Application::configure(basePath: dirname(__DIR__))
             // Corta el paso en rutas web autenticadas fuera de Filament a
             // cuentas desactivadas que conserven una cookie de sesión vigente.
             'active' => EnsureUserIsActive::class,
+
+            // Exige un administrador activo y no borrado (Admin o SuperAdmin)
+            // para la API administrativa de ingesta de contenidos.
+            'admin.active' => EnsureUserIsActiveAdmin::class,
         ]);
 
         // El idioma de la respuesta sale de `Accept-Language` (o de `?lang=`).
@@ -235,6 +241,15 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($isApi($request)) {
                 return JsonHelper::error(__('api.method_not_allowed'), 405)
                     ->withHeaders($e->getHeaders());
+            }
+        });
+
+        // Las ValidationException lanzadas desde FormRequests estándar o desde
+        // reglas de dominio (p. ej. Content::applyPublicationRules()) deben
+        // salir con el envelope 422 y nunca caer al catch-all 500 de abajo.
+        $exceptions->render(function (ValidationException $e, $request) use ($isApi) {
+            if ($isApi($request)) {
+                return JsonHelper::failed(__('api.validation_failed'), $e->errors());
             }
         });
 

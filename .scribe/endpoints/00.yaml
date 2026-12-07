@@ -149,7 +149,7 @@ endpoints:
         description: ''
         required: false
         example:
-          - 'smartplant:read'
+          - 'energy:read'
         type: 'string[]'
         enumValues:
           - 'hardware:read'
@@ -185,7 +185,7 @@ endpoints:
         name: expires_at
         description: 'Must be a valid date. Must be a date after <code>now</code>.'
         required: false
-        example: '2052-12-16'
+        example: '2052-12-30'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -194,9 +194,9 @@ endpoints:
     cleanBodyParameters:
       device_id: 16
       abilities:
-        - 'smartplant:read'
+        - 'energy:read'
       name: 'n'
-      expires_at: '2052-12-16'
+      expires_at: '2052-12-30'
     fileParameters: []
     responses: []
     responseFields: []
@@ -2901,9 +2901,9 @@ endpoints:
       read_at:
         custom: []
         name: read_at
-        description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-11-23 12:29:21</code>.'
+        description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-07 12:11:41</code>.'
         required: false
-        example: '2022-12-17'
+        example: '2022-12-31'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2923,7 +2923,7 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       duration: 22
-      read_at: '2022-12-17'
+      read_at: '2022-12-31'
       energy: []
     fileParameters: []
     responses: []
@@ -3545,7 +3545,7 @@ endpoints:
         name: start_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
         required: true
-        example: '2026-11-23 11:29:21'
+        example: '2026-12-07 11:11:41'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3556,7 +3556,7 @@ endpoints:
         name: end_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
         required: true
-        example: '2052-12-16'
+        example: '2052-12-30'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3631,8 +3631,8 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       user_id: 16
-      start_at: '2026-11-23 11:29:21'
-      end_at: '2052-12-16'
+      start_at: '2026-12-07 11:11:41'
+      end_at: '2052-12-30'
       duration: 39
       pulsations: 84
       pulsations_special_keys: 12
@@ -3707,7 +3707,7 @@ endpoints:
         name: start_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
         required: true
-        example: '2026-11-23 11:29:21'
+        example: '2026-12-07 11:11:41'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3718,7 +3718,7 @@ endpoints:
         name: end_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
         required: true
-        example: '2052-12-16'
+        example: '2052-12-30'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3785,7 +3785,7 @@ endpoints:
         description: 'Must be at least 0.'
         required: true
         example: 76
-        type: integer
+        type: number
         enumValues: []
         exampleWasSpecified: false
         nullable: false
@@ -3804,8 +3804,8 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       user_id: 16
-      start_at: '2026-11-23 11:29:21'
-      end_at: '2052-12-16'
+      start_at: '2026-12-07 11:11:41'
+      end_at: '2052-12-30'
       duration: 39
       clicks_left: 84
       clicks_right: 12
@@ -4080,7 +4080,7 @@ endpoints:
         name: waterpump_enabled
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -4107,7 +4107,7 @@ endpoints:
       soil_humidity: 15
       soil_humidity_raw: 8
       full_water_tank: false
-      waterpump_enabled: true
+      waterpump_enabled: false
       vaporizer_enabled: true
     fileParameters: []
     responses: []
@@ -4147,7 +4147,7 @@ endpoints:
         description: ''
         required: false
         example:
-          - pressure
+          - lightning
         type: 'string[]'
         enumValues:
           - temperature
@@ -4166,7 +4166,7 @@ endpoints:
         name: location_type
         description: ''
         required: false
-        example: indoor
+        example: outdoor
         type: string
         enumValues:
           - indoor
@@ -4176,8 +4176,8 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       sensors:
-        - pressure
-      location_type: indoor
+        - lightning
+      location_type: outdoor
     fileParameters: []
     responses:
       -
@@ -4243,7 +4243,7 @@ endpoints:
         description: ''
         required: false
         example:
-          - pressure
+          - wind
         type: 'string[]'
         enumValues:
           - temperature
@@ -4259,7 +4259,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       sensors:
-        - pressure
+        - wind
     fileParameters: []
     responses:
       -
