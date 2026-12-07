@@ -1,6 +1,6 @@
 # AGENTS.md — Api Raupulus
 
-> **Última revisión:** 2026-11-23 · Verificado contra la rama `v2`.
+> **Última revisión:** 2026-12-07 · Verificado contra la rama `main`.
 > Todo lo que hay aquí se ha comprobado contra el código. Si encuentras una discrepancia,
 > **corrige este fichero en el mismo commit** en el que la detectes.
 
@@ -168,11 +168,11 @@ No usar ninguna otra dirección.
 | `laravel/mcp` | ^1.1 | Servidor MCP (`app/Mcp/`, `routes/ai.php`) |
 | `laravel/tinker` | ^3.0 | REPL |
 | `intervention/image` + `-laravel` | ^4.0 / ^4.0 | Procesamiento de imágenes |
-| `guzzlehttp/guzzle` | ^7.9 | Cliente HTTP (AEMET) |
+| `guzzlehttp/guzzle` | ^8.0 | Cliente HTTP (AEMET) |
 | `spatie/laravel-sitemap` | ^8.0 | Sitemap |
 
 **Dev:** `knuckleswtf/scribe` ^5.11 (doc de API) · `larastan/larastan` ^3.10 ·
-`laravel/pint` ^1.18 · `phpunit/phpunit` ^11.0 · `barryvdh/laravel-debugbar` ^4.0 ·
+`laravel/pint` ^1.18 · `phpunit/phpunit` ^13 · `barryvdh/laravel-debugbar` ^4.0 ·
 `barryvdh/laravel-ide-helper` ^3.7 · `mockery/mockery` ^1.6 · `fakerphp/faker` ^1.24 ·
 `nunomaduro/collision` ^8.0 · `roave/security-advisories`.
 
@@ -183,9 +183,9 @@ No usar ninguna otra dirección.
 | `vue` | ^3.5 |
 | `alpinejs` | ^3.17 |
 | `tailwindcss` + `@tailwindcss/vite` | ^4.3 |
-| `vite` | ^8.3 |
+| `vite` | ^8.4 |
 | `laravel-vite-plugin` | ^3.2 |
-| `@vitejs/plugin-vue` | ^6.0 |
+| `@vitejs/plugin-vue` | ^6.1 |
 | `@tailwindcss/forms` | ^0.5 |
 
 **Node:** >=20 <=26 · **Gestor de paquetes: `pnpm@11.7.0`** (declarado en `packageManager`).
@@ -240,7 +240,9 @@ PostgreSQL 17 · Redis 7 (recomendado en producción) · Docker (`docker/app` PH
 api-fryntiz/
 ├── app/                      # Lógica principal de la aplicación (arquitectura MVC + Service Layer)
 │   ├── Actions/              # Operaciones atómicas reutilizables (Fortify, PublishContent, StoreSensorData)
-│   ├── Console/Commands/     # 52 comandos Artisan propios (AEMET/, CV/, Debug/, Energy/, IoT/, Mcp/, User/, Project...)
+│   ├── Console/Commands/     # Comandos Artisan propios (AEMET/, Auth/, CV/, Debug/, Energy/, IoT/, Mcp/, User/, Project...)
+│   ├── Contracts/            # Contratos de dominio (ContentCollectionHandler)
+│   ├── DTOs/                 # Objetos inmutables de transferencia de datos (ContentEntryData)
 │   ├── Enums/                # Backed Enums tipados en PHP 8.4 (sufijo Enum)
 │   ├── Events/               # 3 Eventos broadcast (WeatherStation\ReadingsReceived, Printer\PrintJob*)
 │   ├── Exceptions/           # Excepciones personalizadas (JsonValidationException, JsonAuthorizationException)
@@ -323,7 +325,7 @@ y los paneles de administración (Filament) vive en
 cuando necesites leer o modificar rutas del frontend, y mantenlo actualizado en el mismo
 commit.
 
-### 4. API V2 REST (`/api/v2/...`, repartida entre `routes/api/v2.php` y `routes/{airflight,cv,hardware,keycounter,smart_plant,weather_station}/v2.php`)
+### 4. API V2 REST (`/api/v2/...`, repartida entre `routes/api/v2.php` y `routes/{airflight,content,cv,hardware,keycounter,printers,smart_plant,weather_station}/v2.php`)
 
 Full REST: recursos en plural, sub-recursos anidados bajo su padre. El mapa completo de
 endpoints, con auth, rate limit y contrato exacto por módulo, vive en
