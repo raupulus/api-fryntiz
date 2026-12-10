@@ -103,7 +103,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - 'energy:read'
+                    - 'keycounter:read'
                   items:
                     type: string
                     enum:
@@ -129,7 +129,7 @@ paths:
                 expires_at:
                   type: string
                   description: 'Must be a valid date. Must be a date after <code>now</code>.'
-                  example: '2052-12-30'
+                  example: '2053-01-03'
                   nullable: true
               required:
                 - device_id
@@ -228,7 +228,7 @@ paths:
                 contactme:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                 attributes:
                   type: array
                   description: 'Must not be greater than 255 characters.'
@@ -1724,8 +1724,8 @@ paths:
                   nullable: true
                 read_at:
                   type: string
-                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-07 12:11:41</code>.'
-                  example: '2022-12-31'
+                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-10 17:51:07</code>.'
+                  example: '2023-01-04'
                   nullable: true
                 energy:
                   type: object
@@ -1964,11 +1964,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-07 11:11:41'
+                  example: '2026-12-10 16:51:07'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2052-12-30'
+                  example: '2053-01-02'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2062,11 +2062,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-07 11:11:41'
+                  example: '2026-12-10 16:51:07'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2052-12-30'
+                  example: '2053-01-02'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2290,7 +2290,7 @@ paths:
                 full_water_tank:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
                 waterpump_enabled:
                   type: boolean
@@ -2352,7 +2352,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - lightning
+                    - rain
                   items:
                     type: string
                     enum:
@@ -2367,7 +2367,7 @@ paths:
                 location_type:
                   type: string
                   description: ''
-                  example: outdoor
+                  example: indoor
                   enum:
                     - indoor
                     - outdoor
@@ -2409,7 +2409,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - wind
+                    - pressure
                   items:
                     type: string
                     enum:
@@ -2977,7 +2977,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
               required:
                 - content
@@ -3120,7 +3120,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
       security: []
     parameters:
@@ -3182,7 +3182,7 @@ paths:
                 status:
                   type: string
                   description: ''
-                  example: failed
+                  example: completed
                   enum:
                     - completed
                     - failed
@@ -4370,7 +4370,7 @@ paths:
                 updated_since:
                   type: string
                   description: 'Must be a valid date.'
-                  example: '2026-12-07T11:11:41'
+                  example: '2026-12-10T16:51:07'
                   nullable: true
                 q:
                   type: string
@@ -4939,8 +4939,8 @@ paths:
       -
         in: path
         name: collection
-        description: 'Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products).'
-        example: blog
+        description: 'Colección destino o alias: cualquier tipo existente en `content_available_types` (p. ej. `blog`/`posts`, `guides`/`guide`, `pages`/`page`, `projects`/`project`, `news`/`new`, `documentation`/`docs`, `sections`, `devices`, `products`, `advertising`, `sponsored` o cualquier tipo nuevo creado en BD).'
+        example: guides
         required: true
         schema:
           type: string

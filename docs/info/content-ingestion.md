@@ -10,7 +10,7 @@ Sistema administrativo de ingesta y sincronización bidireccional de contenidos 
 
 | Pieza | Archivo | Responsabilidad |
 |---|---|---|
-| Configuración | `config/content_ingestion.php` | Colecciones activas, alias, idioma único (`es`) y políticas de taxonomías (`create` \| `ignore`) |
+| Configuración | `config/content_ingestion.php` | Alias amigables opcionales, idioma único (`es`) y políticas de taxonomías (`create` \| `ignore`); los tipos se descubren dinámicamente desde `content_available_types` |
 | Rutas V2 | `routes/content/v2.php` (incluido en `routes/api/v2.php`) | Grupo `/api/v2/content/*` protegido con `auth:sanctum`, `ability:content:write`, `admin.active` y throttles |
 | Controlador de entradas | `app/Http/Controllers/Api/Content/V2/ContentIngestionApiController.php` | Descubrimiento (`collections`), listado paginado, detalle, creación, actualización (`PUT`/`PATCH`) y borrado lógico |
 | Controlador multimedia | `app/Http/Controllers/Api/Content/V2/ContentMediaApiController.php` | Subida, consulta, metadatos (`alt`/`title`), reemplazo in-place y borrado físico de `File` |
@@ -62,8 +62,8 @@ Configurado en `config/rate_limits.php` y `AppServiceProvider` (repartido por to
 ## Colecciones, plataforma obligatoria e idioma
 
 - **Sin plataforma por defecto:** `platform` es obligatorio en todas las operaciones sobre entradas (`?platform=<slug>` en `GET`/`DELETE`, `platform` en body en `POST`/`PUT`/`PATCH`, admitiendo fallback a query en `PUT`/`PATCH`).
-- **Colecciones activas** (`config/content_ingestion.php`, todas filtrando por `content_available_types.slug`):
-  `blog` (alias `posts`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`) y `products` (`product`).
+- **Colecciones dinámicas desde `content_available_types`**: todos los tipos de contenido existentes en la tabla `content_available_types` quedan expuestos automáticamente por su `slug` (y su plural) sin tocar código ni configuración. Además, `config/content_ingestion.php` define alias amigables para los tipos habituales:
+  `blog` (`posts`), `guides` (`guide`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`), `products` (`product`), `advertising` y `sponsored`.
 - **Monolingüe `es`:** `supports_translations: false`, `available_locales: ['es']`. Cualquier `locale` distinto de `'es'` o `null` responde `422`.
 - **Slugs reservados y unicidad:** se rechazan `ContentApiService::RESERVED_SLUGS` (`highlights`) con `422` y se responde `409 Conflict` si el slug ya existe en la misma plataforma incluso estando en papelera (`withTrashed()`).
 
@@ -112,4 +112,4 @@ Configurado en `config/rate_limits.php` y `AppServiceProvider` (repartido por to
 
 ---
 
-> Creado: 2026-12-07 · Última revisión: 2026-12-07
+> Creado: 2026-12-07 · Última revisión: 2026-12-10

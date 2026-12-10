@@ -351,7 +351,7 @@ sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: December 7, 2026</li>
+        <li>Last updated: December 10, 2026</li>
     </ul>
 </div>
 
@@ -576,7 +576,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -680,10 +680,10 @@ añade <code>device:{id}</code>. No emite nunca el comodín ni la ability de ses
     --data "{
     \"device_id\": 16,
     \"abilities\": [
-        \"energy:read\"
+        \"keycounter:read\"
     ],
     \"name\": \"n\",
-    \"expires_at\": \"2052-12-30\"
+    \"expires_at\": \"2053-01-03\"
 }"
 </code></pre></div>
 
@@ -701,10 +701,10 @@ const headers = {
 let body = {
     "device_id": 16,
     "abilities": [
-        "energy:read"
+        "keycounter:read"
     ],
     "name": "n",
-    "expires_at": "2052-12-30"
+    "expires_at": "2053-01-03"
 };
 
 fetch(url, {
@@ -836,10 +836,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="expires_at"                data-endpoint="POSTapi-v2-auth-tokens-devices"
-               value="2052-12-30"
+               value="2053-01-03"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2052-12-30</code></p>
+<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2053-01-03</code></p>
         </div>
         </form>
 
@@ -1131,7 +1131,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -1236,7 +1236,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"subject\": \"i\",
     \"message\": \"y\",
     \"privacity\": true,
-    \"contactme\": false,
+    \"contactme\": true,
     \"attributes\": [
         \"v\"
     ],
@@ -1264,7 +1264,7 @@ let body = {
     "subject": "i",
     "message": "y",
     "privacity": true,
-    "contactme": false,
+    "contactme": true,
     "attributes": [
         "v"
     ],
@@ -1446,7 +1446,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>attributes</code></b>&nbsp;&nbsp;
@@ -1805,7 +1805,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -2522,7 +2522,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -2737,7 +2737,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -2889,7 +2889,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3040,7 +3040,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3195,7 +3195,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3347,7 +3347,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3515,7 +3515,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3734,7 +3734,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -3953,7 +3953,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -4184,7 +4184,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -4403,7 +4403,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -4566,7 +4566,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -4729,7 +4729,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -4892,7 +4892,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -5057,7 +5057,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -5193,7 +5193,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -6225,7 +6225,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -6327,7 +6327,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"duration\": 22,
-    \"read_at\": \"2022-12-31\",
+    \"read_at\": \"2023-01-04\",
     \"energy\": []
 }"
 </code></pre></div>
@@ -6346,7 +6346,7 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "duration": 22,
-    "read_at": "2022-12-31",
+    "read_at": "2023-01-04",
     "energy": []
 };
 
@@ -6487,10 +6487,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="read_at"                data-endpoint="POSTapi-v2-energy-readings"
-               value="2022-12-31"
+               value="2023-01-04"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-07 12:11:41</code>. Example: <code>2022-12-31</code></p>
+<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-10 17:51:07</code>. Example: <code>2023-01-04</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>energy</code></b>&nbsp;&nbsp;
@@ -6559,7 +6559,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -6709,7 +6709,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -7191,7 +7191,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -7329,7 +7329,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -7465,7 +7465,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -7615,7 +7615,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -7742,8 +7742,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-12-07 11:11:41\",
-    \"end_at\": \"2052-12-30\",
+    \"start_at\": \"2026-12-10 16:51:07\",
+    \"end_at\": \"2053-01-02\",
     \"duration\": 39,
     \"pulsations\": 84,
     \"pulsations_special_keys\": 12,
@@ -7767,8 +7767,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-12-07 11:11:41",
-    "end_at": "2052-12-30",
+    "start_at": "2026-12-10 16:51:07",
+    "end_at": "2053-01-02",
     "duration": 39,
     "pulsations": 84,
     "pulsations_special_keys": 12,
@@ -7902,10 +7902,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2026-12-07 11:11:41"
+               value="2026-12-10 16:51:07"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-07 11:11:41</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-10 16:51:07</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -7914,10 +7914,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2052-12-30"
+               value="2053-01-02"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-30</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-02</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -8012,8 +8012,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-12-07 11:11:41\",
-    \"end_at\": \"2052-12-30\",
+    \"start_at\": \"2026-12-10 16:51:07\",
+    \"end_at\": \"2053-01-02\",
     \"duration\": 39,
     \"clicks_left\": 84,
     \"clicks_right\": 12,
@@ -8038,8 +8038,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-12-07 11:11:41",
-    "end_at": "2052-12-30",
+    "start_at": "2026-12-10 16:51:07",
+    "end_at": "2053-01-02",
     "duration": 39,
     "clicks_left": 84,
     "clicks_right": 12,
@@ -8174,10 +8174,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2026-12-07 11:11:41"
+               value="2026-12-10 16:51:07"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-07 11:11:41</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-10 16:51:07</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -8186,10 +8186,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2052-12-30"
+               value="2053-01-02"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2052-12-30</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-02</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -8330,7 +8330,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -8468,7 +8468,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -8589,7 +8589,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"humidity\": 0,
     \"soil_humidity\": 15,
     \"soil_humidity_raw\": 8,
-    \"full_water_tank\": false,
+    \"full_water_tank\": true,
     \"waterpump_enabled\": false,
     \"vaporizer_enabled\": true
 }"
@@ -8615,7 +8615,7 @@ let body = {
     "humidity": 0,
     "soil_humidity": 15,
     "soil_humidity_raw": 8,
-    "full_water_tank": false,
+    "full_water_tank": true,
     "waterpump_enabled": false,
     "vaporizer_enabled": true
 };
@@ -8843,7 +8843,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>waterpump_enabled</code></b>&nbsp;&nbsp;
@@ -8910,9 +8910,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"sensors\": [
-        \"lightning\"
+        \"rain\"
     ],
-    \"location_type\": \"outdoor\"
+    \"location_type\": \"indoor\"
 }"
 </code></pre></div>
 
@@ -8929,9 +8929,9 @@ const headers = {
 
 let body = {
     "sensors": [
-        "lightning"
+        "rain"
     ],
-    "location_type": "outdoor"
+    "location_type": "indoor"
 };
 
 fetch(url, {
@@ -8959,7 +8959,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -9064,10 +9064,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="location_type"                data-endpoint="GETapi-v2-weather-stations"
-               value="outdoor"
+               value="indoor"
                data-component="body">
     <br>
-<p>Example: <code>outdoor</code></p>
+<p>Example: <code>indoor</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>indoor</code></li> <li><code>outdoor</code></li></ul>
         </div>
@@ -9091,7 +9091,7 @@ Must be one of:
     --header "Accept: application/json" \
     --data "{
     \"sensors\": [
-        \"wind\"
+        \"pressure\"
     ]
 }"
 </code></pre></div>
@@ -9109,7 +9109,7 @@ const headers = {
 
 let body = {
     "sensors": [
-        "wind"
+        "pressure"
     ]
 };
 
@@ -9138,7 +9138,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -9311,7 +9311,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -9477,7 +9477,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10006,7 +10006,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10155,7 +10155,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10306,7 +10306,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10445,7 +10445,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10596,7 +10596,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10747,7 +10747,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -10910,7 +10910,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11083,7 +11083,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11219,7 +11219,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11368,7 +11368,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11517,7 +11517,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11666,7 +11666,7 @@ x-frame-options: SAMEORIGIN
 referrer-policy: strict-origin-when-cross-origin
 permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
 cross-origin-opener-policy: same-origin
-content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039; http://127.0.0.1:5173 http://localhost:5173; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com http://127.0.0.1:5173 http://localhost:5173; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com http://127.0.0.1:5173 http://localhost:5173; font-src &#039;self&#039; data: https://fonts.gstatic.com http://127.0.0.1:5173 http://localhost:5173; connect-src &#039;self&#039; ws: wss: http://127.0.0.1:5173 http://localhost:5173 ws://127.0.0.1:5173 ws://localhost:5173; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
 cross-origin-resource-policy: cross-origin
  </code></pre></details>         <pre>
 
@@ -11783,7 +11783,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"format\": \"architecto\",
     \"note\": \"n\",
     \"priority\": -100,
-    \"is_favorite\": true
+    \"is_favorite\": false
 }"
 </code></pre></div>
 
@@ -11803,7 +11803,7 @@ let body = {
     "format": "architecto",
     "note": "n",
     "priority": -100,
-    "is_favorite": true
+    "is_favorite": false
 };
 
 fetch(url, {
@@ -11971,7 +11971,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
         </form>
 
@@ -12137,7 +12137,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"is_favorite\": false
+    \"is_favorite\": true
 }"
 </code></pre></div>
 
@@ -12153,7 +12153,7 @@ const headers = {
 };
 
 let body = {
-    "is_favorite": false
+    "is_favorite": true
 };
 
 fetch(url, {
@@ -12271,7 +12271,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -12555,7 +12555,7 @@ de la ejecución del ticket.</p>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"status\": \"failed\",
+    \"status\": \"completed\",
     \"error_message\": \"b\"
 }"
 </code></pre></div>
@@ -12572,7 +12572,7 @@ const headers = {
 };
 
 let body = {
-    "status": "failed",
+    "status": "completed",
     "error_message": "b"
 };
 
@@ -12678,10 +12678,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PATCHapi-v2-printers-jobs--job_id--status"
-               value="failed"
+               value="completed"
                data-component="body">
     <br>
-<p>Example: <code>failed</code></p>
+<p>Example: <code>completed</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>completed</code></li> <li><code>failed</code></li> <li><code>out_of_paper</code></li></ul>
         </div>
@@ -13058,7 +13058,7 @@ con hasta 5 miniaturas y conservando GIF/PDF sin miniaturas WebP.</h2>
     --form "alt=Diagrama de antena LoRa"\
     --form "title=Esquema RF 868 MHz"\
     --form "is_private="\
-    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php1vmsl5np5l1j5eOpbvW" </code></pre></div>
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php5ih50blaunjhc0PGp4d" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -13229,7 +13229,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Archivo binario (<code>multipart/form-data</code>, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php1vmsl5np5l1j5eOpbvW</code></p>
+<p>Archivo binario (<code>multipart/form-data</code>, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/php5ih50blaunjhc0PGp4d</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>module</code></b>&nbsp;&nbsp;
@@ -13749,7 +13749,7 @@ mismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PD
     --header "Authorization: Bearer {TU_TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpc9h44pg2l8en2YjBfRf" </code></pre></div>
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpvhrcu0sd482rbldvAj1" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -13951,7 +13951,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Nueva imagen binaria (<code>multipart/form-data</code>, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo <code>id</code> y URLs. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpc9h44pg2l8en2YjBfRf</code></p>
+<p>Nueva imagen binaria (<code>multipart/form-data</code>, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo <code>id</code> y URLs. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpvhrcu0sd482rbldvAj1</code></p>
         </div>
         </form>
 
@@ -14137,7 +14137,7 @@ obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</h2>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://api.raupulus.dev/api/v2/content/blog?platform=portfolio&amp;per_page=25&amp;status=draft&amp;locale=es&amp;updated_since=2026-12-01T00%3A00%3A00Z&amp;q=lora" \
+    --get "https://api.raupulus.dev/api/v2/content/guides?platform=portfolio&amp;per_page=25&amp;status=draft&amp;locale=es&amp;updated_since=2026-12-01T00%3A00%3A00Z&amp;q=lora" \
     --header "Authorization: Bearer {TU_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
@@ -14146,7 +14146,7 @@ obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</h2>
     \"per_page\": 22,
     \"status\": \"architecto\",
     \"locale\": \"sr_BA\",
-    \"updated_since\": \"2026-12-07T11:11:41\",
+    \"updated_since\": \"2026-12-10T16:51:07\",
     \"q\": \"n\"
 }"
 </code></pre></div>
@@ -14154,7 +14154,7 @@ obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "https://api.raupulus.dev/api/v2/content/blog"
+    "https://api.raupulus.dev/api/v2/content/guides"
 );
 
 const params = {
@@ -14179,7 +14179,7 @@ let body = {
     "per_page": 22,
     "status": "architecto",
     "locale": "sr_BA",
-    "updated_since": "2026-12-07T11:11:41",
+    "updated_since": "2026-12-10T16:51:07",
     "q": "n"
 };
 
@@ -14354,10 +14354,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="collection"                data-endpoint="GETapi-v2-content--collection-"
-               value="blog"
+               value="guides"
                data-component="url">
     <br>
-<p>Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products). Example: <code>blog</code></p>
+<p>Colección destino o alias: cualquier tipo existente en <code>content_available_types</code> (p. ej. <code>blog</code>/<code>posts</code>, <code>guides</code>/<code>guide</code>, <code>pages</code>/<code>page</code>, <code>projects</code>/<code>project</code>, <code>news</code>/<code>new</code>, <code>documentation</code>/<code>docs</code>, <code>sections</code>, <code>devices</code>, <code>products</code>, <code>advertising</code>, <code>sponsored</code> o cualquier tipo nuevo creado en BD). Example: <code>guides</code></p>
             </div>
                         <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
                                     <div style="padding-left: 28px; clear: unset;">
@@ -14488,10 +14488,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="updated_since"                data-endpoint="GETapi-v2-content--collection-"
-               value="2026-12-07T11:11:41"
+               value="2026-12-10T16:51:07"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-12-07T11:11:41</code></p>
+<p>Must be a valid date. Example: <code>2026-12-10T16:51:07</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>q</code></b>&nbsp;&nbsp;

@@ -123,7 +123,7 @@ Respuesta `200`:
 }
 ```
 
-Colecciones disponibles: `blog` (alias `posts`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`), `products` (`product`).
+Colecciones disponibles dinámicamente desde `content_available_types` (cualquier tipo existente en BD funciona por su `slug` o plural; habituales con alias): `blog` (`posts`), `guides` (`guide`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`), `products` (`product`), `advertising`, `sponsored`.
 
 ### Paso 1 — Subir archivos multimedia (portada, inline, galería o PDFs)
 
@@ -406,4 +406,4 @@ Responde `204 No Content` (cuerpo vacío).
 
 ---
 
-> Creado: 2026-12-07 · Última revisión: 2026-12-07
+> Creado: 2026-12-07 · Última revisión: 2026-12-10

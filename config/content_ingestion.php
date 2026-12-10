@@ -34,15 +34,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Colecciones activas para ingesta por API V2 (`/api/v2/content/{collection}`)
+    | Metadatos y alias amigables por colección (`/api/v2/content/{collection}`)
     |--------------------------------------------------------------------------
-    | Todas operan sobre el modelo `Content` filtrando por `content_available_types.slug`.
+    | La fuente de verdad de los tipos admitidos es la tabla `content_available_types`
+    | en base de datos: CUALQUIER tipo existente en esa tabla (incluidos los creados
+    | desde Filament o importaciones SQL) queda expuesto dinámicamente por su `slug`
+    | sin necesidad de modificar este archivo.
+    |
+    | Este mapa únicamente define claves canónicas amigables, etiquetas y alias
+    | plurales/alternativos para los tipos habituales del sistema.
     */
     'collections' => [
         'blog' => [
             'type_slug' => 'blog',
             'label' => 'Blog / Artículos',
             'aliases' => ['posts'],
+        ],
+        'guides' => [
+            'type_slug' => 'guide',
+            'label' => 'Guías',
+            'aliases' => ['guide'],
         ],
         'pages' => [
             'type_slug' => 'page',
@@ -79,6 +90,16 @@ return [
             'label' => 'Productos',
             'aliases' => ['product'],
         ],
+        'advertising' => [
+            'type_slug' => 'advertising',
+            'label' => 'Publicidades',
+            'aliases' => [],
+        ],
+        'sponsored' => [
+            'type_slug' => 'sponsored',
+            'label' => 'Patrocinados',
+            'aliases' => [],
+        ],
     ],
 
     /*
@@ -88,6 +109,7 @@ return [
     */
     'aliases' => [
         'posts' => 'blog',
+        'guide' => 'guides',
         'page' => 'pages',
         'project' => 'projects',
         'new' => 'news',

@@ -514,16 +514,16 @@ endpoints:
       collection:
         custom: []
         name: collection
-        description: 'Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products).'
+        description: 'Colección destino o alias: cualquier tipo existente en `content_available_types` (p. ej. `blog`/`posts`, `guides`/`guide`, `pages`/`page`, `projects`/`project`, `news`/`new`, `documentation`/`docs`, `sections`, `devices`, `products`, `advertising`, `sponsored` o cualquier tipo nuevo creado en BD).'
         required: true
-        example: blog
+        example: guides
         type: string
         enumValues: []
         exampleWasSpecified: true
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      collection: blog
+      collection: guides
     queryParameters:
       platform:
         custom: []
@@ -648,7 +648,7 @@ endpoints:
         name: updated_since
         description: 'Must be a valid date.'
         required: false
-        example: '2026-12-07T11:11:41'
+        example: '2026-12-10T16:51:07'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -670,7 +670,7 @@ endpoints:
       per_page: 22
       status: architecto
       locale: sr_BA
-      updated_since: '2026-12-07T11:11:41'
+      updated_since: '2026-12-10T16:51:07'
       q: 'n'
     fileParameters: []
     responses:

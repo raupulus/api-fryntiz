@@ -247,7 +247,7 @@ Contrato completo: [`content-ingestion.md`](content-ingestion.md) · **Contrato 
 
 Protegida con token Sanctum administrativo `ability:content:write` (aislado de IoT y sesión), middleware `admin.active` (`SuperAdmin` o `Admin` activo) y rate limit por token (`content-ingestion` 60/min; escrituras media `content-ingestion-media` 30/min). El parámetro `platform` es siempre obligatorio (sin plataforma por defecto).
 
-- `GET /api/v2/content/collections`: descubre colecciones activas (`blog`, `pages`, `projects`, `news`, `documentation`, `sections`, `devices`, `products`), alias, idioma (`es`) y plataformas disponibles.
+- `GET /api/v2/content/collections`: descubre dinámicamente todos los tipos de `content_available_types` (incluyendo `blog`, `guides`, `pages`, `projects`, `news`, `documentation`, `sections`, `devices`, `products`, `advertising`, `sponsored` y cualquier tipo nuevo en BD), sus alias, idioma (`es`) y plataformas disponibles.
 - `POST /api/v2/content/media`: sube imagen (WebP + miniaturas) o GIF/PDF sin miniaturas WebP.
 - `GET /api/v2/content/media/{file}` · `PATCH /api/v2/content/media/{file}` · `POST /api/v2/content/media/{file}/replace` · `DELETE /api/v2/content/media/{file}`: consulta, metadatos (`alt`/`title`), reemplazo in-place y borrado físico protegidos por `FilePolicy`.
 - `GET /api/v2/content/{collection}?platform=<slug>`: listado paginado (incluye borradores) filtrado por `ContentPolicy`.
@@ -315,4 +315,4 @@ No es un módulo de `api/v2` ni usa su envelope: vive en `/mcp/api-raupulus`
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-12-07
+> Creado: 2026-08-30 · Última revisión: 2026-12-10

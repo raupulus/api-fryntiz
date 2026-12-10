@@ -102,7 +102,7 @@ Devuelve todas las colecciones habilitadas, sus alias, capacidades y la lista re
 }
 ```
 
-Colecciones activas y alias: `blog` (`posts`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`), `products` (`product`).
+Colecciones resueltas dinámicamente desde `content_available_types` (incluye cualquier tipo existente o nuevo creado en BD, además de los alias habituales): `blog` (`posts`), `guides` (`guide`), `pages` (`page`), `projects` (`project`), `news` (`new`), `documentation` (`docs`), `sections` (`section`), `devices` (`device`), `products` (`product`), `advertising`, `sponsored`, y cualquier otro `slug` (o su plural) presente en `content_available_types`.
 
 ---
 
@@ -260,4 +260,4 @@ Borrado lógico (`SoftDeletes`). Responde **`204 No Content`** sin cuerpo. El sl
 
 ---
 
-> Creado: 2026-12-07 · Última revisión: 2026-12-07
+> Creado: 2026-12-07 · Última revisión: 2026-12-10

@@ -103,6 +103,14 @@ class ContentAvailableTypesSeeder extends Seeder
                 'icon' => 'heroicon-o-book-open',
                 'color' => '#2d5054',
             ],
+            [
+                'name' => 'Guía',
+                'plural_name' => 'Guías',
+                'slug' => 'guide',
+                'description' => 'Guías o tutoriales para realizar tareas',
+                'icon' => 'heroicon-o-academic-cap',
+                'color' => '#10b981',
+            ],
 
         ];
 

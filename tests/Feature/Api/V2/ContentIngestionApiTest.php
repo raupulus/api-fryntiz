@@ -8,6 +8,7 @@ use App\Enums\GalleryAspectRatioEnum;
 use App\Enums\UserRoleEnum;
 use App\Models\Category;
 use App\Models\Content\Content;
+use App\Models\Content\ContentAvailableType;
 use App\Models\Content\ContentMetadata;
 use App\Models\Content\ContentPage;
 use App\Models\Content\ContentSeo;
@@ -236,16 +237,19 @@ class ContentIngestionApiTest extends TestCase
         $collections = collect($response->json('data.collections'));
         $keys = $collections->pluck('key')->all();
 
-        $this->assertSame(
-            ['blog', 'pages', 'projects', 'news', 'documentation', 'sections', 'devices', 'products'],
-            $keys,
-        );
+        foreach (['blog', 'guides', 'pages', 'projects', 'news', 'documentation', 'sections', 'devices', 'products', 'advertising', 'sponsored'] as $expectedKey) {
+            $this->assertContains($expectedKey, $keys);
+        }
 
         $blog = $collections->firstWhere('key', 'blog');
         $this->assertSame(['posts'], $blog['aliases']);
         $this->assertFalse($blog['supports_translations']);
         $this->assertSame(['es'], $blog['available_locales']);
         $this->assertTrue($blog['requires_platform']);
+
+        $guides = $collections->firstWhere('key', 'guides');
+        $this->assertSame('guide', $guides['type_slug']);
+        $this->assertSame(['guide'], $guides['aliases']);
 
         $platforms = collect($response->json('data.platforms'))->pluck('slug')->all();
         $this->assertContains('portfolio', $platforms);
@@ -1881,5 +1885,104 @@ MD;
         // Y tampoco en el HTML servido.
         $this->assertStringNotContainsString('href="javascript:', $servedHtml);
         $this->assertStringNotContainsString('data:text/html', $servedHtml);
+    }
+
+    #[Test]
+    public function guides_and_dynamically_created_content_available_types_work_end_to_end(): void
+    {
+        $headers = $this->ingestionHeaders($this->superAdmin);
+
+        Platform::factory()->create([
+            'user_id' => $this->superAdmin->id,
+            'slug' => 'laguialinux',
+            'title' => 'La Guía Linux',
+            'domain' => 'laguialinux.com',
+        ]);
+
+        // 1. Subir y gestionar una guía vía `/api/v2/content/guides` y su alias `/api/v2/content/guide`.
+        $guideCreated = $this->withHeaders($headers)
+            ->postJson('/api/v2/content/guides', [
+                'platform' => 'laguialinux',
+                'slug' => 'configurar-ufw-debian',
+                'title' => 'Configurar UFW en Debian',
+                'content' => "## UFW\n\n```bash\nsudo ufw enable\n```",
+                'status' => 'published',
+            ])
+            ->assertStatus(201)
+            ->assertJsonPath('data.collection', 'guides')
+            ->assertJsonPath('data.type', 'guide')
+            ->assertJsonPath('data.platform.slug', 'laguialinux');
+
+        $this->withHeaders($headers)
+            ->getJson('/api/v2/content/guide/configurar-ufw-debian?platform=laguialinux')
+            ->assertOk()
+            ->assertJsonPath('data.id', $guideCreated->json('data.id'))
+            ->assertJsonPath('data.type', 'guide');
+
+        // 2. Tipo nuevo creado dinámicamente en `content_available_types` (NO presente en config/content_ingestion.php).
+        ContentAvailableType::query()->create([
+            'name' => 'Chuleta',
+            'plural_name' => 'Chuletas',
+            'slug' => 'cheatsheet',
+            'description' => 'Referencias rápidas de comandos',
+        ]);
+
+        // Debe aparecer automáticamente en `GET /api/v2/content/collections`.
+        $discovery = $this->withHeaders($headers)
+            ->getJson('/api/v2/content/collections')
+            ->assertOk();
+
+        $cheatsheetDescriptor = collect($discovery->json('data.collections'))
+            ->firstWhere('type_slug', 'cheatsheet');
+
+        $this->assertNotNull($cheatsheetDescriptor);
+        $this->assertSame('cheatsheet', $cheatsheetDescriptor['key']);
+        $this->assertSame('Chuletas', $cheatsheetDescriptor['label']);
+        $this->assertContains('cheatsheets', $cheatsheetDescriptor['aliases']);
+
+        // CRUD completo usando tanto su slug exacto como su plural dinámico.
+        $this->withHeaders($headers)
+            ->postJson('/api/v2/content/cheatsheet', [
+                'platform' => 'laguialinux',
+                'slug' => 'atajos-systemd',
+                'title' => 'Atajos de systemd',
+                'content' => 'Comandos esenciales de `systemctl`.',
+            ])
+            ->assertStatus(201)
+            ->assertJsonPath('data.collection', 'cheatsheet')
+            ->assertJsonPath('data.type', 'cheatsheet');
+
+        $this->withHeaders($headers)
+            ->getJson('/api/v2/content/cheatsheets/atajos-systemd?platform=laguialinux')
+            ->assertOk()
+            ->assertJsonPath('data.slug', 'atajos-systemd');
+
+        $this->withHeaders($headers)
+            ->patchJson('/api/v2/content/cheatsheets/atajos-systemd', [
+                'platform' => 'laguialinux',
+                'title' => 'Atajos esenciales de systemd',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.title', 'Atajos esenciales de systemd');
+
+        $this->withHeaders($headers)
+            ->deleteJson('/api/v2/content/cheatsheet/atajos-systemd?platform=laguialinux')
+            ->assertNoContent();
+
+        // 3. `advertising` y `sponsored` del seeder también funcionan.
+        $this->withHeaders($headers)
+            ->postJson('/api/v2/content/advertising', [
+                'platform' => 'laguialinux',
+                'slug' => 'banner-lateral',
+                'title' => 'Banner lateral',
+                'content' => 'Contenido publicitario.',
+            ])
+            ->assertStatus(201)
+            ->assertJsonPath('data.type', 'advertising');
+
+        // 4. Un tipo que NO existe en `content_available_types` sigue devolviendo 404.
+        $this->withHeaders($headers)
+            ->getJson('/api/v2/content/tipo-inexistente?platform=laguialinux')
+            ->assertStatus(404);
     }
 }

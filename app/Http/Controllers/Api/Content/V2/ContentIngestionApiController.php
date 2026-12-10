@@ -49,7 +49,7 @@ class ContentIngestionApiController extends BaseApiController
      * Lista de forma paginada las entradas de la colección indicada para una plataforma
      * obligatoria (incluyendo borradores e inactivas) con filtros incrementales.
      *
-     * @urlParam collection string required Colección destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products). Example: blog
+     * @urlParam collection string required Colección destino o alias: cualquier tipo existente en `content_available_types` (p. ej. `blog`/`posts`, `guides`/`guide`, `pages`/`page`, `projects`/`project`, `news`/`new`, `documentation`/`docs`, `sections`, `devices`, `products`, `advertising`, `sponsored` o cualquier tipo nuevo creado en BD). Example: guides
      *
      * @queryParam platform string required Slug de la plataforma destino (sin valor por defecto). Example: portfolio
      * @queryParam per_page int Elementos por página (1 a 100, por defecto 25). Example: 25

@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Api Raupulus API Documentation",
-        "_postman_id": "426c3884-9a8e-48a8-bff7-5e0969cf9979",
+        "_postman_id": "84d2af7f-cc6f-45e5-b7c9-83d2c25336cc",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -117,7 +117,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -152,7 +152,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"device_id\":16,\"abilities\":[\"energy:read\"],\"name\":\"n\",\"expires_at\":\"2052-12-30\"}"
+                            "raw": "{\"device_id\":16,\"abilities\":[\"keycounter:read\"],\"name\":\"n\",\"expires_at\":\"2053-01-03\"}"
                         },
                         "description": "Va por `DeviceTokenService`, que es la fuente \u00fanica: comprueba que las\nabilities est\u00e1n en el cat\u00e1logo, que el dispositivo es del usuario, y\na\u00f1ade `device:{id}`. No emite nunca el comod\u00edn ni la ability de sesi\u00f3n.",
                         "auth": {
@@ -292,7 +292,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -327,7 +327,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"subject\":\"i\",\"message\":\"y\",\"privacity\":true,\"contactme\":false,\"attributes\":[\"v\"],\"g-recaptcha-response\":\"architecto\",\"recaptcha_token\":\"architecto\",\"cf-turnstile-response\":\"architecto\",\"turnstile_token\":\"architecto\"}"
+                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"subject\":\"i\",\"message\":\"y\",\"privacity\":true,\"contactme\":true,\"attributes\":[\"v\"],\"g-recaptcha-response\":\"architecto\",\"recaptcha_token\":\"architecto\",\"cf-turnstile-response\":\"architecto\",\"turnstile_token\":\"architecto\"}"
                         },
                         "description": "",
                         "auth": {
@@ -434,7 +434,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -661,7 +661,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -757,7 +757,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -853,7 +853,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -949,7 +949,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1045,7 +1045,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1141,7 +1141,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1246,7 +1246,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1351,7 +1351,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1462,7 +1462,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1573,7 +1573,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1675,7 +1675,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1777,7 +1777,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1879,7 +1879,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -1981,7 +1981,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2061,7 +2061,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2141,7 +2141,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2283,7 +2283,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2318,7 +2318,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2022-12-31\",\"energy\":[]}"
+                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2023-01-04\",\"energy\":[]}"
                         },
                         "description": "Requiere ability `energy:write`. Procesa subsistemas de generador, bater\u00eda y consumos.",
                         "auth": {
@@ -2394,7 +2394,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2493,7 +2493,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2612,7 +2612,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2692,7 +2692,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2772,7 +2772,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2855,7 +2855,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -2890,7 +2890,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-07 11:11:41\",\"end_at\":\"2052-12-30\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-10 16:51:07\",\"end_at\":\"2053-01-02\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
                         },
                         "description": "",
                         "auth": {
@@ -2921,7 +2921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-07 11:11:41\",\"end_at\":\"2052-12-30\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-10 16:51:07\",\"end_at\":\"2053-01-02\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
                         },
                         "description": "",
                         "auth": {
@@ -2997,7 +2997,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3093,7 +3093,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3136,7 +3136,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":false,\"waterpump_enabled\":false,\"vaporizer_enabled\":true}"
+                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":true,\"waterpump_enabled\":false,\"vaporizer_enabled\":true}"
                         },
                         "description": "",
                         "auth": {
@@ -3167,7 +3167,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"lightning\"],\"location_type\":\"outdoor\"}"
+                            "raw": "{\"sensors\":[\"rain\"],\"location_type\":\"indoor\"}"
                         },
                         "description": "?zone=chipiona\n  ?location_type=indoor|outdoor",
                         "auth": {
@@ -3215,7 +3215,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3258,7 +3258,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"wind\"]}"
+                            "raw": "{\"sensors\":[\"pressure\"]}"
                         },
                         "description": "",
                         "auth": {
@@ -3306,7 +3306,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3408,7 +3408,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3510,7 +3510,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3682,7 +3682,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3770,7 +3770,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3858,7 +3858,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -3954,7 +3954,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4050,7 +4050,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4152,7 +4152,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4248,7 +4248,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4334,7 +4334,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4422,7 +4422,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4510,7 +4510,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4598,7 +4598,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4686,7 +4686,7 @@
                                 },
                                 {
                                     "key": "content-security-policy",
-                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; font-src 'self' data: https:\/\/fonts.gstatic.com http:\/\/127.0.0.1:5173 http:\/\/localhost:5173; connect-src 'self' ws: wss: http:\/\/127.0.0.1:5173 http:\/\/localhost:5173 ws:\/\/127.0.0.1:5173 ws:\/\/localhost:5173; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
                                 },
                                 {
                                     "key": "cross-origin-resource-policy",
@@ -4729,7 +4729,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"content\":\"architecto\",\"format\":\"architecto\",\"note\":\"n\",\"priority\":-100,\"is_favorite\":true}"
+                            "raw": "{\"content\":\"architecto\",\"format\":\"architecto\",\"note\":\"n\",\"priority\":-100,\"is_favorite\":false}"
                         },
                         "description": "",
                         "auth": {
@@ -4807,7 +4807,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"is_favorite\":false}"
+                            "raw": "{\"is_favorite\":true}"
                         },
                         "description": "",
                         "auth": {
@@ -4921,7 +4921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"failed\",\"error_message\":\"b\"}"
+                            "raw": "{\"status\":\"completed\",\"error_message\":\"b\"}"
                         },
                         "description": "Consumido por el microcontrolador para reportar el \u00e9xito ('completed') o fallo ('failed')\nde la ejecuci\u00f3n del ticket.",
                         "auth": {
@@ -5359,8 +5359,8 @@
                                 {
                                     "id": "collection",
                                     "key": "collection",
-                                    "value": "blog",
-                                    "description": "Colecci\u00f3n destino o alias (p. ej. blog, posts, pages, projects, news, documentation, docs, sections, devices, products)."
+                                    "value": "guides",
+                                    "description": "Colecci\u00f3n destino o alias: cualquier tipo existente en `content_available_types` (p. ej. `blog`\/`posts`, `guides`\/`guide`, `pages`\/`page`, `projects`\/`project`, `news`\/`new`, `documentation`\/`docs`, `sections`, `devices`, `products`, `advertising`, `sponsored` o cualquier tipo nuevo creado en BD)."
                                 }
                             ]
                         },
@@ -5377,7 +5377,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"platform\":\"b\",\"per_page\":22,\"status\":\"architecto\",\"locale\":\"sr_BA\",\"updated_since\":\"2026-12-07T11:11:41\",\"q\":\"n\"}"
+                            "raw": "{\"platform\":\"b\",\"per_page\":22,\"status\":\"architecto\",\"locale\":\"sr_BA\",\"updated_since\":\"2026-12-10T16:51:07\",\"q\":\"n\"}"
                         },
                         "description": ""
                     },
