@@ -136,11 +136,11 @@ Se definen en `File::$genericImages`:
 
 | Método | Ruta | Middleware | Comprobación de propiedad | Qué hace |
 |--------|------|-----------|---------------------------|----------|
-| GET | `/file/get/{module}/{id}/{slug?}` | — | En el controlador: si `is_private`, el dueño o un administrador | Sirve el archivo |
-| GET | `/file/download/{module}/{id}/{slug?}` | — | Ídem | Descarga con el nombre original |
-| GET | `/file/resize/{module}/{id}/{width}/{slug?}` | — | Ídem | Redimensiona y sirve |
-| GET | `/file/thumbnail/get/{module}/{id}/{slug?}` | — | Ídem | Sirve la miniatura |
-| POST | `/file/delete/{id}` | `auth` | En el controlador: el dueño **o un administrador** (N27, AR-SEC-05) | Borra el archivo, sus miniaturas y la fila |
+| GET | `/file/get/{module}/{id}/{slug?}` | `StartSessionIfCookiePresent` *(sin `StartSession` incondicional ni `PreventRequestForgery`)* | En el controlador: si `is_private`, el dueño o un administrador | Sirve el archivo |
+| GET | `/file/download/{module}/{id}/{slug?}` | Ídem | Ídem | Descarga con el nombre original |
+| GET | `/file/resize/{module}/{id}/{width}/{slug?}` | Ídem + `throttle:file-resize` | Ídem | Redimensiona y sirve |
+| GET | `/file/thumbnail/get/{module}/{id}/{slug?}` | Ídem | Ídem | Sirve la miniatura |
+| POST | `/file/delete/{id}` | `web`, `auth`, `active` | En el controlador: el dueño **o un administrador** (N27, AR-SEC-05) | Borra el archivo, sus miniaturas y la fila |
 
 > **Esta tabla no tenía columna de permisos** (**N260**), justo en el módulo cuyo
 > problema era la falta de permisos. Sin esa columna no se ve lo único que
@@ -316,11 +316,12 @@ recorta, genera las miniaturas y deja la propiedad asignada. Un `POST /file/uplo
 genérico tendría que replicar todo eso o quedarse corto. Cuando haga falta subir
 por HTTP se escribirá entera, con su contrato y sus límites.
 
-### Endurecimiento y control de caché (2026-11-23)
+### Endurecimiento y control de caché (2026-11-23 · actualizado 2026-12-11)
 
 - **Mitigación de Pixel Flood / Decompression Bombs:** `File::exceedsPixelLimit()` inspecciona las dimensiones antes de decodificar píxeles en RAM (`Imagick::pingImage()` para HEIC/AVIF y `getimagesize()` para el resto) rechazando imágenes `> 8192×8192 px` o `> 25 MP` en `File::addFile()`, `ContentFileService::store()` y `FileController::resizeAndGet()`. `File::configureImagickLimits()` y `docker/app/imagemagick-policy.xml` acotan memoria/área/tiempo y bloquean coders/delegates de riesgo.
 - **Caché y privacidad:** `FileController::resizeAndGet()` cachea las variantes del catálogo en disco y aplica `File::cacheHeaders((bool) $file->is_private)` junto a `->setPrivate()` + `Vary: Cookie` cuando el fichero es privado. Las denegaciones de acceso responden `403 Forbidden` con `Cache-Control: no-store, private`. `File::stripMetadata()` retira EXIF/GPS y perfiles ICC en las imágenes procesadas (públicas y privadas).
+- **Entrega sin cookies cross-site (`StartSessionIfCookiePresent`, 2026-12-11):** las 4 rutas `GET` de entrega de ficheros (`/file/get`, `/file/thumbnail/get`, `/file/download`, `/file/resize`) excluyen `StartSession`, `ShareErrorsFromSession` y `PreventRequestForgery`, sustituyéndolos por `App\Http\Middleware\StartSessionIfCookiePresent`. En peticiones anónimas o cross-site (como imágenes cargadas desde `news.laguialinux.com` u otras webs consumidoras), no se inicia ninguna sesión ni se emiten cabeceras `Set-Cookie` (`XSRF-TOKEN` ni `api_raupulus_session`), eliminando los rechazos `SameSite=Lax` del navegador, evitando crear sesiones vacías por imagen y habilitando el cacheo en CDN/proxies. Cuando un usuario autenticado navega en el mismo origen (`/admin` o `/panel`), el navegador sí envía la cookie de sesión y el middleware la carga normalmente para autorizar ficheros con `is_private = true`. `POST /file/delete/{id}` mantiene intacto el stack `web`, `auth`, `active` y protección CSRF.
 
 ---
 
-> Creado: 2026-05-25 · Última revisión: 2026-11-23
+> Creado: 2026-05-25 · Última revisión: 2026-12-11

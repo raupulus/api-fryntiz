@@ -7,9 +7,12 @@ namespace Tests\Feature\Files;
 use App\Enums\UserRoleEnum;
 use App\Models\File;
 use App\Models\FileThumbnail;
+use App\Models\FileType;
 use App\Models\User;
 use Database\Seeders\RolesTableSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -273,5 +276,131 @@ class FileServingTest extends TestCase
         $path = $this->actingAs($other)->pathServedFor((string) $thumbnail->id);
 
         $this->assertNotSame($thumbnail->storage_path_file, $path);
+    }
+
+    // ────────── Sin cookies ni sesión en ficheros públicos / cross-site ───────
+
+    /**
+     * Crea un fichero PNG real en disco y su registro `File` asociado.
+     *
+     * @param  array<string, mixed>  $extra
+     */
+    private function realImageFile(array $extra = []): File
+    {
+        $fileType = FileType::query()->firstOrCreate(
+            ['mime' => 'image/png'],
+            ['type' => 'image', 'extension' => 'png'],
+        );
+
+        $isPrivate = (bool) ($extra['is_private'] ?? false);
+        $storageDir = $isPrivate ? 'private/content' : 'public/content';
+        $directory = storage_path('app/'.$storageDir);
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $file = $this->ghostFile(array_merge([
+            'file_type_id' => $fileType->id,
+            'storage_path' => $storageDir,
+            'name' => 'real-image-'.uniqid('', true).'.png',
+            'original_name' => 'demo.png',
+        ], $extra));
+
+        $path = $directory.'/'.$file->name;
+        $gdImage = imagecreatetruecolor(80, 80);
+        $this->assertNotFalse($gdImage);
+        imagepng($gdImage, $path);
+        imagedestroy($gdImage);
+        $this->createdPhysicalPaths[] = $path;
+
+        return $file;
+    }
+
+    #[Test]
+    public function public_file_read_routes_emit_zero_cookies_for_anonymous_or_cross_site_requests(): void
+    {
+        $file = $this->realImageFile(['is_private' => false]);
+        $thumbnail = $this->realThumbnail($file);
+
+        $routes = [
+            "/file/get/content/{$file->id}/{$file->name}",
+            "/file/thumbnail/get/content/{$thumbnail->id}/{$thumbnail->name}",
+            "/file/download/content/{$file->id}/{$file->name}",
+            "/file/resize/content/{$file->id}/50/{$file->name}",
+        ];
+
+        foreach ($routes as $url) {
+            $response = $this->get($url);
+            $response->assertOk();
+
+            $cookieNames = array_map(
+                static fn ($cookie): string => $cookie->getName(),
+                $response->headers->getCookies(),
+            );
+
+            $this->assertSame([], $cookieNames, "La ruta {$url} no debe emitir Set-Cookie en peticiones sin sesión.");
+        }
+
+        $resizedPath = storage_path('app/public/content/50/'.$file->name);
+        if (file_exists($resizedPath)) {
+            $this->createdPhysicalPaths[] = $resizedPath;
+        }
+    }
+
+    #[Test]
+    public function private_file_without_session_cookie_returns_403_and_emits_no_cookies(): void
+    {
+        $owner = User::factory()->create(['role_id' => UserRoleEnum::User->value]);
+        $file = $this->realImageFile(['is_private' => true, 'user_id' => $owner->id]);
+        $thumbnail = $this->realThumbnail($file);
+
+        foreach ([
+            "/file/get/content/{$file->id}/{$file->name}",
+            "/file/thumbnail/get/content/{$thumbnail->id}/{$thumbnail->name}",
+            "/file/download/content/{$file->id}/{$file->name}",
+        ] as $url) {
+            $response = $this->get($url);
+            $response->assertStatus(403);
+            $this->assertSame([], $response->headers->getCookies());
+        }
+    }
+
+    #[Test]
+    public function private_file_authenticates_from_session_cookie_without_emitting_xsrf_token(): void
+    {
+        $owner = User::factory()->create(['role_id' => UserRoleEnum::User->value]);
+        $file = $this->realImageFile(['is_private' => true, 'user_id' => $owner->id]);
+
+        // Simulamos una sesión ya existente en el almacenamiento (como tras iniciar
+        // sesión en /admin o /panel) sin usar `actingAs()`, enviando únicamente la
+        // cookie de sesión del mismo origen.
+        $sessionStore = Session::driver();
+        $sessionStore->start();
+        $sessionStore->put(Auth::guard('web')->getName(), $owner->getAuthIdentifier());
+        $sessionStore->save();
+        $sessionId = $sessionStore->getId();
+
+        Auth::guard('web')->forgetUser();
+
+        $response = $this->withCookie((string) config('session.cookie'), $sessionId)
+            ->get("/file/get/content/{$file->id}/{$file->name}");
+
+        $response->assertOk();
+        $this->assertSame($file->storage_path_file, $response->baseResponse->getFile()->getPathname());
+
+        $cookieNames = array_map(
+            static fn ($cookie): string => $cookie->getName(),
+            $response->headers->getCookies(),
+        );
+        $this->assertNotContains('XSRF-TOKEN', $cookieNames);
+    }
+
+    #[Test]
+    public function file_delete_route_still_requires_authentication(): void
+    {
+        $file = $this->ghostFile();
+
+        $this->post("/file/delete/{$file->id}")->assertRedirect();
     }
 }

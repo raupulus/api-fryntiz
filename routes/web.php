@@ -14,7 +14,11 @@ use App\Http\Controllers\Web\LegalController;
 use App\Http\Controllers\Web\Newsletter\NewsletterPageController;
 use App\Http\Controllers\Web\ScribeDocsController;
 use App\Http\Middleware\NoIndex;
+use App\Http\Middleware\StartSessionIfCookiePresent;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 |--------------------------------------------------------------------------
@@ -144,29 +148,43 @@ Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.priv
 Route::get('/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
 
 Route::group(['prefix' => '/file'], function () {
+    // Las 4 rutas `GET` de lectura se sirven sin `PreventRequestForgery` ni
+    // arranque incondicional de sesión: en peticiones anónimas o cross-site
+    // (imágenes embebidas desde otras webs como news.laguialinux.com) no se
+    // emite ninguna cabecera `Set-Cookie` (`XSRF-TOKEN` ni `api_raupulus_session`).
+    // Si el navegador ya envía la cookie de sesión en el mismo origen (`/admin`,
+    // `/panel`), `StartSessionIfCookiePresent` la carga para autorizar ficheros
+    // privados (`is_private = true`).
+    Route::middleware(StartSessionIfCookiePresent::class)
+        ->withoutMiddleware([
+            StartSession::class,
+            ShareErrorsFromSession::class,
+            PreventRequestForgery::class,
+        ])
+        ->group(function () {
+            Route::group(['prefix' => '/thumbnail'], function () {
+                Route::get('/get/{module}/{id}/{slug?}', [FileThumbnailController::class, 'get'])
+                    ->name('file.thumbnail.get');
+            });
 
-    Route::group(['prefix' => '/thumbnail'], function () {
-        Route::get('/get/{module}/{id}/{slug?}', [FileThumbnailController::class, 'get'])
-            ->name('file.thumbnail.get');
-    });
+            Route::get('/get/{module}/{id}/{slug?}', [FileController::class, 'get'])
+                ->name('file.get');
 
-    Route::get('/get/{module}/{id}/{slug?}', [FileController::class, 'get'])
-        ->name('file.get');
+            // `POST /file/upload` se retira: su método tenía el cuerpo VACÍO, así que
+            // respondía 200 sin subir nada. Las subidas de v2 van por el panel, que
+            // valida tipo, tamaño y propiedad y genera las miniaturas.
+            Route::get('/download/{module}/{id}/{slug?}', [FileController::class, 'download'])
+                ->name('file.download');
 
-    // `POST /file/upload` se retira: su método tenía el cuerpo VACÍO, así que
-    // respondía 200 sin subir nada. Las subidas de v2 van por el panel, que
-    // valida tipo, tamaño y propiedad y genera las miniaturas.
-    Route::get('/download/{module}/{id}/{slug?}', [FileController::class, 'download'])
-        ->name('file.download');
-
-    // SEC-04: el ancho llegaba arbitrario y sin caché, así que cada petición
-    // reprocesaba la imagen entera y un ancho enorme era un agotamiento de
-    // memoria a coste cero para quien lo pidiera. El ancho se resuelve ahora
-    // contra la lista de tamaños del proyecto y el resultado se cachea en
-    // disco; el throttle cierra la puerta de la calle.
-    Route::get('/resize/{module}/{id}/{width}/{slug?}', [FileController::class, 'resizeAndGet'])
-        ->middleware('throttle:file-resize')
-        ->name('file.resize');
+            // SEC-04: el ancho llegaba arbitrario y sin caché, así que cada petición
+            // reprocesaba la imagen entera y un ancho enorme era un agotamiento de
+            // memoria a coste cero para quien lo pidiera. El ancho se resuelve ahora
+            // contra la lista de tamaños del proyecto y el resultado se cachea en
+            // disco; el throttle cierra la puerta de la calle.
+            Route::get('/resize/{module}/{id}/{width}/{slug?}', [FileController::class, 'resizeAndGet'])
+                ->middleware('throttle:file-resize')
+                ->name('file.resize');
+        });
 
     // N27: `delete` borra del disco y estaba sin autenticar: cualquiera podía
     // barrer los ficheros de otro pasando su id. La comprobación de propiedad
@@ -174,7 +192,6 @@ Route::group(['prefix' => '/file'], function () {
     Route::post('/delete/{id}', [FileController::class, 'delete'])
         ->middleware(['auth', 'active'])
         ->name('file.delete');
-
 });
 
 // Nota: Las rutas de autenticación se manejan por Laravel Fortify.

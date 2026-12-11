@@ -11,10 +11,11 @@
   en `resources/views/about.blade.php`, enlazado desde el footer.
 - `GET  /docs`: Documentación interactiva de la API con Swagger/OpenAPI (requiere sesión).
 - `GET  /languages/ajax/get/languages`: Consulta asíncrona de idiomas soportados (protegida con `same-origin` y parámetros de paginación/orden acotados).
-- `GET  /file/get/{module}/{id}/{slug?}`: Streaming dinámico de ficheros públicos y privados.
-- `GET  /file/thumbnail/get/{module}/{id}/{slug?}`: Generación y entrega de miniaturas WebP.
-- `POST /file/upload`: Subida autenticada de archivos al disco configurado.
-- `POST /file/delete/{id}`: Eliminación segura y autenticada de archivos y sus miniaturas asociadas.
+- `GET  /file/get/{module}/{id}/{slug?}`: Streaming dinámico de ficheros públicos y privados (sin `PreventRequestForgery` ni arranque incondicional de sesión vía `StartSessionIfCookiePresent`: cero `Set-Cookie` en peticiones anónimas/cross-site).
+- `GET  /file/thumbnail/get/{module}/{id}/{slug?}`: Entrega de miniaturas WebP (mismo middleware `StartSessionIfCookiePresent`, cero `Set-Cookie` cross-site).
+- `GET  /file/download/{module}/{id}/{slug?}`: Descarga con nombre original y misma política de privacidad/cookies.
+- `GET  /file/resize/{module}/{id}/{width}/{slug?}`: Redimensionado bajo demanda sobre anchos del catálogo (`throttle:file-resize` + `StartSessionIfCookiePresent`).
+- `POST /file/delete/{id}`: Eliminación segura y autenticada de archivos y sus miniaturas asociadas (`web`, `auth`, `active` + CSRF).
 - `GET  /weatherstation`: Interfaz pública de la estación meteorológica (`weather_station.index`).
 - `GET  /weatherstation/sensor/{type}`: Consulta visual de historial y gráficas por sensor meteorológico (paginación mediante `DeferredPaginator` con *Deferred Join* + conteo cacheado 1 h y middleware `same-origin-pagination` en `?page > 1`).
 - `GET  /weatherstation/gdacs`: Listado paginado de alertas GDACS cerca de Chipiona (`DeferredPaginator` + `same-origin-pagination` en `?page > 1`).
@@ -75,4 +76,4 @@ desde el panel admin. `/dashboard` y `/dashboard/*` redirigen a `/panel` (301).
 
 ---
 
-> Creado: 2026-09-15 · Última revisión: 2026-10-29
+> Creado: 2026-09-15 · Última revisión: 2026-12-11
