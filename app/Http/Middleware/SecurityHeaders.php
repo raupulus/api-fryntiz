@@ -55,9 +55,10 @@ class SecurityHeaders
 
     /**
      * CSP por defecto, compatible con Alpine.js, Livewire/Filament, Material Symbols,
-     * mosaicos OpenStreetMap (OpenLayers /airflight) y embeds YouTube sin cookies.
+     * mosaicos OpenStreetMap (OpenLayers /airflight), embeds YouTube sin cookies
+     * y Web Workers `blob:` usados por FilePond para previsualizar imágenes.
      */
-    private const DEFAULT_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+    private const DEFAULT_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 
     /**
      * CSP dedicada exclusivamente a `/docs` (documentación Scribe autenticada),

@@ -22,6 +22,7 @@ class Fase9SecurityAndInfrastructureTest extends TestCase
 
             $csp = (string) $response->headers->get('Content-Security-Policy');
             $this->assertNotEmpty($csp);
+            $this->assertStringContainsString("worker-src 'self' blob:;", $csp);
             $this->assertStringNotContainsString('cdn.jsdelivr.net', $csp);
             $this->assertStringNotContainsString('unpkg.com', $csp);
             $this->assertSame('same-origin', $response->headers->get('Cross-Origin-Opener-Policy'));
