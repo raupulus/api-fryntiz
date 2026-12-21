@@ -35,7 +35,7 @@ Schedule::command('marine:sync')->twiceDailyAt(12, 20, 25)
         ▼
   OpenMeteoMarineService::fetchSeaLevelHeights()
         │  · GET a config('open_meteo_marine.base_url'), coordenadas de Chipiona
-        │  · hourly=sea_level_height_msl, forecast_days=2
+        │  · hourly=sea_level_height_msl, forecast_days=3
         ▼
   TideExtremesCalculator::extremes()
         │  · interpolación parabólica de 3 puntos sobre cada máximo/mínimo local
@@ -63,7 +63,7 @@ Schedule::command('marine:sync')->twiceDailyAt(12, 20, 25)
 |---|---|---|
 | `base_url` | `https://marine-api.open-meteo.com/v1/marine` | Sin API key, es pública |
 | `reference.lat` / `reference.lon` | Chipiona (`OPEN_METEO_MARINE_LAT`/`LON`) | Punto fijo, no por fila — no hay ningún caso de uso de este proyecto que pida marea de otro sitio |
-| `forecast_days` | `2` | De sobra para siempre tener el próximo extremo calculado, sin pedir más ventana de la necesaria |
+| `forecast_days` | `3` | Garantiza siempre ≥ 4 extremos futuros (hoy y mañana completos) incluso justo antes de la sincronización del mediodía (`12:25`) |
 | `timezone` | `Europe/Madrid` | Las horas de `time[]` ya vienen en esta zona, no hay que convertir |
 | `min_hours_between_same_type` | `3` | Umbral de fusión de `TideExtremesCalculator::merge()` — ver más abajo |
 
@@ -109,7 +109,7 @@ comentadas). Sin lat/lon por fila — el punto de referencia es fijo (Chipiona)
 y vive en config.
 
 `happens_at` es único: dos sondeos con ventanas de predicción solapadas
-(forecast_days=2, dos veces al día) producen el mismo extremo con segundos de
+(forecast_days=3, dos veces al día) producen el mismo extremo con segundos de
 diferencia, y `saveExtremes()` hace `updateOrCreate` redondeando al minuto
 para no acumular casi-duplicados.
 
@@ -143,4 +143,4 @@ la atribución de AEMET, en el mismo pie de la fila de datos ambientales.
 
 ---
 
-> Creado: 2026-09-16 · Última revisión: 2026-11-23
+> Creado: 2026-09-16 · Última revisión: 2026-12-21

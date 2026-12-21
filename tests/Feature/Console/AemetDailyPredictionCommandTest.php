@@ -160,15 +160,17 @@ class AemetDailyPredictionCommandTest extends TestCase
 
         $this->assertSame(3, AEMETDailyPrediction::count());
 
-        // Día con 7 tramos: coge el "00-24", que aquí viene vacío para cielo
-        // (los tramos con dato están repartidos en sub-franjas), con lluvia y
-        // viento sí presentes en ese tramo concreto.
+        // Día con 7 tramos: cuando el tramo "00-24" viene vacío en cielo, viento
+        // o racha (habitual tras el mediodía), se hace fallback al tramo restante
+        // con dato (`12-24`) en lugar de perder la predicción del día actual.
         $day1 = AEMETDailyPrediction::where('date', '2026-09-16')->first();
         $this->assertNotNull($day1);
         $this->assertSame(0, $day1->rain_prob);
-        $this->assertNull($day1->sky_status);
-        $this->assertNull($day1->wind_direction);
-        $this->assertSame(0.0, $day1->wind_speed);
+        $this->assertSame('Poco nuboso', $day1->sky_status);
+        $this->assertSame('12', $day1->sky_status_code);
+        $this->assertSame('O', $day1->wind_direction);
+        $this->assertSame(25.0, $day1->wind_speed);
+        $this->assertSame(40.0, $day1->wind_gust);
         $this->assertSame(27.0, $day1->temperature_max);
         $this->assertSame(20.0, $day1->temperature_min);
         $this->assertSame(6, $day1->uv_max);

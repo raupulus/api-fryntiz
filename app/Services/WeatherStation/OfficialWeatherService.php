@@ -4,16 +4,24 @@ declare(strict_types=1);
 
 namespace App\Services\WeatherStation;
 
+use App\Enums\AemetNarrativeHorizonEnum;
+use App\Enums\HardwareLocationTypeEnum;
 use App\Enums\TideExtremeTypeEnum;
+use App\Models\Hardware\HardwareDevice;
+use App\Models\WeatherStation\AEMET\AEMETAdverseEvents;
+use App\Models\WeatherStation\AEMET\AEMETCoast;
 use App\Models\WeatherStation\AEMET\AEMETDailyPrediction;
 use App\Models\WeatherStation\AEMET\AEMETPrediction;
 use App\Models\WeatherStation\AEMET\AEMETPredictionBeach;
+use App\Models\WeatherStation\AEMET\AEMETProvincePrediction;
 use App\Models\WeatherStation\AEMET\AEMETStationObservation;
 use App\Models\WeatherStation\AEMET\AEMETUvi;
 use App\Models\WeatherStation\OpenMeteo\OpenMeteoMarineTide;
+use App\Models\WeatherStation\Pressure;
 use App\Models\WeatherStation\Wind;
 use App\Support\WeatherStation\MoonPhase;
 use App\Support\WeatherStation\OfficialWeatherLocationCatalog;
+use App\Support\WeatherStation\SeaStateExtractor;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -30,6 +38,33 @@ class OfficialWeatherService
      * Segundos de caché para la respuesta compilada de una localidad o provincia.
      */
     private const CACHE_TTL_SECONDS = 300;
+
+    /**
+     * Zona horaria oficial peninsular usada por AEMET y Open-Meteo Marine para
+     * las marcas de tiempo locales almacenadas sin zona en PostgreSQL.
+     */
+    private const OFFICIAL_TIMEZONE = 'Europe/Madrid';
+
+    /**
+     * Antigüedad máxima (en horas) para considerar válida una lectura local de
+     * presión barométrica como respaldo de `observation.pressure_hpa`.
+     */
+    private const LOCAL_PRESSURE_MAX_AGE_HOURS = 2;
+
+    /**
+     * Máximo de tramos horarios futuros expuestos en `hourly_forecast`.
+     */
+    private const HOURLY_FORECAST_LIMIT = 24;
+
+    /**
+     * Máximo de días expuestos en `daily_forecast`.
+     */
+    private const DAILY_FORECAST_LIMIT = 7;
+
+    /**
+     * Máximo de extremos futuros expuestos en `tides.upcoming_events`.
+     */
+    private const UPCOMING_TIDES_LIMIT = 6;
 
     public function __construct(private readonly WeatherStationService $weatherStationService) {}
 
@@ -66,6 +101,107 @@ class OfficialWeatherService
     }
 
     /**
+     * Obtiene la predicción narrativa oficial en texto plano de AEMET para una
+     * de las 8 provincias de Andalucía.
+     *
+     * @return array<string, mixed>|null Null si la provincia no está en el catálogo andaluz.
+     */
+    public function getProvinceNarrative(string $provinceSlug): ?array
+    {
+        $province = OfficialWeatherLocationCatalog::findNarrativeProvince($provinceSlug);
+
+        if ($province === null) {
+            return null;
+        }
+
+        $cacheKey = sprintf('weather:official:narrative:%s', $province['province_slug']);
+
+        return Cache::remember($cacheKey, self::CACHE_TTL_SECONDS, function () use ($province): array {
+            $predictions = AEMETProvincePrediction::query()
+                ->forProvinceCode($province['province_code'])
+                ->get()
+                ->keyBy(static fn (AEMETProvincePrediction $item): string => $item->horizon->value);
+
+            return [
+                'province_slug' => $province['province_slug'],
+                'province_code' => $province['province_code'],
+                'province_name' => $province['province_name'],
+                'today' => $this->formatProvinceNarrativeEntry($predictions->get(AemetNarrativeHorizonEnum::Today->value)),
+                'tomorrow' => $this->formatProvinceNarrativeEntry($predictions->get(AemetNarrativeHorizonEnum::Tomorrow->value)),
+                'attribution' => config('aemet.attribution'),
+            ];
+        });
+    }
+
+    /**
+     * Obtiene las predicciones narrativas oficiales de las 8 provincias de Andalucía.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function getAllProvinceNarratives(): array
+    {
+        return Cache::remember('weather:official:narratives:all', self::CACHE_TTL_SECONDS, function (): array {
+            $grouped = AEMETProvincePrediction::query()
+                ->get()
+                ->groupBy('province_code');
+
+            $items = [];
+
+            foreach (OfficialWeatherLocationCatalog::allNarrativeProvinces() as $province) {
+                /** @var Collection<int, AEMETProvincePrediction> $provinceRows */
+                $provinceRows = $grouped->get($province['province_code'], new Collection);
+                $byHorizon = $provinceRows->keyBy(
+                    static fn (AEMETProvincePrediction $item): string => $item->horizon->value
+                );
+
+                $items[] = [
+                    'province_slug' => $province['province_slug'],
+                    'province_code' => $province['province_code'],
+                    'province_name' => $province['province_name'],
+                    'today' => $this->formatProvinceNarrativeEntry($byHorizon->get(AemetNarrativeHorizonEnum::Today->value)),
+                    'tomorrow' => $this->formatProvinceNarrativeEntry($byHorizon->get(AemetNarrativeHorizonEnum::Tomorrow->value)),
+                ];
+            }
+
+            return $items;
+        });
+    }
+
+    /**
+     * Invalida la caché compilada del módulo oficial tras sincronizaciones
+     * críticas (p. ej. nuevos avisos CAP o predicciones narrativas).
+     */
+    public static function invalidateCache(): void
+    {
+        $dates = array_values(array_unique([
+            Carbon::yesterday('UTC')->toDateString(),
+            Carbon::today('UTC')->toDateString(),
+            Carbon::tomorrow('UTC')->toDateString(),
+            Carbon::yesterday(self::OFFICIAL_TIMEZONE)->toDateString(),
+            Carbon::today(self::OFFICIAL_TIMEZONE)->toDateString(),
+            Carbon::tomorrow(self::OFFICIAL_TIMEZONE)->toDateString(),
+        ]));
+
+        foreach (OfficialWeatherLocationCatalog::allCitySlugs() as $slug) {
+            foreach ($dates as $date) {
+                Cache::forget(sprintf('weather:official:city:%s:%s', $slug, $date));
+            }
+        }
+
+        foreach (OfficialWeatherLocationCatalog::allProvinceSlugs() as $slug) {
+            foreach ($dates as $date) {
+                Cache::forget(sprintf('weather:official:province:%s:%s', $slug, $date));
+            }
+        }
+
+        foreach (OfficialWeatherLocationCatalog::allNarrativeProvinces() as $province) {
+            Cache::forget(sprintf('weather:official:narrative:%s', $province['province_slug']));
+        }
+
+        Cache::forget('weather:official:narratives:all');
+    }
+
+    /**
      * Cachea el informe durante 5 minutos por tipo y slug para evitar consultas
      * repetitivas cuando múltiples portales consumen el endpoint.
      *
@@ -74,34 +210,38 @@ class OfficialWeatherService
      */
     private function rememberReport(array $location): array
     {
-        $cacheKey = sprintf('weather:official:%s:%s:%s', $location['type'], $location['slug'], Carbon::today()->toDateString());
+        $todayOfficial = Carbon::now(self::OFFICIAL_TIMEZONE)->toDateString();
+        $cacheKey = sprintf('weather:official:%s:%s:%s', $location['type'], $location['slug'], $todayOfficial);
 
         return Cache::remember($cacheKey, self::CACHE_TTL_SECONDS, fn (): array => $this->buildReport($location));
     }
 
     /**
-     * Ensambla los bloques de cabecera, meteorología y mareas del día.
+     * Ensambla todos los bloques del parte meteorológico oficial, observación,
+     * avisos CAP, predicciones diaria/horaria, boletín marítimo, mareas y narrativa.
      *
      * @param  array<string, mixed>  $location
      * @return array<string, mixed>
      */
     public function buildReport(array $location): array
     {
-        $now = Carbon::now();
-        $today = Carbon::today();
+        $now = Carbon::now('UTC');
+        $nowOfficial = $now->copy()->setTimezone(self::OFFICIAL_TIMEZONE);
+        $todayDate = $nowOfficial->toDateString();
+        $nowOfficialWallClock = $nowOfficial->format('Y-m-d H:i:s');
 
         $daily = AEMETDailyPrediction::query()
-            ->whereDate('date', $today)
+            ->whereDate('date', $todayDate)
             ->first()
             ?? AEMETDailyPrediction::query()->latest('date')->first();
 
         $hourly = AEMETPrediction::query()
-            ->where('start_at', '<=', $now->toDateTimeString())
-            ->where('end_at', '>=', $now->toDateTimeString())
+            ->where('start_at', '<=', $nowOfficialWallClock)
+            ->where('end_at', '>', $nowOfficialWallClock)
             ->latest('start_at')
             ->first()
             ?? AEMETPrediction::query()
-                ->whereDate('day_start_at', $today)
+                ->whereDate('day_start_at', $todayDate)
                 ->latest('start_at')
                 ->first()
             ?? AEMETPrediction::query()->latest('start_at')->first();
@@ -109,23 +249,18 @@ class OfficialWeatherService
         $observation = AEMETStationObservation::query()
             ->forZone((string) $location['station_zone'])
             ->latest('observed_at')
+            ->latest('id')
             ->first();
 
-        $beach = AEMETPredictionBeach::query()
-            ->where('beach_id', $location['beach_id'])
-            ->whereDate('date', $today)
-            ->first()
-            ?? AEMETPredictionBeach::query()
-                ->where('beach_id', $location['beach_id'])
-                ->latest('id')
-                ->first();
+        $beach = $this->resolveBeach($location, $todayDate);
 
         $uvi = AEMETUvi::query()
-            ->whereDate('valid_date', $today)
+            ->whereDate('valid_date', $todayDate)
             ->first()
             ?? AEMETUvi::query()->latest('valid_date')->first();
 
-        $localReadings = $this->resolveLocalReadings((string) $location['local_zone']);
+        $localZone = (string) $location['local_zone'];
+        $localReadings = $this->resolveLocalReadings($localZone);
 
         $weather = $this->buildWeatherBlock(
             location: $location,
@@ -137,22 +272,85 @@ class OfficialWeatherService
             localReadings: $localReadings,
         );
 
+        $observationBlock = $this->buildObservationBlock(
+            observation: $observation,
+            localZone: $localZone,
+            nowUtc: $now,
+        );
+
+        $warnings = $this->buildWarningsBlock((string) $location['warning_zone_prefix']);
+        $dailyForecast = $this->buildDailyForecastBlock($todayDate);
+        $hourlyForecast = $this->buildHourlyForecastBlock($nowOfficial);
+        $maritime = $this->buildMaritimeBlock($location, $nowOfficial);
+
         $tides = $this->buildTidesBlock(
-            date: $now,
+            nowUtc: $now,
             hasCorrales: (bool) $location['has_corrales'],
         );
+
+        $narrative = $this->buildNarrativeBlock(
+            provinceCode: (string) $location['province_code'],
+            provinceName: (string) $location['province'],
+        );
+
+        $attribution = $this->buildAttributionBlock();
 
         $updatedAt = $this->resolveLatestTimestamp($daily, $hourly, $observation, $beach) ?? $now;
 
         return [
             'municipality' => $location['municipality'],
             'province' => $location['province'],
+            'province_code' => $location['province_code'],
             'aemet_code' => $location['aemet_code'],
-            'updated_at' => $updatedAt->format('d/m/Y H:i'),
-            'updated_at_iso' => $updatedAt->toISOString(),
+            'updated_at' => $updatedAt->copy()->setTimezone(self::OFFICIAL_TIMEZONE)->format('d/m/Y H:i'),
+            'updated_at_iso' => $updatedAt->copy()->utc()->toISOString(),
             'weather' => $weather,
+            'observation' => $observationBlock,
+            'warnings' => $warnings,
+            'daily_forecast' => $dailyForecast,
+            'hourly_forecast' => $hourlyForecast,
+            'maritime' => $maritime,
             'tides' => $tides,
+            'narrative' => $narrative,
+            'attribution' => $attribution,
         ];
+    }
+
+    /**
+     * Resuelve el registro de predicción de playa consultando los identificadores
+     * configurados en orden de prioridad (hoy primero; si no, el más reciente).
+     *
+     * @param  array<string, mixed>  $location
+     */
+    private function resolveBeach(array $location, string $todayDate): ?AEMETPredictionBeach
+    {
+        /** @var list<int> $beachIds */
+        $beachIds = $location['beach_ids'] ?? [(int) $location['beach_id']];
+
+        foreach ($beachIds as $beachId) {
+            $todayBeach = AEMETPredictionBeach::query()
+                ->where('beach_id', $beachId)
+                ->whereDate('date', $todayDate)
+                ->first();
+
+            if ($todayBeach !== null) {
+                return $todayBeach;
+            }
+        }
+
+        foreach ($beachIds as $beachId) {
+            $latestBeach = AEMETPredictionBeach::query()
+                ->where('beach_id', $beachId)
+                ->latest('date')
+                ->latest('id')
+                ->first();
+
+            if ($latestBeach !== null) {
+                return $latestBeach;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -249,6 +447,417 @@ class OfficialWeatherService
             'uv_max' => $uvMax,
             'rain_prob' => max(0, min(100, $rainProb)),
             'sea_temp' => $seaTemp,
+        ];
+    }
+
+    /**
+     * Construye el bloque `observation` con los datos reales de la estación
+     * convencional AEMET (separados de la predicción), velocidades en km/h y
+     * resolución jerárquica de presión barométrica:
+     * 1. AEMET (`aemet`)
+     * 2. Estaciones locales de exterior recientes (`local_outdoor`)
+     * 3. Estaciones locales de interior recientes (`local_indoor`)
+     * 4. `null` si no existe lectura reciente.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function buildObservationBlock(
+        ?AEMETStationObservation $observation,
+        string $localZone,
+        Carbon $nowUtc,
+    ): ?array {
+        if ($observation === null) {
+            return null;
+        }
+
+        $stationName = ($observation->station_name !== null && trim($observation->station_name) !== '')
+            ? trim($observation->station_name)
+            : OfficialWeatherLocationCatalog::stationNameForZone($observation->station_zone);
+
+        $windDirectionDegrees = $observation->wind_direction !== null
+            ? round((float) $observation->wind_direction, 1)
+            : null;
+        $windDirection = $windDirectionDegrees !== null
+            ? $this->degreesToSpanishCardinal($windDirectionDegrees)
+            : null;
+        $windDirectionLabel = $windDirection !== null
+            ? $this->formatWindDirectionLabel($windDirection)
+            : null;
+
+        ['pressure_hpa' => $pressureHpa, 'pressure_source' => $pressureSource] = $this->resolveObservationPressure(
+            observation: $observation,
+            localZone: $localZone,
+            nowUtc: $nowUtc,
+        );
+
+        return [
+            'station_id' => $observation->station_id,
+            'station_zone' => $observation->station_zone,
+            'station_name' => $stationName,
+            'observed_at' => $observation->observed_at?->copy()->utc()->toIso8601String(),
+            'temp' => $observation->temperature !== null ? round((float) $observation->temperature, 1) : null,
+            'temp_min' => $observation->temperature_min !== null ? round((float) $observation->temperature_min, 1) : null,
+            'temp_max' => $observation->temperature_max !== null ? round((float) $observation->temperature_max, 1) : null,
+            'wind_speed_kmh' => $observation->wind_speed !== null ? Wind::msToKmh($observation->wind_speed) : null,
+            'wind_gust_kmh' => $observation->wind_gust !== null ? Wind::msToKmh($observation->wind_gust) : null,
+            'wind_direction' => $windDirection,
+            'wind_direction_label' => $windDirectionLabel,
+            'wind_direction_degrees' => $windDirectionDegrees,
+            'humidity' => $observation->humidity !== null ? round((float) $observation->humidity, 1) : null,
+            'precipitation_mm' => $observation->precipitation_mm !== null ? round((float) $observation->precipitation_mm, 1) : null,
+            'pressure_hpa' => $pressureHpa,
+            'pressure_source' => $pressureSource,
+        ];
+    }
+
+    /**
+     * Resuelve la presión barométrica en hPa con prioridad estricta:
+     * 1. Estación oficial AEMET (`aemet`).
+     * 2. Estaciones propias de exterior con lectura reciente (< 2 h) (`local_outdoor`).
+     * 3. Estaciones propias de interior con lectura reciente (< 2 h) (`local_indoor`).
+     *
+     * @return array{pressure_hpa: float|null, pressure_source: string|null}
+     */
+    private function resolveObservationPressure(
+        AEMETStationObservation $observation,
+        string $localZone,
+        Carbon $nowUtc,
+    ): array {
+        if ($observation->pressure !== null) {
+            return [
+                'pressure_hpa' => round((float) $observation->pressure, 1),
+                'pressure_source' => 'aemet',
+            ];
+        }
+
+        $outdoorPressure = $this->findRecentLocalPressure($localZone, HardwareLocationTypeEnum::Outdoor, $nowUtc);
+        if ($outdoorPressure !== null) {
+            return [
+                'pressure_hpa' => round($outdoorPressure, 1),
+                'pressure_source' => 'local_outdoor',
+            ];
+        }
+
+        $indoorPressure = $this->findRecentLocalPressure($localZone, HardwareLocationTypeEnum::Indoor, $nowUtc);
+        if ($indoorPressure !== null) {
+            return [
+                'pressure_hpa' => round($indoorPressure, 1),
+                'pressure_source' => 'local_indoor',
+            ];
+        }
+
+        return [
+            'pressure_hpa' => null,
+            'pressure_source' => null,
+        ];
+    }
+
+    /**
+     * Busca la lectura de presión más reciente (< 2 h) entre las estaciones
+     * meteorológicas locales de un tipo de ubicación (`outdoor` o `indoor`),
+     * priorizando las de la zona consultada y cayendo al resto de estaciones
+     * del mismo tipo si la zona no dispone de barómetro.
+     */
+    private function findRecentLocalPressure(
+        string $localZone,
+        HardwareLocationTypeEnum $locationType,
+        Carbon $nowUtc,
+    ): ?float {
+        $cutoff = $nowUtc->copy()->subHours(self::LOCAL_PRESSURE_MAX_AGE_HOURS);
+
+        $zoneStationIds = $this->weatherStationService
+            ->getZoneStations($localZone, $locationType->value)
+            ->pluck('id')
+            ->all();
+
+        if ($zoneStationIds !== []) {
+            $zoneReading = Pressure::query()
+                ->whereIn('hardware_device_id', $zoneStationIds)
+                ->where('value', '>', 0)
+                ->where('created_at', '>=', $cutoff)
+                ->latest('created_at')
+                ->latest('id')
+                ->first();
+
+            if ($zoneReading !== null && is_numeric($zoneReading->value)) {
+                return (float) $zoneReading->value;
+            }
+        }
+
+        $allStationIds = HardwareDevice::weatherStations()
+            ->where('location_type', $locationType->value)
+            ->pluck('id')
+            ->all();
+
+        if ($allStationIds === []) {
+            return null;
+        }
+
+        $fallbackReading = Pressure::query()
+            ->whereIn('hardware_device_id', $allStationIds)
+            ->where('value', '>', 0)
+            ->where('created_at', '>=', $cutoff)
+            ->latest('created_at')
+            ->latest('id')
+            ->first();
+
+        return ($fallbackReading !== null && is_numeric($fallbackReading->value))
+            ? (float) $fallbackReading->value
+            : null;
+    }
+
+    /**
+     * Construye el bloque `warnings` con los avisos meteorológicos adversos CAP
+     * actualmente vigentes para el prefijo de zona de la ubicación consultada.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function buildWarningsBlock(string $zonePrefix): array
+    {
+        $validStatuses = (array) config('aemet.warnings.valid_statuses', ['Actual']);
+        $discardSeverities = (array) config('aemet.warnings.discard_severity', ['Minor']);
+
+        /** @var Collection<int, AEMETAdverseEvents> $rows */
+        $rows = AEMETAdverseEvents::query()
+            ->current()
+            ->inZone($zonePrefix)
+            ->where(static function ($query) use ($validStatuses): void {
+                $query->whereNull('status')->orWhereIn('status', $validStatuses);
+            })
+            ->where(static function ($query): void {
+                $query->whereNull('msg_type')->orWhere('msg_type', '!=', 'Cancel');
+            })
+            ->where(static function ($query) use ($discardSeverities): void {
+                $query->whereNull('severity')->orWhereNotIn('severity', $discardSeverities);
+            })
+            ->where(static function ($query): void {
+                $query->whereNull('level')->orWhereRaw('LOWER(level) != ?', ['verde']);
+            })
+            ->get();
+
+        $sorted = $rows->sort(static function (AEMETAdverseEvents $a, AEMETAdverseEvents $b): int {
+            $rankA = AEMETAdverseEvents::SEVERITY[(string) $a->severity] ?? -1;
+            $rankB = AEMETAdverseEvents::SEVERITY[(string) $b->severity] ?? -1;
+
+            if ($rankA !== $rankB) {
+                return $rankB <=> $rankA;
+            }
+
+            $onsetA = $a->onset_at?->getTimestamp() ?? PHP_INT_MAX;
+            $onsetB = $b->onset_at?->getTimestamp() ?? PHP_INT_MAX;
+
+            if ($onsetA !== $onsetB) {
+                return $onsetA <=> $onsetB;
+            }
+
+            return strcmp((string) $a->geocode, (string) $b->geocode)
+                ?: strcmp((string) $a->identifier, (string) $b->identifier);
+        })->values();
+
+        return $sorted->map(static fn (AEMETAdverseEvents $warning): array => [
+            'identifier' => $warning->identifier,
+            'geocode' => $warning->geocode,
+            'area_name' => $warning->name,
+            'event' => $warning->event,
+            'event_code' => $warning->event_code,
+            'level' => $warning->level,
+            'severity' => $warning->severity,
+            'urgency' => $warning->urgency,
+            'certainty' => $warning->certainty,
+            'probability' => $warning->probability,
+            'parameter' => $warning->parameter,
+            'headline' => $warning->headline,
+            'description' => $warning->description,
+            'instruction' => $warning->instruction,
+            'effective_at' => $warning->effective_at?->copy()->utc()->toIso8601String(),
+            'onset_at' => $warning->onset_at?->copy()->utc()->toIso8601String(),
+            'expires_at' => $warning->expires_at?->copy()->utc()->toIso8601String(),
+            'issued_at' => $warning->read_at?->copy()->utc()->toIso8601String(),
+            'is_active_now' => $warning->isRunning(),
+        ])->all();
+    }
+
+    /**
+     * Construye el bloque `daily_forecast` con la serie diaria desde hoy (hasta 7 días).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function buildDailyForecastBlock(string $todayDate): array
+    {
+        $days = AEMETDailyPrediction::query()
+            ->whereDate('date', '>=', $todayDate)
+            ->orderBy('date')
+            ->limit(self::DAILY_FORECAST_LIMIT)
+            ->get();
+
+        return $days->map(function (AEMETDailyPrediction $day): array {
+            $cardinal = ($day->wind_direction !== null && trim($day->wind_direction) !== '')
+                ? $this->normalizeSpanishCardinal($day->wind_direction)
+                : null;
+
+            $dateString = $day->date instanceof Carbon
+                ? $day->date->toDateString()
+                : Carbon::parse((string) $day->date)->toDateString();
+
+            $elaborated = $this->parseOfficialTimestamp($day->getRawOriginal('elaborated_at') ?? $day->elaborated_at);
+
+            return [
+                'date' => $dateString,
+                'temp_min' => $day->temperature_min !== null ? round((float) $day->temperature_min, 1) : null,
+                'temp_max' => $day->temperature_max !== null ? round((float) $day->temperature_max, 1) : null,
+                'sky_state' => $day->sky_status,
+                'sky_state_code' => $day->sky_status_code,
+                'rain_prob' => $day->rain_prob !== null ? max(0, min(100, (int) $day->rain_prob)) : null,
+                'wind_direction' => $cardinal,
+                'wind_direction_label' => $cardinal !== null ? $this->formatWindDirectionLabel($cardinal) : null,
+                'wind_speed_kmh' => $day->wind_speed !== null ? round((float) $day->wind_speed, 1) : null,
+                'wind_gust_kmh' => $day->wind_gust !== null ? round((float) $day->wind_gust, 1) : null,
+                'uv_max' => $day->uv_max !== null ? (int) $day->uv_max : null,
+                'humidity_min' => $day->humidity_min !== null ? round((float) $day->humidity_min, 1) : null,
+                'humidity_max' => $day->humidity_max !== null ? round((float) $day->humidity_max, 1) : null,
+                'elaborated_at' => $elaborated?->toIso8601String(),
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * Construye el bloque `hourly_forecast` con los próximos 24 tramos horarios
+     * vigentes/futuros interpretados en hora oficial peninsular (`Europe/Madrid`).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function buildHourlyForecastBlock(Carbon $nowOfficial): array
+    {
+        $cutoffWallClock = $nowOfficial->format('Y-m-d H:i:s');
+
+        $slots = AEMETPrediction::query()
+            ->where('end_at', '>', $cutoffWallClock)
+            ->where(static function ($query): void {
+                $query->whereNotNull('temperature')->orWhereNotNull('sky_status');
+            })
+            ->orderBy('start_at')
+            ->limit(self::HOURLY_FORECAST_LIMIT)
+            ->get();
+
+        return $slots->map(function (AEMETPrediction $slot): array {
+            $startsAt = $this->parseOfficialTimestamp($slot->getRawOriginal('start_at') ?? $slot->start_at);
+            $endsAt = $this->parseOfficialTimestamp($slot->getRawOriginal('end_at') ?? $slot->end_at);
+
+            return [
+                'starts_at' => $startsAt?->toIso8601String(),
+                'ends_at' => $endsAt?->toIso8601String(),
+                'temp' => $slot->temperature !== null ? round((float) $slot->temperature, 1) : null,
+                'thermal_sensation' => $slot->thermal_sensation !== null ? round((float) $slot->thermal_sensation, 1) : null,
+                'sky_state' => $slot->sky_status,
+                'sky_state_code' => $slot->sky_status_code,
+                'rain_prob' => $slot->rain_prob !== null ? max(0, min(100, (int) $slot->rain_prob)) : null,
+                'rain_mm' => $slot->rain !== null ? round((float) $slot->rain, 1) : null,
+                'humidity' => $slot->humidity !== null ? (int) $slot->humidity : null,
+            ];
+        })->values()->all();
+    }
+
+    /**
+     * Construye el bloque `maritime` con el boletín marítimo costero oficial
+     * vigente para la subzona de la ubicación consultada.
+     *
+     * @param  array<string, mixed>  $location
+     * @return array<string, mixed>|null
+     */
+    private function buildMaritimeBlock(array $location, Carbon $nowOfficial): ?array
+    {
+        $subzoneId = (string) $location['coast_subzone_id'];
+        $nowWallClock = $nowOfficial->format('Y-m-d H:i:s');
+
+        $coast = AEMETCoast::query()
+            ->where('subzone_id', $subzoneId)
+            ->where('end_at', '>=', $nowWallClock)
+            ->orderByDesc('end_at')
+            ->orderByDesc('updated_at')
+            ->first()
+            ?? AEMETCoast::query()
+                ->where('subzone_id', $subzoneId)
+                ->orderByDesc('end_at')
+                ->orderByDesc('updated_at')
+                ->first();
+
+        if ($coast === null) {
+            return null;
+        }
+
+        $validFrom = $this->parseOfficialTimestamp($coast->getRawOriginal('start_at') ?? $coast->start_at);
+        $validUntil = $this->parseOfficialTimestamp($coast->getRawOriginal('end_at') ?? $coast->end_at);
+
+        return [
+            'coast_code' => (string) $location['coast_code'],
+            'zone_id' => $coast->zone_id !== null ? (string) $coast->zone_id : null,
+            'zone_name' => $coast->zone_name,
+            'subzone_id' => (string) $coast->subzone_id,
+            'subzone_name' => $coast->subzone_name,
+            'sea_state' => SeaStateExtractor::extract($coast->subzone_text),
+            'text' => $coast->subzone_text,
+            'general_situation' => $coast->general_text,
+            'valid_from' => $validFrom?->toIso8601String(),
+            'valid_until' => $validUntil?->toIso8601String(),
+            'is_valid' => $validUntil !== null && $validUntil->greaterThanOrEqualTo($nowOfficial),
+        ];
+    }
+
+    /**
+     * Construye el bloque `narrative` para la provincia del parte principal.
+     *
+     * @return array<string, mixed>
+     */
+    private function buildNarrativeBlock(string $provinceCode, string $provinceName): array
+    {
+        $predictions = AEMETProvincePrediction::query()
+            ->forProvinceCode($provinceCode)
+            ->get()
+            ->keyBy(static fn (AEMETProvincePrediction $item): string => $item->horizon->value);
+
+        return [
+            'province_code' => $provinceCode,
+            'province_name' => $provinceName,
+            'today' => $this->formatProvinceNarrativeEntry($predictions->get(AemetNarrativeHorizonEnum::Today->value)),
+            'tomorrow' => $this->formatProvinceNarrativeEntry($predictions->get(AemetNarrativeHorizonEnum::Tomorrow->value)),
+        ];
+    }
+
+    /**
+     * Serializa un registro de `AEMETProvincePrediction` para los bloques narrativos.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function formatProvinceNarrativeEntry(?AEMETProvincePrediction $prediction): ?array
+    {
+        if ($prediction === null) {
+            return null;
+        }
+
+        return [
+            'horizon' => $prediction->horizon->value,
+            'valid_label' => $prediction->valid_label,
+            'elaborated_at' => $prediction->elaborated_at?->copy()->utc()->toIso8601String(),
+            'fetched_at' => $prediction->fetched_at?->copy()->utc()->toIso8601String(),
+            'text' => $prediction->text,
+        ];
+    }
+
+    /**
+     * Construye el bloque `attribution` con los avisos legales obligatorios de
+     * AEMET (Ley 18/2015) y Open-Meteo Marine (CC BY 4.0).
+     *
+     * @return array<string, mixed>
+     */
+    private function buildAttributionBlock(): array
+    {
+        return [
+            'aemet' => config('aemet.attribution'),
+            'tides' => [
+                'source' => 'Open-Meteo Marine',
+                'license' => 'CC BY 4.0',
+                'url' => 'https://open-meteo.com/',
+            ],
         ];
     }
 
@@ -379,35 +988,62 @@ class OfficialWeatherService
     }
 
     /**
-     * Construye el bloque `tides` con coeficiente, indicador de aguaje, día lunar
-     * y los 4 hitos diarios (2 pleamares y 2 bajamares) ordenados cronológicamente.
+     * Construye el bloque `tides` con atribución, coeficiente, indicador de aguaje,
+     * día lunar, los hitos diarios (`events`) con fecha/hora ISO 8601 y los próximos
+     * extremos futuros (`upcoming_events`, cubriendo hoy y mañana).
      *
      * @return array<string, mixed>
      */
-    private function buildTidesBlock(Carbon $date, bool $hasCorrales): array
+    private function buildTidesBlock(Carbon $nowUtc, bool $hasCorrales): array
     {
-        $moon = MoonPhase::forDate($date);
+        $marineTimezone = (string) config('open_meteo_marine.timezone', self::OFFICIAL_TIMEZONE);
+        $nowMarine = $nowUtc->copy()->setTimezone($marineTimezone);
+
+        $moon = MoonPhase::forDate($nowMarine);
         $lunarDay = max(1, min(30, (int) floor($moon['age_days']) + 1));
 
         $dayExtremes = $this->deduplicateDayExtremes(
             OpenMeteoMarineTide::query()
-                ->whereDate('happens_at', $date->toDateString())
+                ->whereDate('happens_at', $nowMarine->toDateString())
                 ->orderBy('happens_at')
                 ->get()
         );
+
+        $upcomingExtremes = $this->deduplicateDayExtremes(
+            OpenMeteoMarineTide::query()
+                ->where('happens_at', '>=', $nowMarine->format('Y-m-d H:i:s'))
+                ->where('happens_at', '<=', $nowMarine->copy()->addDays(4)->format('Y-m-d H:i:s'))
+                ->orderBy('happens_at')
+                ->limit(96)
+                ->get()
+        )->take(self::UPCOMING_TIDES_LIMIT)->values();
 
         $coefficient = $this->calculateTideCoefficient($dayExtremes, (float) $moon['age_days']);
         $isAguaje = $coefficient >= 85;
         $typeLabel = $this->resolveTideTypeLabel($coefficient, $hasCorrales);
 
-        $events = $this->formatTideEvents($dayExtremes, $hasCorrales);
+        $events = $this->formatTideEvents($dayExtremes, $hasCorrales, $marineTimezone);
+        $upcomingEvents = $this->formatUpcomingTideEvents($upcomingExtremes, $marineTimezone);
+
+        /** @var Carbon|null $forecastGeneratedAt */
+        $forecastGeneratedAt = $dayExtremes
+            ->concat($upcomingExtremes)
+            ->map(static fn (OpenMeteoMarineTide $item): Carbon => $item->forecast_generated_at)
+            ->sortByDesc(static fn (Carbon $dt): int => $dt->getTimestamp())
+            ->first();
 
         return [
+            'source' => 'Open-Meteo Marine',
+            'attribution' => 'Datos de marea: Open-Meteo.com (CC BY 4.0)',
+            'attribution_url' => 'https://open-meteo.com/',
+            'reference_datum' => 'Cero Hidrográfico (LAT)',
+            'forecast_generated_at' => $forecastGeneratedAt?->copy()->utc()->toIso8601String(),
             'coefficient' => $coefficient,
             'is_aguaje' => $isAguaje,
             'type_label' => $typeLabel,
             'lunar_day' => $lunarDay,
             'events' => $events,
+            'upcoming_events' => $upcomingEvents,
         ];
     }
 
@@ -455,18 +1091,14 @@ class OfficialWeatherService
     /**
      * Calcula el coeficiente de marea en la escala estándar francesa/española (35 a 115).
      *
-     * Si existen pleamares y bajamares registradas para el día, pondera la amplitud
-     * astronómica lunar con la amplitud real prevista por Open-Meteo Marine.
-     *
      * @param  Collection<int, OpenMeteoMarineTide>  $extremes
      */
     private function calculateTideCoefficient(Collection $extremes, float $moonAgeDays): int
     {
         $synodicMonth = 29.53058868;
-        // El pico de marea viva en el Golfo de Cádiz se produce ~1.5 días después de la sicigia (luna nueva / llena)
         $phaseShiftDays = 1.5;
         $angle = 2 * M_PI * ($moonAgeDays - $phaseShiftDays) / ($synodicMonth / 2);
-        $astronomicalFactor = (cos($angle) + 1) / 2; // 0.0 en cuadratura, 1.0 en sicigia
+        $astronomicalFactor = (cos($angle) + 1) / 2;
         $astronomicalCoeff = (int) round(40 + $astronomicalFactor * 65);
 
         $highs = $extremes->filter(fn (OpenMeteoMarineTide $t): bool => $t->type === TideExtremeTypeEnum::HighTide);
@@ -513,12 +1145,13 @@ class OfficialWeatherService
 
     /**
      * Formatea los extremos del día en la estructura de eventos ordenada por hora,
-     * convirtiendo la cota MSL de Open-Meteo al Cero Hidrográfico local.
+     * añadiendo `happens_at` en ISO 8601 con zona horaria y convirtiendo la cota
+     * MSL de Open-Meteo al Cero Hidrográfico local.
      *
      * @param  Collection<int, OpenMeteoMarineTide>  $extremes
-     * @return array<int, array{type: string, label: string, time: string, height_m: float, corrales_note: string}>
+     * @return list<array{type: string, label: string, time: string, happens_at: string, height_m: float, corrales_note: string}>
      */
-    private function formatTideEvents(Collection $extremes, bool $hasCorrales): array
+    private function formatTideEvents(Collection $extremes, bool $hasCorrales, string $timezone): array
     {
         $highOrder = 0;
         $lowOrder = 0;
@@ -539,23 +1172,93 @@ class OfficialWeatherService
                 $label = sprintf('%d.ª Bajamar (Marea vacía)', $order);
             }
 
-            // Si la altura almacenada viene en referencia MSL (puede ser negativa o < 1.8m en pleamar),
-            // se traslada al Cero Hidrográfico sumando el offset oficial de la costa gaditana.
-            $rawHeight = (float) $extreme->height_m;
-            $chartHeight = $rawHeight < 1.80
-                ? round(max(0.05, $rawHeight + OfficialWeatherLocationCatalog::HYDROGRAPHIC_ZERO_OFFSET_M), 2)
-                : round($rawHeight, 2);
+            $happensAt = $this->parseWallClockInTimezone($extreme->happens_at, $timezone);
 
             $events[] = [
                 'type' => $type,
                 'label' => $label,
-                'time' => $extreme->happens_at->format('H:i'),
-                'height_m' => $chartHeight,
+                'time' => $happensAt->format('H:i'),
+                'happens_at' => $happensAt->toIso8601String(),
+                'height_m' => $this->toChartHeight((float) $extreme->height_m),
                 'corrales_note' => $this->resolveCorralesNote($isHigh, $order, $hasCorrales),
             ];
         }
 
         return $events;
+    }
+
+    /**
+     * Formatea los próximos extremos futuros (hoy + mañana) con fecha completa
+     * en ISO 8601 y altura referida al Cero Hidrográfico (LAT).
+     *
+     * @param  Collection<int, OpenMeteoMarineTide>  $extremes
+     * @return list<array{type: string, label: string, date: string, time: string, happens_at: string, height_m: float}>
+     */
+    private function formatUpcomingTideEvents(Collection $extremes, string $timezone): array
+    {
+        $events = [];
+
+        foreach ($extremes as $extreme) {
+            $isHigh = $extreme->type === TideExtremeTypeEnum::HighTide;
+            $happensAt = $this->parseWallClockInTimezone($extreme->happens_at, $timezone);
+
+            $events[] = [
+                'type' => $isHigh ? 'pleamar' : 'bajamar',
+                'label' => $isHigh ? 'Pleamar' : 'Bajamar',
+                'date' => $happensAt->toDateString(),
+                'time' => $happensAt->format('H:i'),
+                'happens_at' => $happensAt->toIso8601String(),
+                'height_m' => $this->toChartHeight((float) $extreme->height_m),
+            ];
+        }
+
+        return $events;
+    }
+
+    /**
+     * Convierte una altura MSL de Open-Meteo al Cero Hidrográfico local (LAT).
+     */
+    private function toChartHeight(float $rawHeight): float
+    {
+        return $rawHeight < 1.80
+            ? round(max(0.05, $rawHeight + OfficialWeatherLocationCatalog::HYDROGRAPHIC_ZERO_OFFSET_M), 2)
+            : round($rawHeight, 2);
+    }
+
+    /**
+     * Reconstruye un `Carbon` en la zona horaria real a partir de un timestamp
+     * almacenado como hora de pared sin zona horaria en PostgreSQL.
+     */
+    private function parseOfficialTimestamp(Carbon|string|null $value): ?Carbon
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        if ($value instanceof Carbon) {
+            return $this->parseWallClockInTimezone($value, self::OFFICIAL_TIMEZONE);
+        }
+
+        $trimmed = trim($value);
+        if ($trimmed === '') {
+            return null;
+        }
+
+        // Si ya trae offset explícito (`+01:00`, `Z`, etc.), respetarlo y convertir a Europe/Madrid.
+        if (preg_match('/(?:Z|[+-]\d{2}:?\d{2})$/i', $trimmed) === 1) {
+            return Carbon::parse($trimmed)->setTimezone(self::OFFICIAL_TIMEZONE);
+        }
+
+        return Carbon::parse($trimmed, self::OFFICIAL_TIMEZONE);
+    }
+
+    /**
+     * Interpreta la hora de pared (`Y-m-d H:i:s`) de un Carbon proveniente de una
+     * columna `timestamp` sin zona en la zona horaria indicada.
+     */
+    private function parseWallClockInTimezone(Carbon $value, string $timezone): Carbon
+    {
+        return Carbon::createFromFormat('Y-m-d H:i:s', $value->format('Y-m-d H:i:s'), $timezone);
     }
 
     /**
@@ -590,12 +1293,12 @@ class OfficialWeatherService
         ?AEMETPredictionBeach $beach,
     ): ?Carbon {
         $candidates = array_filter([
-            $observation?->observed_at,
-            $observation?->updated_at,
-            $daily?->updated_at,
-            $daily?->elaborated_at,
-            $hourly?->updated_at,
-            $beach?->updated_at,
+            $observation?->observed_at?->copy()->utc(),
+            $observation?->updated_at?->copy()->utc(),
+            $daily?->updated_at?->copy()->utc(),
+            $this->parseOfficialTimestamp($daily?->getRawOriginal('elaborated_at') ?? $daily?->elaborated_at)?->utc(),
+            $hourly?->updated_at?->copy()->utc(),
+            $beach?->updated_at?->copy()->utc(),
         ]);
 
         if ($candidates === []) {

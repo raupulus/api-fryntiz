@@ -31,10 +31,11 @@ return [
     ],
 
     /*
-     * 2 días de sobra para siempre tener la próxima pleamar/bajamar
-     * calculada, sin pedir más ventana de la que se necesita.
+     * 3 días garantizan disponer siempre de al menos 4 extremos futuros
+     * (hoy y mañana completos) a cualquier hora del día, incluso justo antes
+     * de la sincronización del mediodía (12:25).
      */
-    'forecast_days' => (int) env('OPEN_METEO_MARINE_FORECAST_DAYS', 2),
+    'forecast_days' => (int) env('OPEN_METEO_MARINE_FORECAST_DAYS', 3),
 
     'timezone' => env('OPEN_METEO_MARINE_TIMEZONE', 'Europe/Madrid'),
 

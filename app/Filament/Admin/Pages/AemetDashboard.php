@@ -13,6 +13,7 @@ use App\Models\WeatherStation\AEMET\AEMETOzone;
 use App\Models\WeatherStation\AEMET\AEMETOzoneTotal;
 use App\Models\WeatherStation\AEMET\AEMETPrediction;
 use App\Models\WeatherStation\AEMET\AEMETPredictionBeach;
+use App\Models\WeatherStation\AEMET\AEMETProvincePrediction;
 use App\Models\WeatherStation\AEMET\AEMETStationObservation;
 use App\Models\WeatherStation\AEMET\AEMETSunRadiation;
 use App\Models\WeatherStation\AEMET\AEMETUvi;
@@ -136,6 +137,12 @@ class AemetDashboard extends Page
                 'model' => AEMETStationObservation::class,
                 'command' => 'aemet:station-observations',
             ],
+            'province_predictions' => [
+                'label' => 'Predicciones provinciales',
+                'description' => 'Texto narrativo oficial de las 8 provincias de Andalucía (hoy) y Cádiz (mañana). Cuatro veces al día.',
+                'model' => AEMETProvincePrediction::class,
+                'command' => 'aemet:province-predictions',
+            ],
         ];
     }
 
@@ -191,7 +198,12 @@ class AemetDashboard extends Page
         }
 
         try {
-            Artisan::call($command);
+            // La resincronización manual corre dentro de la petición HTTP:
+            // en `aemet:province-predictions` (9 llamadas) reducimos la pausa a 1 s
+            // para evitar timeouts de PHP/nginx sin disparar ráfagas contra AEMET.
+            $parameters = $command === 'aemet:province-predictions' ? ['--delay' => 1] : [];
+
+            Artisan::call($command, $parameters);
             Notification::make()
                 ->title('Sincronización AEMET ejecutada')
                 ->body($command)

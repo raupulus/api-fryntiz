@@ -17,6 +17,7 @@ use App\Models\Newsletter;
 use App\Models\Platform;
 use App\Models\SmartPlant\SmartPlantPlant;
 use App\Models\User;
+use App\Models\WeatherStation\AEMET\AEMETProvincePrediction;
 use App\Models\WeatherStation\MeteorologyResumeToday;
 use Database\Seeders\RolesTableSeeder;
 use Filament\Facades\Filament;
@@ -210,10 +211,18 @@ class Fase5FilamentModulesTest extends TestCase
             ->assertSee('Fecha de siembra')
             ->assertSee('Imagen de la planta');
 
+        AEMETProvincePrediction::factory()->create([
+            'province_code' => '11',
+            'province_slug' => 'cadiz',
+            'province_name' => 'Cádiz',
+        ]);
+
         $this->actingAs($this->superAdmin)
             ->get(AemetDashboard::getUrl(panel: 'admin'))
             ->assertOk()
             ->assertSee('aemet-dash__grid')
+            ->assertSee('Predicciones provinciales')
+            ->assertSee('aemet:province-predictions')
             ->assertDontSee('fonts.bunny.net');
     }
 }

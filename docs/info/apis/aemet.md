@@ -16,7 +16,7 @@ cuánto, qué guardamos y qué hay que vigilar.
 ## 1. Las piezas
 
 ```
-Comandos artisan (12 productos + 1 de vigilancia)
+Comandos artisan (13 productos + 1 de vigilancia)
         │
         │  \AEMETHelper::getLoQueSea()     ← parsea cada producto
         ▼
@@ -34,6 +34,7 @@ Comandos artisan (12 productos + 1 de vigilancia)
 | `App\Services\WeatherStation\AEMETService` | **Todas** las peticiones salen por aquí. `fetchRaw()` para JSON y texto, `fetchBinary()` para el `tar` de los avisos |
 | `support/helpers/AEMETHelper.php` | El parseo de cada producto. Es lo que llaman los comandos; ya no hace peticiones por su cuenta |
 | `App\Support\WeatherStation\CapWarnings` | Lee el paquete CAP de los avisos. **No necesita red**: se le dan los bytes del `tar` |
+| `App\Support\WeatherStation\AemetProvinceNarrativeParser` | Parsea los boletines narrativos provinciales (texto plano UTF-8), extrae `elaborated_at`, `valid_label` y detecta textos rancios |
 | `App\Support\WeatherStation\AemetApiKey` | El estado de la clave: si caduca, cuándo y qué hacer |
 | `App\Console\Commands\AEMET\Concerns\ValidatesAemetPayload` | `guardedSave()`: valida el payload y persiste sin dejar que una excepción tumbe el comando |
 
@@ -134,6 +135,7 @@ cuota.
 | Contaminación | `aemet:contamination` | cada hora | 1 h |
 | Predicción horaria | `aemet:hourly-prediction` | cada 3 h | 3 h |
 | Predicción diaria | `aemet:daily-prediction` | cada 6 h | 3 h |
+| Predicciones provinciales (Andalucía) | `aemet:province-predictions` | 4 veces/día (`01:15, 07:15, 13:15, 19:15`) | 6 h |
 | Predicción de playas | `aemet:beaches` | diario | 6 h |
 | Predicción de costa | `aemet:coast` | diario | 6 h |
 | Alta mar | `aemet:high-sea` | diario 08:15 | 6 h |
@@ -314,8 +316,8 @@ Cádiz no prueba nada el resto del año.
 AEMET_API_KEY="<el JWT>"
 AEMET_API_KEY_EXPIRES_AT="2026-11-30"   # se apunta al renovar la clave
 AEMET_BASE_URL="https://opendata.aemet.es/opendata/api"
-AEMET_DEFAULT_MUNICIPIO="11015"          # Chipiona
-AEMET_DEFAULT_PLAYA="1101501"
+AEMET_DEFAULT_MUNICIPIO="11016"          # Chipiona (INE 11016; 11015 es Chiclana de la Frontera)
+AEMET_DEFAULT_PLAYA="1101604"            # Playa de Regla (alternativa: 1101602 Cruz del Mar)
 AEMET_DEFAULT_COSTA="42"                 # Andalucía Occidental y Ceuta
 AEMET_DEFAULT_AREA="61"                  # Andalucía
 AEMET_AVISOS_AREA="61"
@@ -326,8 +328,9 @@ AEMET_CHIPIONA_COAST_SUBZONE_ID="8011111" # "Del Guadalquivir al Cabo Roche"
 valores de cuota, TTL y frescura **no son estimaciones**: salen de las medidas de
 `docs/apis/aemet/LIMITACIONES.md`. Antes de cambiar uno, léelo.
 
-⚠️ `default_playa` y `default_area` siguen **sin verificar con una petición
-real**. Que un endpoint funcione con un valor no dice nada de los demás.
+- `default_municipality` (`11016`, Chipiona) y `default_beach` (`1101604`, Playa de Regla; alternativa `1101602`, Cruz del Mar) están verificados contra el catálogo oficial de AEMET (`docs/apis/aemet/src/catalogos/Playas_codigos.csv`) y el INE.
+- `warnings.zones` cubre toda la provincia de Cádiz (`611101` Grazalema, `611102` Campiña gaditana, `611103`/`611103C` Litoral gaditano, `611104`/`611104C` Estrecho) además del litoral de Huelva (`612103`/`612103C`). Al servir por API V2, `OfficialWeatherService` filtra por el prefijo de la provincia consultada (`6111` para Cádiz).
+- `province_narratives` configura las 8 provincias de Andalucía (`04`, `11`, `14`, `18`, `21`, `23`, `29`, `41`) con horizonte `today` para todas y `tomorrow` adicional para Cádiz (`11`), sincronizadas por `aemet:province-predictions` con pausa entre peticiones y tarjeta propia en `/admin/aemet`.
 
 ✅ `default_coast` **sí está verificado** (2026-09-16, petición real a
 `/prediccion/maritima/costera/costa/42`): el valor anterior, `11`, no es un
@@ -367,10 +370,12 @@ tail -f storage/logs/laravel-$(date +%Y-%m-%d).log | grep -i aemet
 
 - Los comandos siguen llamando a `\AEMETHelper::*` para **parsear**. Las
   peticiones ya salen todas por `AEMETService`; falta mover el parseo de cada
-  producto a su sitio, como se ha hecho con los avisos CAP.
-- `default_playa` y `default_area`: verificar con petición real (`default_costa` ya está verificado, ver punto 6).
-- Los avisos no se exponen todavía por la API v2 ni en el frontal. **Cuando se
-  expongan, la atribución del punto 2 es obligatoria.**
+  producto a su sitio, como se ha hecho con los avisos CAP y las predicciones
+  narrativas provinciales (`AemetProvinceNarrativeParser`).
+- Los avisos CAP, la observación en estación, las predicciones diaria/horaria,
+  el boletín costero y las predicciones narrativas provinciales ya se exponen
+  por API V2 (`/api/v2/weather-station-official/*`) junto con el bloque
+  obligatorio `attribution`.
 
 ---
 
@@ -385,4 +390,4 @@ tail -f storage/logs/laravel-$(date +%Y-%m-%d).log | grep -i aemet
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-09-17
+> Creado: 2026-05-26 · Última revisión: 2026-12-21

@@ -42,20 +42,19 @@ return [
     | Códigos por defecto
     |--------------------------------------------------------------------------
     |
-    | ⚠️ `default_beach` y `default_area` siguen sin verificar con petición
-    | real. Un endpoint que funciona con un valor no dice nada de los demás.
+    | `default_municipality` (`11016`, Chipiona) y `default_beach` (`1101604`,
+    | Playa de Regla; alternativa `1101602`, Cruz del Mar) están verificados
+    | contra el catálogo oficial de AEMET (`docs/apis/aemet/src/catalogos/Playas_codigos.csv`)
+    | y el INE (`11015` corresponde a Chiclana de la Frontera, no a Chipiona).
     |
-    | `default_coast` SÍ está verificado (2026-09-16, petición real): `11` no
-    | es un código de costa válido (son 8 códigos del 40 al 47, ver
-    | `docs/apis/aemet/07-maritima.md`) — era la provincia de Cádiz colada por
-    | el mismo nombre de parámetro que otros dominios. `42` es «Costa de
-    | Andalucía Occidental y Ceuta», la que cubre Chipiona; la respuesta trae
-    | la subzona «Del Guadalquivir al Cabo Roche» (id `8011111`), que es la
-    | que se usa para el estado del mar en la web.
+    | `default_coast` está verificado (2026-09-16, petición real): `42` es
+    | «Costa de Andalucía Occidental y Ceuta», la que cubre Chipiona; la
+    | respuesta trae la subzona «Del Guadalquivir al Cabo Roche» (id `8011111`),
+    | que es la que se usa para el boletín costero y el estado de la mar.
     |
     */
-    'default_municipality' => env('AEMET_DEFAULT_MUNICIPIO', '11015'),  // Chipiona
-    'default_beach' => env('AEMET_DEFAULT_PLAYA', '1101501'),
+    'default_municipality' => env('AEMET_DEFAULT_MUNICIPIO', '11016'),  // Chipiona (INE 11016)
+    'default_beach' => env('AEMET_DEFAULT_PLAYA', '1101604'),            // Playa de Regla (Chipiona)
     'default_coast' => env('AEMET_DEFAULT_COSTA', '42'),
     'default_area' => env('AEMET_DEFAULT_AREA', '61'),
 
@@ -154,6 +153,7 @@ return [
         'area' => env('AEMET_AVISOS_AREA', '61'),  // 61 = Andalucía
 
         'zones' => [
+            '611101',   // Grazalema
             '611102',   // Campiña gaditana
             '611103',   // Litoral gaditano
             '611103C',  // Costa - Litoral gaditano
@@ -216,6 +216,61 @@ return [
         'uvi' => 12 * 3600,
         // "Continuamente", TTL sugerido 30-60 min
         'station_observation' => 30 * 60,
+        // Predicción narrativa provincial: 4 sincronizaciones al día
+        'province_prediction' => 6 * 3600,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Predicciones narrativas por provincia (Andalucía)
+    |--------------------------------------------------------------------------
+    |
+    | Texto plano oficial de AEMET (`/prediccion/provincia/{hoy|manana}/{cod}`).
+    | Cádiz sincroniza hoy y mañana; las otras 7 provincias andaluzas solo hoy
+    | para mantener bajo el consumo de cuota (9 llamadas / 6 h).
+    |
+    */
+    'province_narratives' => [
+        '04' => [
+            'slug' => 'almeria',
+            'name' => 'Almería',
+            'horizons' => ['today'],
+        ],
+        '11' => [
+            'slug' => 'cadiz',
+            'name' => 'Cádiz',
+            'horizons' => ['today', 'tomorrow'],
+        ],
+        '14' => [
+            'slug' => 'cordoba',
+            'name' => 'Córdoba',
+            'horizons' => ['today'],
+        ],
+        '18' => [
+            'slug' => 'granada',
+            'name' => 'Granada',
+            'horizons' => ['today'],
+        ],
+        '21' => [
+            'slug' => 'huelva',
+            'name' => 'Huelva',
+            'horizons' => ['today'],
+        ],
+        '23' => [
+            'slug' => 'jaen',
+            'name' => 'Jaén',
+            'horizons' => ['today'],
+        ],
+        '29' => [
+            'slug' => 'malaga',
+            'name' => 'Málaga',
+            'horizons' => ['today'],
+        ],
+        '41' => [
+            'slug' => 'sevilla',
+            'name' => 'Sevilla',
+            'horizons' => ['today'],
+        ],
     ],
 
     /*

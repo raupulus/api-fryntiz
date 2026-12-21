@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Validator;
  * @property int $id
  * @property string $station_zone Nombre que le damos nosotros a la estación (chipiona_eca, rota_base_naval, almonte)
  * @property string $station_id idema de AEMET
+ * @property string|null $station_name Nombre legible de la estación según AEMET (ubi)
  * @property Carbon $observed_at Fin del periodo de observación (fint)
  * @property float|null $temperature Temperatura instantánea del aire (ºC)
  * @property float|null $temperature_min Mínima de la hora (ºC)
@@ -47,6 +48,7 @@ class AEMETStationObservation extends BaseModel
     protected $fillable = [
         'station_zone',
         'station_id',
+        'station_name',
         'observed_at',
         'temperature',
         'temperature_min',
@@ -96,6 +98,7 @@ class AEMETStationObservation extends BaseModel
         return Validator::make($data, [
             'station_zone' => 'required|string|max:32',
             'station_id' => 'required|string|max:16',
+            'station_name' => 'nullable|string|max:120',
             'observed_at' => 'required|date',
             'temperature' => 'nullable|numeric',
             'temperature_min' => 'nullable|numeric',

@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Enums\AemetNarrativeHorizonEnum;
 use App\Services\WeatherStation\AEMETService;
+use App\Support\WeatherStation\AemetProvinceNarrativeParser;
 use App\Support\WeatherStation\CapWarnings;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -962,7 +964,7 @@ class AEMETHelper
      * descartaron. Un campo ausente en la respuesta llega como `null`, no
      * como error: es el comportamiento documentado, no un fallo.
      *
-     * @return array<int, array{station_id:string, observed_at:string, temperature:float|null, temperature_min:float|null, temperature_max:float|null, dew_point:float|null, humidity:float|null, precipitation_mm:float|null, pressure:float|null, visibility:float|null, snow_depth:float|null, wind_speed:float|null, wind_gust:float|null, wind_direction:float|null, wind_gust_direction:float|null}>|null
+     * @return array<int, array{station_id:string, station_name:string|null, observed_at:string, temperature:float|null, temperature_min:float|null, temperature_max:float|null, dew_point:float|null, humidity:float|null, precipitation_mm:float|null, pressure:float|null, visibility:float|null, snow_depth:float|null, wind_speed:float|null, wind_gust:float|null, wind_direction:float|null, wind_gust_direction:float|null}>|null
      */
     public static function getStationObservation(string $idema): ?array
     {
@@ -1004,8 +1006,13 @@ class AEMETHelper
                 continue;
             }
 
+            $rawName = isset($raw['ubi']) && is_string($raw['ubi'])
+                ? trim(preg_replace('/\s+/', ' ', $raw['ubi']) ?? '')
+                : '';
+
             $row = [
                 'station_id' => (string) $raw['idema'],
+                'station_name' => $rawName !== '' ? mb_substr($rawName, 0, 120) : null,
                 'observed_at' => (string) $raw['fint'],
             ];
 
@@ -1093,11 +1100,11 @@ class AEMETHelper
     }
 
     /**
-     * El valor del día completo dentro de un array de tramos: el que tiene
-     * `periodo === '00-24'`, o el único elemento si no hay más de uno (los
-     * días más lejanos no traen `periodo` en absoluto). Devuelve `[]` si no
-     * hay nada que valga — así el llamante no necesita comprobar null antes
-     * de indexar.
+     * El valor del día completo dentro de un array de tramos: prioriza el tramo
+     * `periodo === '00-24'` cuando contiene datos reales y, si llega vacío (algo
+     * habitual en el día actual una vez pasado el mediodía), cae en orden sobre
+     * los tramos restantes con contenido (`12-24` → `00-12` → `12-18` → `18-24`
+     * → `06-12` → `00-06`). Los días lejanos traen un único elemento sin `periodo`.
      *
      * @param  array<int, array<string, mixed>>  $entries
      * @return array<string, mixed>
@@ -1108,13 +1115,115 @@ class AEMETHelper
             return $entries[0];
         }
 
+        $indexed = [];
         foreach ($entries as $entry) {
-            if (($entry['periodo'] ?? null) === '00-24') {
+            if (! is_array($entry)) {
+                continue;
+            }
+
+            $period = isset($entry['periodo']) ? (string) $entry['periodo'] : '';
+            if ($period !== '' && ! isset($indexed[$period])) {
+                $indexed[$period] = $entry;
+            }
+        }
+
+        $priorityPeriods = ['00-24', '12-24', '00-12', '12-18', '18-24', '06-12', '00-06'];
+
+        foreach ($priorityPeriods as $period) {
+            if (isset($indexed[$period]) && self::hasWholeDayContent($indexed[$period])) {
+                return $indexed[$period];
+            }
+        }
+
+        foreach ($entries as $entry) {
+            if (is_array($entry) && self::hasWholeDayContent($entry)) {
                 return $entry;
             }
         }
 
-        return $entries[0] ?? [];
+        return $indexed['00-24'] ?? ($entries[0] ?? []);
+    }
+
+    /**
+     * Comprueba si un tramo de la predicción diaria contiene valor real (y no
+     * un relleno vacío del periodo ya transcurrido).
+     *
+     * @param  array<string, mixed>  $entry
+     */
+    private static function hasWholeDayContent(array $entry): bool
+    {
+        if (array_key_exists('descripcion', $entry)) {
+            return trim((string) $entry['descripcion']) !== ''
+                || trim((string) ($entry['value'] ?? '')) !== '';
+        }
+
+        if (array_key_exists('direccion', $entry)) {
+            return trim((string) $entry['direccion']) !== ''
+                || (isset($entry['velocidad']) && is_numeric($entry['velocidad']) && (float) $entry['velocidad'] > 0);
+        }
+
+        if (array_key_exists('value', $entry)) {
+            return trim((string) $entry['value']) !== '';
+        }
+
+        return false;
+    }
+
+    /**
+     * Predicción narrativa oficial en texto plano de AEMET para una provincia y
+     * un horizonte (`hoy` o `manana`).
+     *
+     * El cuerpo llega en texto plano `ISO-8859-15` (no JSON) y se decodifica a
+     * UTF-8 mediante `AEMETService::fetchRaw(..., false)` antes de parsearlo con
+     * {@see AemetProvinceNarrativeParser}.
+     *
+     * @return array{
+     *     province_code: string,
+     *     horizon: string,
+     *     text: string,
+     *     valid_label: string|null,
+     *     elaborated_at: Carbon|null,
+     *     fetched_at: Carbon
+     * }|null
+     */
+    public static function getProvincePrediction(string $provinceCode, AemetNarrativeHorizonEnum $horizon): ?array
+    {
+        $url = self::$URL.'/prediccion/provincia/'.$horizon->aemetPathSegment().'/'.$provinceCode;
+        $envelope = self::getCurl($url);
+
+        if (! is_array($envelope) || empty($envelope['datos'])) {
+            return null;
+        }
+
+        $rawText = self::getCurl((string) $envelope['datos'], false);
+
+        if (! is_string($rawText) || trim($rawText) === '') {
+            return null;
+        }
+
+        $parsed = AemetProvinceNarrativeParser::parse($rawText);
+
+        if ($parsed === null) {
+            return null;
+        }
+
+        if ($parsed['is_stale']) {
+            Log::warning('AEMET province narrative prediction appears stale', [
+                'province_code' => $provinceCode,
+                'horizon' => $horizon->value,
+                'elaborated_at' => $parsed['elaborated_at']?->toIso8601String(),
+                'max_age_days' => (int) config('aemet.max_age_days', 3),
+            ]);
+        }
+
+        return [
+            'province_code' => $provinceCode,
+            'horizon' => $horizon->value,
+            'text' => $parsed['text'],
+            'valid_label' => $parsed['valid_label'],
+            'elaborated_at' => $parsed['elaborated_at'],
+            'fetched_at' => Carbon::now('UTC'),
+        ];
     }
 
     /**
@@ -1750,20 +1859,22 @@ class AEMETHelper
                                     $predictionEndAt = (clone $dayStartAt)->setHour(($startHour + $h) + 1);
                                     $predictionStartAtString = $predictionStartAt->format('Y-m-d_H-i-s');
 
-                                    $dayFinalArray[$predictionStartAtString][$newAtt] = is_numeric($prediction[$att]) ? (float) $prediction[$att] : $prediction[$att];
+                                    $dayFinalArray[$predictionStartAtString][$newAtt] = self::normalizeHourlyValue($newAtt, $prediction[$att]);
                                     $dayFinalArray[$predictionStartAtString]['start_at'] = $predictionStartAt;
                                     $dayFinalArray[$predictionStartAtString]['end_at'] = $predictionEndAt;
                                 }
 
                             } else {
-                                $rangeHours = range($startHour, $endHour);
+                                $rangeHours = $endHour > $startHour
+                                    ? range($startHour, $endHour - 1)
+                                    : [$startHour];
 
                                 foreach ($rangeHours as $h) {
                                     $predictionStartAt = (clone $dayStartAt)->setHour((int) $h);
                                     $predictionEndAt = (clone $dayStartAt)->setHour((int) $h + 1);
                                     $predictionStartAtString = $predictionStartAt->format('Y-m-d_H-i-s');
 
-                                    $dayFinalArray[$predictionStartAtString][$newAtt] = is_numeric($prediction[$att]) ? (float) $prediction[$att] : $prediction[$att];
+                                    $dayFinalArray[$predictionStartAtString][$newAtt] = self::normalizeHourlyValue($newAtt, $prediction[$att]);
                                     $dayFinalArray[$predictionStartAtString]['start_at'] = $predictionStartAt;
                                     $dayFinalArray[$predictionStartAtString]['end_at'] = $predictionEndAt;
                                 }
@@ -1774,7 +1885,7 @@ class AEMETHelper
                             $predictionEndAt = (clone $dayStartAt)->setHour((int) $prediction['periodo'] + 1);
                             $predictionStartAtString = $predictionStartAt->format('Y-m-d_H-i-s');
 
-                            $dayFinalArray[$predictionStartAtString][$newAtt] = is_numeric($prediction[$att]) ? (float) $prediction[$att] : $prediction[$att];
+                            $dayFinalArray[$predictionStartAtString][$newAtt] = self::normalizeHourlyValue($newAtt, $prediction[$att]);
                             $dayFinalArray[$predictionStartAtString]['start_at'] = $predictionStartAt;
                             $dayFinalArray[$predictionStartAtString]['end_at'] = $predictionEndAt;
                         }
@@ -1798,6 +1909,65 @@ class AEMETHelper
         }
 
         return $arrayFinal;
+    }
+
+    /**
+     * Normaliza un valor horario de AEMET blindando `"Ip"` (precipitación
+     * inapreciable) como `0.0`, manteniendo como cadena los campos textuales
+     * (`sky_status_code` numérico como `"14"` antes se convertía a `float` y
+     * fallaba la validación `string`) y las cadenas vacías en campos numéricos
+     * como `null` para no descartar filas completas al validar.
+     */
+    private static function normalizeHourlyValue(string $attribute, mixed $value): mixed
+    {
+        if (is_array($value)) {
+            $value = $value[0] ?? null;
+        }
+
+        if ($value === null) {
+            return null;
+        }
+
+        if (in_array($attribute, ['sky_status', 'sky_status_code', 'wind_direction'], true)) {
+            $clean = trim((string) $value);
+
+            return $clean === '' ? null : $clean;
+        }
+
+        if (in_array($attribute, ['rain', 'snow'], true) && is_string($value) && mb_strtolower(trim($value)) === 'ip') {
+            return 0.0;
+        }
+
+        $numericAttributes = [
+            'rain',
+            'rain_prob',
+            'storm_prob',
+            'snow',
+            'snow_prob',
+            'temperature',
+            'thermal_sensation',
+            'humidity',
+            'wind_velocity',
+            'wind_max',
+        ];
+
+        if (in_array($attribute, $numericAttributes, true)) {
+            if (! is_numeric($value)) {
+                return null;
+            }
+
+            if (in_array($attribute, ['rain_prob', 'storm_prob', 'snow_prob', 'humidity'], true)) {
+                return (int) round((float) $value);
+            }
+
+            return (float) $value;
+        }
+
+        if (is_numeric($value)) {
+            return (float) $value;
+        }
+
+        return $value;
     }
 
     /**

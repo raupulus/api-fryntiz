@@ -479,18 +479,30 @@ batería, donde cada petición de radio tiene coste.
 
 ## Parte meteorológico y mareas de fuentes oficiales (`/weather-station-official`)
 
-Grupo de rutas para consultar el parte meteorológico oficial combinado y la tabla diaria de mareas de una ciudad o provincia, pensado para alimentar portales externos (como `desdechipiona.es`) sin que cada proyecto realice sus propias peticiones a AEMET u Open-Meteo.
+Grupo de rutas para centralizar todo el consumo de **AEMET OpenData**, **Open-Meteo Marine** y las estaciones locales de referencia desde este servidor (manteniendo `AEMET_API_KEY` exclusivamente en el backend). Alimenta portales externos (`desdechipiona.es`), el bot de Meshtastic y su panel web sin duplicar peticiones salientes.
 
-El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma abstrae el proveedor subyacente (actualmente combina AEMET OpenData, Open-Meteo Marine y las lecturas de las estaciones locales).
+El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma abstrae el proveedor subyacente combinando múltiples fuentes bajo un contrato REST V2 uniforme y retrocompatible.
 
-### `GET /weather-station-official/cities/{city}` — Parte por ciudad/municipio
-### `GET /weather-station-official/provinces/{province}` — Parte por provincia
+### `GET /weather-station-official/cities/{city}` — Parte completo por ciudad/municipio
+### `GET /weather-station-official/provinces/{province}` — Parte completo por provincia
 
 - **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
-- **Rate limit**: `throttle:api` (60/min por token). Respuesta cacheada en servidor durante 5 minutos.
+- **Rate limit**: `throttle:api` (60/min por token). Respuesta cacheada en servidor durante 5 minutos (invalidada de inmediato tras `aemet:adverse-events` y `aemet:province-predictions`).
 - **Parámetros de ruta**:
-  - `{city}`: slug del municipio (actualmente soportado: `chipiona`).
-  - `{province}`: slug de la provincia, insensible a mayúsculas y tildes (actualmente soportado: `cadiz` / `cádiz`).
+  - `{city}`: slug del municipio (actualmente soportado: `chipiona`, código INE `11016`, playas `1101604` Regla y `1101602` Cruz del Mar).
+  - `{province}`: slug de la provincia, insensible a mayúsculas y tildes (actualmente soportado: `cadiz` / `cádiz`, código `11012`).
+- **Query params**:
+  - `sections` (opcional, string): lista separada por comas para solicitar solo bloques concretos y ahorrar ancho de banda (por ejemplo `?sections=observation,warnings`). Valores permitidos: `weather`, `observation`, `warnings`, `daily_forecast`, `hourly_forecast`, `maritime`, `tides`, `narrative`, `attribution`. Si se omite o viene vacío, se devuelven todos los bloques. Si incluye una sección desconocida responde `422`.
+- **Notas clave de contrato**:
+  - `observation`: datos reales de la estación convencional AEMET (separados de la predicción), con viento y racha convertidos a **km/h** y prioridad jerárquica para `pressure_hpa`: 1) AEMET (`pressure_source: "aemet"`), 2) estaciones propias de exterior con lectura < 2 h (`"local_outdoor"`), 3) estaciones propias de interior con lectura < 2 h (`"local_indoor"`), 4) `null`.
+  - `warnings`: solo avisos CAP vigentes (`expires_at > now` o `null`), `status = Actual`, descartando `Minor`/verde y `Test`, filtrados por el prefijo de zona de la provincia consultada (`6111` en Cádiz, incluyendo `611101` Grazalema y excluyendo Huelva `6121*`), ordenados por severidad descendente y `onset_at` ascendente.
+  - `daily_forecast`: hasta 7 días desde hoy en `Europe/Madrid`.
+  - `hourly_forecast`: hasta 24 tramos horarios vigentes/futuros en `Europe/Madrid` con ISO 8601 y offset (`+01:00`/`+02:00`).
+  - `maritime`: boletín marítimo costero oficial de la subzona (`8011111`, «Del Guadalquivir al Cabo Roche», costa `42`), con `sea_state` extraído y bandera `is_valid`.
+  - `tides`: mantiene `events` (los hitos del día actual, ahora también con `happens_at` ISO 8601) y añade `upcoming_events` (próximos extremos futuros de hoy y mañana, garantizando ≥ 4 extremos gracias a `forecast_days = 3`) + metadatos de atribución Open-Meteo (CC BY 4.0).
+  - `narrative`: texto narrativo oficial provincial de AEMET (`today` y `tomorrow` para Cádiz).
+  - `attribution`: avisos legales obligatorios de AEMET (Ley 18/2015) y Open-Meteo Marine (CC BY 4.0).
+
 - **Respuesta 200** (ejemplo para `/api/v2/weather-station-official/cities/chipiona`):
 
 ```json
@@ -500,22 +512,113 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
   "data": {
     "municipality": "Chipiona (Cádiz)",
     "province": "Cádiz",
-    "aemet_code": "11015",
-    "updated_at": "04/11/2026 16:30",
-    "updated_at_iso": "2026-11-04T15:30:00.000000Z",
+    "province_code": "11",
+    "aemet_code": "11016",
+    "updated_at": "21/12/2026 11:30",
+    "updated_at_iso": "2026-12-21T10:30:00.000000Z",
     "weather": {
-      "source": "Estación Meteorológica Chipiona + AEMET OpenData (11015)",
-      "current_temp": 20.8,
-      "temp_max": 23,
-      "temp_min": 15,
-      "sky_state": "Despejado con brisa atlántica de Poniente",
+      "source": "Estación Meteorológica Chipiona + AEMET OpenData (11016)",
+      "current_temp": 17.4,
+      "temp_max": 19.0,
+      "temp_min": 11.0,
+      "sky_state": "Poco nuboso con brisa atlántica de Poniente",
       "wind_direction": "Poniente (OSO)",
-      "wind_speed_kmh": 18,
-      "uv_max": 6,
-      "rain_prob": 0,
-      "sea_temp": 19
+      "wind_speed_kmh": 18.0,
+      "uv_max": 3,
+      "rain_prob": 10,
+      "sea_temp": 16.0
+    },
+    "observation": {
+      "station_id": "5906X",
+      "station_zone": "chipiona_eca",
+      "station_name": "CHIPIONA ECA",
+      "observed_at": "2026-12-21T10:00:00+00:00",
+      "temp": 17.2,
+      "temp_min": 16.8,
+      "temp_max": 17.5,
+      "wind_speed_kmh": 16.92,
+      "wind_gust_kmh": 26.64,
+      "wind_direction": "O",
+      "wind_direction_label": "Poniente (O)",
+      "wind_direction_degrees": 271.0,
+      "humidity": 74.0,
+      "precipitation_mm": 0.0,
+      "pressure_hpa": 1021.4,
+      "pressure_source": "local_outdoor"
+    },
+    "warnings": [
+      {
+        "identifier": "2.49.0.0.724.0.20261221080000.611103",
+        "geocode": "611103",
+        "area_name": "Litoral gaditano",
+        "event": "Aviso de fenómenos costeros de nivel amarillo",
+        "event_code": "FC;Fenómenos costeros",
+        "level": "amarillo",
+        "severity": "Moderate",
+        "urgency": "Expected",
+        "certainty": "Likely",
+        "probability": "40%-70%",
+        "parameter": "FC1;Viento del oeste o suroeste fuerza 7",
+        "headline": "Aviso amarillo por fenómenos costeros en Litoral gaditano",
+        "description": "Viento del oeste de 50 a 61 km/h (fuerza 7) mar adentro.",
+        "instruction": "Manténgase informado de la predicción meteorológica más actualizada.",
+        "effective_at": "2026-12-21T08:00:00+00:00",
+        "onset_at": "2026-12-21T12:00:00+00:00",
+        "expires_at": "2026-12-21T23:59:59+00:00",
+        "issued_at": "2026-12-21T07:55:00+00:00",
+        "is_active_now": false
+      }
+    ],
+    "daily_forecast": [
+      {
+        "date": "2026-12-21",
+        "temp_min": 11.0,
+        "temp_max": 19.0,
+        "sky_state": "Poco nuboso",
+        "sky_state_code": "12",
+        "rain_prob": 10,
+        "wind_direction": "O",
+        "wind_direction_label": "Poniente (O)",
+        "wind_speed_kmh": 20.0,
+        "wind_gust_kmh": 35.0,
+        "uv_max": 3,
+        "humidity_min": 55.0,
+        "humidity_max": 85.0,
+        "elaborated_at": "2026-12-21T06:30:00+01:00"
+      }
+    ],
+    "hourly_forecast": [
+      {
+        "starts_at": "2026-12-21T11:00:00+01:00",
+        "ends_at": "2026-12-21T12:00:00+01:00",
+        "temp": 17.0,
+        "thermal_sensation": 17.0,
+        "sky_state": "Poco nuboso",
+        "sky_state_code": "12",
+        "rain_prob": 0,
+        "rain_mm": 0.0,
+        "humidity": 68
+      }
+    ],
+    "maritime": {
+      "coast_code": "42",
+      "zone_id": "80111",
+      "zone_name": "Aguas costeras de Cádiz",
+      "subzone_id": "8011111",
+      "subzone_name": "Del Guadalquivir al Cabo Roche",
+      "sea_state": "Marejadilla",
+      "text": "Componente W 3 o 4 arreciando a 4 o 5 por la tarde. Marejadilla aumentando a marejada.",
+      "general_situation": "Altas presiones sobre el Atlántico...",
+      "valid_from": "2026-12-21T12:00:00+01:00",
+      "valid_until": "2026-12-22T12:00:00+01:00",
+      "is_valid": true
     },
     "tides": {
+      "source": "Open-Meteo Marine",
+      "attribution": "Datos de marea: Open-Meteo.com (CC BY 4.0)",
+      "attribution_url": "https://open-meteo.com/",
+      "reference_datum": "Cero Hidrográfico (LAT)",
+      "forecast_generated_at": "2026-12-21T10:25:00+00:00",
       "coefficient": 91,
       "is_aguaje": true,
       "type_label": "Marea Viva / Aguaje Grande (Ideal para ver los corrales en bajamar)",
@@ -525,31 +628,76 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
           "type": "pleamar",
           "label": "1.ª Pleamar (Marea llena)",
           "time": "03:45",
+          "happens_at": "2026-12-21T03:45:00+01:00",
           "height_m": 3.42,
           "corrales_note": "Corrales cubiertos por el Atlántico."
+        }
+      ],
+      "upcoming_events": [
+        {
+          "type": "pleamar",
+          "label": "Pleamar",
+          "date": "2026-12-21",
+          "time": "16:10",
+          "happens_at": "2026-12-21T16:10:00+01:00",
+          "height_m": 3.35
         },
         {
           "type": "bajamar",
-          "label": "1.ª Bajamar (Marea vacía)",
-          "time": "09:58",
-          "height_m": 0.52,
-          "corrales_note": "Momento óptimo para observar la piedra ostionera sin pisar el escaramujo."
+          "label": "Bajamar",
+          "date": "2026-12-21",
+          "time": "22:25",
+          "happens_at": "2026-12-21T22:25:00+01:00",
+          "height_m": 0.61
         },
         {
           "type": "pleamar",
-          "label": "2.ª Pleamar (Marea llena)",
-          "time": "16:10",
-          "height_m": 3.35,
-          "corrales_note": "Entrada de pescado y marisco a los corrales."
+          "label": "Pleamar",
+          "date": "2026-12-22",
+          "time": "04:32",
+          "happens_at": "2026-12-22T04:32:00+01:00",
+          "height_m": 3.48
         },
         {
           "type": "bajamar",
-          "label": "2.ª Bajamar (Marea vacía)",
-          "time": "22:25",
-          "height_m": 0.61,
-          "corrales_note": "Descubierta la restinga de Salmedina y muros de pesca."
+          "label": "Bajamar",
+          "date": "2026-12-22",
+          "time": "10:44",
+          "happens_at": "2026-12-22T10:44:00+01:00",
+          "height_m": 0.49
         }
       ]
+    },
+    "narrative": {
+      "province_code": "11",
+      "province_name": "Cádiz",
+      "today": {
+        "horizon": "today",
+        "valid_label": "PREDICCIÓN VÁLIDA PARA EL LUNES 21",
+        "elaborated_at": "2026-12-21T07:30:00+00:00",
+        "fetched_at": "2026-12-21T06:15:00+00:00",
+        "text": "AGENCIA ESTATAL DE METEOROLOGÍA\nPREDICCIÓN PARA LA PROVINCIA DE CÁDIZ\n..."
+      },
+      "tomorrow": {
+        "horizon": "tomorrow",
+        "valid_label": "PREDICCIÓN VÁLIDA PARA EL MARTES 22",
+        "elaborated_at": "2026-12-21T07:30:00+00:00",
+        "fetched_at": "2026-12-21T06:15:05+00:00",
+        "text": "AGENCIA ESTATAL DE METEOROLOGÍA\nPREDICCIÓN PARA LA PROVINCIA DE CÁDIZ\n..."
+      }
+    },
+    "attribution": {
+      "aemet": {
+        "short": "Fuente: AEMET",
+        "long": "Información elaborada utilizando, entre otras, la obtenida de la Agencia Estatal de Meteorología",
+        "copyright": "© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma.",
+        "legal_notice": "https://www.aemet.es/es/nota_legal"
+      },
+      "tides": {
+        "source": "Open-Meteo Marine",
+        "license": "CC BY 4.0",
+        "url": "https://open-meteo.com/"
+      }
     }
   }
 }
@@ -559,6 +707,82 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
   - `401` sin token o token inválido.
   - `403` token sin la ability `weatherstation:read`.
   - `404` si la ciudad o provincia no está dada de alta en `OfficialWeatherLocationCatalog`.
+  - `422` si `?sections=` contiene algún identificador fuera de la lista permitida.
+
+### `GET /weather-station-official/provinces/{province}/narrative` — Predicción narrativa de una provincia andaluza
+
+- **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
+- **Rate limit**: `throttle:api` (60/min por token). Cacheado 5 minutos.
+- **Parámetros de ruta**:
+  - `{province}`: slug, nombre con tildes o código provincial INE de cualquiera de las **8 provincias de Andalucía**: `almeria` (`04`), `cadiz` (`11`), `cordoba` (`14`), `granada` (`18`), `huelva` (`21`), `jaen` (`23`), `malaga` (`29`), `sevilla` (`41`).
+- **Respuesta 200** (Cádiz incluye `today` y `tomorrow`; las otras 7 provincias incluyen `today` y `tomorrow: null`):
+
+```json
+{
+  "success": true,
+  "message": "Operación exitosa",
+  "data": {
+    "province_slug": "sevilla",
+    "province_code": "41",
+    "province_name": "Sevilla",
+    "today": {
+      "horizon": "today",
+      "valid_label": "PREDICCIÓN VÁLIDA PARA EL LUNES 21",
+      "elaborated_at": "2026-12-21T07:30:00+00:00",
+      "fetched_at": "2026-12-21T06:15:35+00:00",
+      "text": "AGENCIA ESTATAL DE METEOROLOGÍA\nPREDICCIÓN PARA LA PROVINCIA DE SEVILLA\n..."
+    },
+    "tomorrow": null,
+    "attribution": {
+      "short": "Fuente: AEMET",
+      "long": "Información elaborada utilizando, entre otras, la obtenida de la Agencia Estatal de Meteorología",
+      "copyright": "© AEMET. Autorizado el uso de la información y su reproducción citando a AEMET como autora de la misma.",
+      "legal_notice": "https://www.aemet.es/es/nota_legal"
+    }
+  }
+}
+```
+
+- **Errores**: `401`, `403`, `404` si la provincia no pertenece a Andalucía.
+
+### `GET /weather-station-official/provinces/narratives` — Colección paginada de las 8 provincias de Andalucía
+
+- **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
+- **Rate limit**: `throttle:api` (60/min por token).
+- **Query params**: `page` (entero ≥ 1), `per_page` (entero `1..100`, por defecto `25` — las 8 provincias caben en la página 1).
+- **Respuesta 200** (`paginatedResponse` con `meta`):
+
+```json
+{
+  "success": true,
+  "message": "Operación exitosa",
+  "data": [
+    {
+      "province_slug": "almeria",
+      "province_code": "04",
+      "province_name": "Almería",
+      "today": {
+        "horizon": "today",
+        "valid_label": "PREDICCIÓN VÁLIDA PARA EL LUNES 21",
+        "elaborated_at": "2026-12-21T07:30:00+00:00",
+        "fetched_at": "2026-12-21T06:15:00+00:00",
+        "text": "AGENCIA ESTATAL DE METEOROLOGÍA\nPREDICCIÓN PARA LA PROVINCIA DE ALMERÍA\n..."
+      },
+      "tomorrow": null
+    }
+  ],
+  "meta": {
+    "total": 8,
+    "per_page": 25,
+    "current_page": 1,
+    "last_page": 1,
+    "from": 1,
+    "to": 8
+  }
+}
+```
+
+- **Errores**: `401`, `403`, `422` si `page` o `per_page` no son válidos.
 
 ---
 
@@ -572,4 +796,4 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-11-04
+> Creado: 2026-08-30 · Última revisión: 2026-12-21

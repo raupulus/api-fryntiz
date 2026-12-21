@@ -6,6 +6,7 @@ namespace App\Console\Commands\AEMET;
 
 use App\Console\Commands\AEMET\Concerns\ValidatesAemetPayload;
 use App\Models\WeatherStation\AEMET\AEMETAdverseEvents;
+use App\Services\WeatherStation\OfficialWeatherService;
 use Illuminate\Console\Command;
 
 /**
@@ -37,6 +38,8 @@ class AEMETAdverseEventsCommand extends Command
             [AEMETAdverseEvents::class, 'saveFromApi'],
             emptyIsNormal: true
         );
+
+        OfficialWeatherService::invalidateCache();
 
         $this->info('AEMET · avisos adversos: terminado.');
 

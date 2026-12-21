@@ -129,7 +129,7 @@ paths:
                 expires_at:
                   type: string
                   description: 'Must be a valid date. Must be a date after <code>now</code>.'
-                  example: '2053-01-03'
+                  example: '2053-01-13'
                   nullable: true
               required:
                 - device_id
@@ -228,7 +228,7 @@ paths:
                 contactme:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                 attributes:
                   type: array
                   description: 'Must not be greater than 255 characters.'
@@ -1724,8 +1724,8 @@ paths:
                   nullable: true
                 read_at:
                   type: string
-                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-10 17:51:07</code>.'
-                  example: '2023-01-04'
+                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-21 12:08:20</code>.'
+                  example: '2023-01-14'
                   nullable: true
                 energy:
                   type: object
@@ -1964,11 +1964,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-10 16:51:07'
+                  example: '2026-12-21 11:08:20'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2053-01-02'
+                  example: '2053-01-13'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2062,11 +2062,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-10 16:51:07'
+                  example: '2026-12-21 11:08:20'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2053-01-02'
+                  example: '2053-01-13'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2295,12 +2295,12 @@ paths:
                 waterpump_enabled:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
                 vaporizer_enabled:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
               required:
                 - plant_id
@@ -2352,7 +2352,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - rain
+                    - wind
                   items:
                     type: string
                     enum:
@@ -2409,7 +2409,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - pressure
+                    - temperature
                   items:
                     type: string
                     enum:
@@ -2605,8 +2605,112 @@ paths:
           type: string
   '/api/v2/weather-station-official/cities/{id}':
     get:
-      summary: 'Parte meteorológico y tabla de mareas del día para una ciudad/municipio.'
-      operationId: parteMeteorolgicoYTablaDeMareasDelDaParaUnaCiudadmunicipio
+      summary: 'Parte meteorológico y tabla de mareas para una ciudad/municipio.'
+      operationId: parteMeteorolgicoYTablaDeMareasParaUnaCiudadmunicipio
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Unauthenticated
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sections:
+                  type: array
+                  description: ''
+                  example:
+                    - maritime
+                  items:
+                    type: string
+                    enum:
+                      - weather
+                      - observation
+                      - warnings
+                      - daily_forecast
+                      - hourly_forecast
+                      - maritime
+                      - tides
+                      - narrative
+                      - attribution
+              required:
+                - sections
+      security: []
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the city.'
+        example: architecto
+        required: true
+        schema:
+          type: string
+  /api/v2/weather-station-official/provinces/narratives:
+    get:
+      summary: "Colección paginada de predicciones narrativas oficiales para las 8\nprovincias de Andalucía."
+      operationId: coleccinPaginadaDePrediccionesNarrativasOficialesParaLas8ProvinciasDeAndaluca
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Unauthenticated
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                  description: 'Must be at least 1.'
+                  example: 16
+                  nullable: true
+                per_page:
+                  type: integer
+                  description: 'Must be at least 1.'
+                  example: 22
+                  nullable: true
+      security: []
+  '/api/v2/weather-station-official/provinces/{province_id}/narrative':
+    get:
+      summary: "Predicción narrativa oficial en texto plano de AEMET para una de las\n8 provincias de Andalucía."
+      operationId: prediccinNarrativaOficialEnTextoPlanoDeAEMETParaUnaDeLas8ProvinciasDeAndaluca
       description: ''
       parameters: []
       responses:
@@ -2632,16 +2736,16 @@ paths:
     parameters:
       -
         in: path
-        name: id
-        description: 'The ID of the city.'
+        name: province_id
+        description: 'The ID of the province.'
         example: architecto
         required: true
         schema:
           type: string
   '/api/v2/weather-station-official/provinces/{id}':
     get:
-      summary: 'Parte meteorológico y tabla de mareas del día para una provincia.'
-      operationId: parteMeteorolgicoYTablaDeMareasDelDaParaUnaProvincia
+      summary: 'Parte meteorológico y tabla de mareas para una provincia.'
+      operationId: parteMeteorolgicoYTablaDeMareasParaUnaProvincia
       description: ''
       parameters: []
       responses:
@@ -2663,6 +2767,32 @@ paths:
                     example: Unauthenticated
       tags:
         - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sections:
+                  type: array
+                  description: ''
+                  example:
+                    - maritime
+                  items:
+                    type: string
+                    enum:
+                      - weather
+                      - observation
+                      - warnings
+                      - daily_forecast
+                      - hourly_forecast
+                      - maritime
+                      - tides
+                      - narrative
+                      - attribution
+              required:
+                - sections
       security: []
     parameters:
       -
@@ -2977,7 +3107,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
               required:
                 - content
@@ -3182,7 +3312,7 @@ paths:
                 status:
                   type: string
                   description: ''
-                  example: completed
+                  example: failed
                   enum:
                     - completed
                     - failed
@@ -4370,7 +4500,7 @@ paths:
                 updated_since:
                   type: string
                   description: 'Must be a valid date.'
-                  example: '2026-12-10T16:51:07'
+                  example: '2026-12-21T11:08:20'
                   nullable: true
                 q:
                   type: string

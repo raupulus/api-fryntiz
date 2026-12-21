@@ -108,7 +108,11 @@ class AemetStationObservationsCommandTest extends TestCase
                 json_encode(['descripcion' => 'exito', 'estado' => 200, 'datos' => 'https://opendata.aemet.es/opendata/sh/fake-5858X']),
                 200
             ),
-            'https://opendata.aemet.es/opendata/sh/fake-5858X' => Http::response(self::ALMONTE_BODY, 200),
+            'https://opendata.aemet.es/opendata/sh/fake-5858X' => Http::response(
+                mb_convert_encoding(self::ALMONTE_BODY, 'ISO-8859-15', 'UTF-8'),
+                200,
+                ['Content-Type' => 'application/json;charset=ISO-8859-15']
+            ),
         ]);
     }
 
@@ -124,13 +128,21 @@ class AemetStationObservationsCommandTest extends TestCase
         $this->assertDatabaseHas('meteorology_aemet_station_observations', [
             'station_zone' => 'chipiona_eca',
             'station_id' => '5906X',
+            'station_name' => 'CHIPIONA ECA',
             'temperature' => 23.0,
             'wind_speed' => 4.7,
         ]);
 
         $this->assertDatabaseHas('meteorology_aemet_station_observations', [
+            'station_zone' => 'rota_base_naval',
+            'station_id' => '5910X',
+            'station_name' => 'ROTA BASE NAVAL',
+        ]);
+
+        $this->assertDatabaseHas('meteorology_aemet_station_observations', [
             'station_zone' => 'almonte',
             'station_id' => '5858X',
+            'station_name' => 'ALMONTE DOÑANA',
             'temperature' => 27.3,
             'wind_speed' => 6.0,
         ]);
@@ -193,12 +205,44 @@ class AemetStationObservationsCommandTest extends TestCase
                 json_encode(['descripcion' => 'exito', 'estado' => 200, 'datos' => 'https://opendata.aemet.es/opendata/sh/fake-5858X']),
                 200
             ),
-            'https://opendata.aemet.es/opendata/sh/fake-5858X' => Http::response(self::ALMONTE_BODY, 200),
+            'https://opendata.aemet.es/opendata/sh/fake-5858X' => Http::response(
+                mb_convert_encoding(self::ALMONTE_BODY, 'ISO-8859-15', 'UTF-8'),
+                200,
+                ['Content-Type' => 'application/json;charset=ISO-8859-15']
+            ),
         ]);
 
         $this->artisan('aemet:station-observations')->assertExitCode(0);
 
         $this->assertSame(2, AEMETStationObservation::count());
         $this->assertDatabaseMissing('meteorology_aemet_station_observations', ['station_zone' => 'rota_base_naval']);
+    }
+
+    #[Test]
+    public function overly_long_station_ubi_is_truncated_instead_of_dropping_the_observation(): void
+    {
+        $longUbi = str_repeat('CHIPIONA ESTACION METEOROLOGICA ', 6);
+        $body = json_encode([[
+            'idema' => '5906X',
+            'ubi' => $longUbi,
+            'fint' => '2026-09-16T10:00:00+0000',
+            'ta' => 21.5,
+        ]]);
+
+        config(['aemet.stations' => ['chipiona_eca' => '5906X']]);
+
+        Http::fake([
+            'https://opendata.aemet.es/opendata/api/observacion/convencional/datos/estacion/5906X' => Http::response(
+                json_encode(['descripcion' => 'exito', 'estado' => 200, 'datos' => 'https://opendata.aemet.es/opendata/sh/fake-long-ubi']),
+                200
+            ),
+            'https://opendata.aemet.es/opendata/sh/fake-long-ubi' => Http::response($body, 200),
+        ]);
+
+        $this->artisan('aemet:station-observations')->assertExitCode(0);
+
+        $row = AEMETStationObservation::where('station_zone', 'chipiona_eca')->first();
+        $this->assertNotNull($row);
+        $this->assertSame(120, mb_strlen((string) $row->station_name));
     }
 }

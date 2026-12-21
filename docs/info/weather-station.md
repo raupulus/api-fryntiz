@@ -73,7 +73,8 @@ suelto, cada producto tiene el suyo.
 | `AEMETSunRadiation.php` | `meteorology_aemet_sun_radiation` | Radiación solar |
 | `AEMETPredictionBeach.php` | `meteorology_aemet_prediction_beachs` | Predicción de playas |
 | `AEMETUvi.php` | `meteorology_aemet_uvi` | Índice UV máximo previsto (ciudad configurada) |
-| `AEMETStationObservation.php` | `meteorology_aemet_station_observations` | Observación real (no predicción) de Chipiona/Rota/Almonte |
+| `AEMETStationObservation.php` | `meteorology_aemet_station_observations` | Observación real (no predicción) de Chipiona/Rota/Almonte (incluye `station_name` desde `ubi`) |
+| `AEMETProvincePrediction.php` | `meteorology_aemet_province_predictions` | Predicción narrativa oficial en texto plano por provincia de Andalucía (`today`/`tomorrow`) |
 
 ### Controladores
 | Archivo | Versión | Descripción |
@@ -95,7 +96,8 @@ suelto, cada producto tiene el suyo.
 | Archivo | Descripción |
 |---------|-------------|
 | `app/Http/Resources/V2/WeatherStation/WeatherStationResource.php` | Resource JSON de estación (datos formateados + selección de sensores) |
-| `app/Http/Resources/V2/WeatherStation/OfficialWeatherResource.php` | Resource JSON del parte meteorológico y mareas oficiales |
+| `app/Http/Resources/V2/WeatherStation/OfficialWeatherResource.php` | Resource JSON del parte meteorológico completo y mareas oficiales (con filtro `?sections=`) |
+| `app/Http/Resources/V2/WeatherStation/ProvinceNarrativeResource.php` | Resource JSON de predicción narrativa oficial por provincia de Andalucía |
 | `app/Http/Resources/V2/WeatherStation/TemperatureResource.php` | Resource JSON temperatura |
 | `app/Http/Resources/V2/WeatherStation/HumidityResource.php` | Resource JSON humedad |
 | `app/Http/Resources/V2/WeatherStation/PressureResource.php` | Resource JSON presión |
@@ -103,6 +105,8 @@ suelto, cada producto tiene el suyo.
 ### FormRequests V2
 | Archivo | Descripción |
 |---------|-------------|
+| `app/Http/Requests/Api/WeatherStation/V2/ListProvinceNarrativesRequest.php` | Validación de paginación (`page`, `per_page`) en `/weather-station-official/provinces/narratives` |
+| `app/Http/Requests/Api/WeatherStation/V2/ShowOfficialWeatherRequest.php` | Validación de `?sections=` en `/weather-station-official/{cities,provinces}/*` |
 | `app/Http/Requests/Api/WeatherStation/V2/ShowStationRequest.php` | Validación de `/station/{id?}` (parámetro `sensors`) |
 | `app/Http/Requests/Api/WeatherStation/V2/ShowZoneRequest.php` | Validación de `/zone/{zone}` (`sensors`, `location_type`) |
 | `app/Http/Requests/Api/WeatherStation/V2/StoreSensorRequest.php` | Validación store sensor individual |
@@ -113,7 +117,7 @@ suelto, cada producto tiene el suyo.
 Un comando por producto (todos bajo `app/Console/Commands/AEMET/`) — ver
 [commands.md](commands.md) y
 [apis/aemet.md](apis/aemet.md#cadencia-de-cada-producto) para la cadencia
-completa de los 12.
+completa de los 13 productos.
 
 | Comando | Producto |
 |---------|----------|
@@ -121,6 +125,7 @@ completa de los 12.
 | `aemet:contamination` | Contaminación atmosférica |
 | `aemet:hourly-prediction` | Predicción horaria del municipio |
 | `aemet:daily-prediction` | Predicción diaria del municipio (resumen, hasta 7 días) |
+| `aemet:province-predictions` | Predicciones narrativas oficiales de las 8 provincias de Andalucía (hoy) y Cádiz (mañana) |
 | `aemet:beaches` | Predicción de playas |
 | `aemet:coast` | Predicción de costa |
 | `aemet:high-sea` | Alta mar |
@@ -183,6 +188,8 @@ Todos los sensores heredan estos campos:
 | POST | `/api/v2/weather-stations/{station}/{sensor}` | `ability:weatherstation:write` |
 | GET | `/api/v2/weather-station-official/cities/{city}` | `ability:weatherstation:read` |
 | GET | `/api/v2/weather-station-official/provinces/{province}` | `ability:weatherstation:read` |
+| GET | `/api/v2/weather-station-official/provinces/{province}/narrative` | `ability:weatherstation:read` |
+| GET | `/api/v2/weather-station-official/provinces/narratives` | `ability:weatherstation:read` |
 
 Las escrituras usan `throttle:api-store` y un token IoT ligado a su estación
 (`device:{id}`). Admiten la clave opcional `hardware_device_info` con el estado
@@ -459,4 +466,4 @@ Para permitir navegar a cualquier página del histórico (~3,4M de registros por
 
 ---
 
-> Creado: 2026-05-25 · Última revisión: 2026-11-23
+> Creado: 2026-05-25 · Última revisión: 2026-12-21

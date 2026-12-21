@@ -104,6 +104,15 @@ Schedule::command('aemet:daily-prediction')
     ->runInBackground()
     ->onFailure($warnOnFailure('aemet:daily-prediction'));
 
+// Predicciones narrativas por provincia (8 provincias de Andalucía hoy + Cádiz
+// mañana): 4 veces al día, espaciadas en segundo plano para cuidar la cuota.
+Schedule::command('aemet:province-predictions')
+    ->cron('15 1,7,13,19 * * *')
+    ->timezone('Europe/Madrid')
+    ->withoutOverlapping()
+    ->runInBackground()
+    ->onFailure($warnOnFailure('aemet:province-predictions'));
+
 // Costa: dos emisiones al día, mediodía y tarde.
 Schedule::command('aemet:coast')
     ->twiceDailyAt(12, 20, 10)

@@ -655,7 +655,7 @@ class AEMETService
 
     /**
      * La clave de caché es la PLANTILLA del endpoint, con los parámetros
-     * sustituidos: `/municipio/diaria/11015` y `/municipio/diaria/28079`
+     * sustituidos: `/municipio/diaria/11016` y `/municipio/diaria/28079`
      * comparten cubo.
      */
     private function quotaKey(string $endpoint): string

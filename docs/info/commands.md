@@ -119,8 +119,9 @@ de un número inventado.
 |---------|--------|----------|
 | `aemet:adverse-events` | Cada 30 min | Avisos de fenómenos adversos (CAP) |
 | `aemet:contamination` | Cada hora | Contaminación atmosférica |
-| `aemet:hourly-prediction` | Cada 3 h | Predicción horaria del municipio |
+| `aemet:hourly-prediction` | Cada 4 h | Predicción horaria del municipio |
 | `aemet:daily-prediction` | Cada 6 h | Predicción diaria del municipio (resumen, hasta 7 días) |
+| `aemet:province-predictions` | 01:15, 07:15, 13:15, 19:15 (`Europe/Madrid`) | Predicciones narrativas oficiales de las 8 provincias de Andalucía (hoy) y Cádiz (mañana); admite `--delay=` y `--no-delay` |
 | `aemet:beaches` | Diario | Predicción de playas |
 | `aemet:coast` | Diario | Predicción de costa |
 | `aemet:high-sea` | 08:15 | Alta mar |
@@ -508,4 +509,4 @@ worker de cola, sí.
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-11-23
+> Creado: 2026-05-26 · Última revisión: 2026-12-21

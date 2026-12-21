@@ -107,6 +107,13 @@ Route::prefix('weather-station-official')
         Route::get('/cities/{city}', [OfficialWeatherController::class, 'city'])
             ->name('api.v2.weather_station_official.cities.show');
 
+        // Va antes que `/provinces/{province}` para que «narratives» no se capture como provincia.
+        Route::get('/provinces/narratives', [OfficialWeatherController::class, 'narratives'])
+            ->name('api.v2.weather_station_official.provinces.narratives.index');
+
+        Route::get('/provinces/{province}/narrative', [OfficialWeatherController::class, 'provinceNarrative'])
+            ->name('api.v2.weather_station_official.provinces.narrative.show');
+
         Route::get('/provinces/{province}', [OfficialWeatherController::class, 'province'])
             ->name('api.v2.weather_station_official.provinces.show');
     });
