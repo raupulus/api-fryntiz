@@ -9,6 +9,9 @@ no versionada) y de `docs/info/` (documentación técnica de lo que existe).
 | Documento | Qué es | Cuándo |
 |-----------|--------|--------|
 | [`content-conteo-palabras-y-tiempo-lectura.md`](content-conteo-palabras-y-tiempo-lectura.md) | Guardar conteo de caracteres y/o palabras por página y exponer tiempo estimado de lectura en la API de Content | Sin fecha; no bloquea el despliegue |
+| [`calendario-autopublicaciones-cron.md`](calendario-autopublicaciones-cron.md) | Calendario de fechas especiales por plataforma con tarea cron para generar y publicar entradas anuales automáticamente (apoyado en IA multi-provider) | Sin fecha; no bloquea el despliegue |
 
-> Creado: 2026-08-30 · Última revisión: 2026-10-07
+---
+
+> Creado: 2026-08-30 · Última revisión: 2026-12-11
 
