@@ -1082,7 +1082,9 @@ class AEMETHelper
                 'rain_prob' => isset($rainProb['value']) && is_numeric($rainProb['value']) ? (int) $rainProb['value'] : null,
                 'snow_level' => (isset($snow['value']) && $snow['value'] !== '') ? (string) $snow['value'] : null,
                 'wind_direction' => (isset($wind['direccion']) && $wind['direccion'] !== '') ? (string) $wind['direccion'] : null,
-                'wind_speed' => isset($wind['velocidad']) && is_numeric($wind['velocidad']) ? (float) $wind['velocidad'] : null,
+                'wind_speed' => (self::hasWholeDayContent($wind) && isset($wind['velocidad']) && is_numeric($wind['velocidad']))
+                    ? (float) $wind['velocidad']
+                    : null,
                 'wind_gust' => isset($gust['value']) && is_numeric($gust['value']) ? (float) $gust['value'] : null,
                 'temperature_max' => $day['temperatura']['maxima'] ?? null,
                 'temperature_min' => $day['temperatura']['minima'] ?? null,
@@ -1103,8 +1105,9 @@ class AEMETHelper
      * El valor del día completo dentro de un array de tramos: prioriza el tramo
      * `periodo === '00-24'` cuando contiene datos reales y, si llega vacío (algo
      * habitual en el día actual una vez pasado el mediodía), cae en orden sobre
-     * los tramos restantes con contenido (`12-24` → `00-12` → `12-18` → `18-24`
-     * → `06-12` → `00-06`). Los días lejanos traen un único elemento sin `periodo`.
+     * los tramos restantes con contenido priorizando los más tardíos/vigentes
+     * (`12-24` → `18-24` → `12-18` → `00-12` → `06-12` → `00-06`). Los días
+     * lejanos traen un único elemento sin `periodo`.
      *
      * @param  array<int, array<string, mixed>>  $entries
      * @return array<string, mixed>
@@ -1127,7 +1130,7 @@ class AEMETHelper
             }
         }
 
-        $priorityPeriods = ['00-24', '12-24', '00-12', '12-18', '18-24', '06-12', '00-06'];
+        $priorityPeriods = ['00-24', '12-24', '18-24', '12-18', '00-12', '06-12', '00-06'];
 
         foreach ($priorityPeriods as $period) {
             if (isset($indexed[$period]) && self::hasWholeDayContent($indexed[$period])) {
@@ -1845,10 +1848,12 @@ class AEMETHelper
                             continue;
                         }
 
+                        $period = (string) $prediction['periodo'];
+
                         // # Aquí compruebo si es un rango u hora individual
-                        if (strlen($prediction['periodo']) == 4) {
-                            $startHour = (int) substr($prediction['periodo'], 0, 2);
-                            $endHour = (int) substr($prediction['periodo'], 2, 4);
+                        if (strlen($period) === 4) {
+                            $startHour = (int) substr($period, 0, 2);
+                            $endHour = (int) substr($period, 2, 4);
 
                             if ($startHour > $endHour) {
                                 $diffHours = (24 - $startHour) + $endHour;
@@ -1880,9 +1885,9 @@ class AEMETHelper
                                 }
                             }
 
-                        } elseif (strlen($prediction['periodo']) == 2) {
-                            $predictionStartAt = (clone $dayStartAt)->setHour((int) $prediction['periodo']);
-                            $predictionEndAt = (clone $dayStartAt)->setHour((int) $prediction['periodo'] + 1);
+                        } elseif (strlen($period) === 2) {
+                            $predictionStartAt = (clone $dayStartAt)->setHour((int) $period);
+                            $predictionEndAt = (clone $dayStartAt)->setHour((int) $period + 1);
                             $predictionStartAtString = $predictionStartAt->format('Y-m-d_H-i-s');
 
                             $dayFinalArray[$predictionStartAtString][$newAtt] = self::normalizeHourlyValue($newAtt, $prediction[$att]);

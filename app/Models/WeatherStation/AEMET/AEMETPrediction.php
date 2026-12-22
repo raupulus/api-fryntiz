@@ -7,6 +7,7 @@ namespace App\Models\WeatherStation\AEMET;
 use App\Models\BaseModels\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -134,18 +135,32 @@ class AEMETPrediction extends BaseModel
      */
     public static function saveFromApi(array $apiResponse): ?array
     {
-
         $response = [];
 
         foreach ($apiResponse as $element) {
-            if (self::isValid($element)) {
-                $response[] = self::updateOrCreate(
-                    [
-                        'start_at' => $element['start_at'],
-                    ],
-                    self::validation($element)->validated(),
-                );
+            if (! is_array($element)) {
+                continue;
             }
+
+            $validator = self::validation($element);
+
+            if ($validator->fails()) {
+                Log::warning('AEMET hourly prediction row skipped due to validation failure.', [
+                    'start_at' => $element['start_at'] ?? null,
+                    'errors' => $validator->errors()->toArray(),
+                ]);
+
+                continue;
+            }
+
+            $validated = $validator->validated();
+
+            $response[] = self::updateOrCreate(
+                [
+                    'start_at' => $validated['start_at'],
+                ],
+                $validated,
+            );
         }
 
         return count($response) ? $response : null;

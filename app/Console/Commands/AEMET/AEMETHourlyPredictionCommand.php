@@ -6,6 +6,7 @@ namespace App\Console\Commands\AEMET;
 
 use App\Console\Commands\AEMET\Concerns\ValidatesAemetPayload;
 use App\Models\WeatherStation\AEMET\AEMETPrediction;
+use App\Services\WeatherStation\OfficialWeatherService;
 use Illuminate\Console\Command;
 
 /**
@@ -27,6 +28,8 @@ class AEMETHourlyPredictionCommand extends Command
         $this->info('AEMET · predicción horaria: comenzando.');
 
         $this->guardedSave('prediccion_horaria', fn () => \AEMETHelper::getPredictionHourly(), [AEMETPrediction::class, 'saveFromApi']);
+
+        OfficialWeatherService::invalidateCache();
 
         $this->info('AEMET · predicción horaria: terminado.');
 

@@ -6,6 +6,7 @@ namespace App\Console\Commands\AEMET;
 
 use App\Console\Commands\AEMET\Concerns\ValidatesAemetPayload;
 use App\Models\WeatherStation\AEMET\AEMETStationObservation;
+use App\Services\WeatherStation\OfficialWeatherService;
 use Illuminate\Console\Command;
 
 /**
@@ -49,6 +50,8 @@ class AEMETStationObservationsCommand extends Command
                 [AEMETStationObservation::class, 'saveFromApi'],
             );
         }
+
+        OfficialWeatherService::invalidateCache();
 
         $this->info('AEMET · observación de estaciones: terminado.');
 

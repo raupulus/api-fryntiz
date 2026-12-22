@@ -16,9 +16,12 @@ use App\Models\WeatherStation\AEMET\AEMETPredictionBeach;
 use App\Models\WeatherStation\AEMET\AEMETProvincePrediction;
 use App\Models\WeatherStation\AEMET\AEMETStationObservation;
 use App\Models\WeatherStation\AEMET\AEMETUvi;
+use App\Models\WeatherStation\Light;
 use App\Models\WeatherStation\OpenMeteo\OpenMeteoMarineTide;
 use App\Models\WeatherStation\Pressure;
+use App\Models\WeatherStation\Temperature;
 use App\Models\WeatherStation\Wind;
+use App\Models\WeatherStation\WindDirection;
 use App\Support\WeatherStation\MoonPhase;
 use App\Support\WeatherStation\OfficialWeatherLocationCatalog;
 use App\Support\WeatherStation\SeaStateExtractor;
@@ -50,6 +53,19 @@ class OfficialWeatherService
      * presión barométrica como respaldo de `observation.pressure_hpa`.
      */
     private const LOCAL_PRESSURE_MAX_AGE_HOURS = 2;
+
+    /**
+     * Antigüedad máxima (en horas) para considerar válida una lectura exterior
+     * local (temperatura, viento, dirección y UV) dentro del bloque `weather`.
+     */
+    private const LOCAL_OUTDOOR_MAX_AGE_HOURS = 2;
+
+    /**
+     * Antigüedad máxima (en horas) para usar la observación convencional de
+     * AEMET como temperatura/viento actual dentro de `weather` antes de caer a
+     * la predicción horaria vigente.
+     */
+    private const AEMET_OBSERVATION_MAX_AGE_HOURS = 6;
 
     /**
      * Máximo de tramos horarios futuros expuestos en `hourly_forecast`.
@@ -259,14 +275,17 @@ class OfficialWeatherService
             ->first()
             ?? AEMETUvi::query()->latest('valid_date')->first();
 
-        $localZone = (string) $location['local_zone'];
-        $localReadings = $this->resolveLocalReadings($localZone);
+        $localZone = isset($location['local_zone']) && is_string($location['local_zone']) && trim($location['local_zone']) !== ''
+            ? trim($location['local_zone'])
+            : null;
+        $localReadings = $this->resolveRecentOutdoorReadings($localZone, $now);
+        $freshObservation = $this->isFreshObservation($observation, $now) ? $observation : null;
 
         $weather = $this->buildWeatherBlock(
             location: $location,
             daily: $daily,
             hourly: $hourly,
-            observation: $observation,
+            observation: $freshObservation,
             beach: $beach,
             uvi: $uvi,
             localReadings: $localReadings,
@@ -279,7 +298,7 @@ class OfficialWeatherService
         );
 
         $warnings = $this->buildWarningsBlock((string) $location['warning_zone_prefix']);
-        $dailyForecast = $this->buildDailyForecastBlock($todayDate);
+        $dailyForecast = $this->buildDailyForecastBlock($todayDate, $hourly, $freshObservation);
         $hourlyForecast = $this->buildHourlyForecastBlock($nowOfficial);
         $maritime = $this->buildMaritimeBlock($location, $nowOfficial);
 
@@ -354,22 +373,188 @@ class OfficialWeatherService
     }
 
     /**
-     * Obtiene las lecturas agregadas de las estaciones físicas locales si existen.
+     * Indica si una observación convencional de AEMET es lo bastante reciente
+     * como para usarse en el bloque `weather` antes de caer a la predicción horaria.
+     */
+    private function isFreshObservation(?AEMETStationObservation $observation, Carbon $nowUtc): bool
+    {
+        if ($observation?->observed_at === null) {
+            return false;
+        }
+
+        return $observation->observed_at
+            ->copy()
+            ->utc()
+            ->greaterThanOrEqualTo($nowUtc->copy()->subHours(self::AEMET_OBSERVATION_MAX_AGE_HOURS));
+    }
+
+    /**
+     * Obtiene lecturas recientes (<= 2 h) exclusivamente de estaciones físicas
+     * locales de EXTERIOR (`outdoor`). Nunca recurre a sensores de interior ni
+     * a lecturas caducadas.
+     *
+     * Prioriza las estaciones `outdoor` de `$localZone` y, si una magnitud no
+     * tiene dato reciente ahí, respalda con el resto de estaciones `outdoor`.
+     * Si `$localZone` es nulo/vacío, devuelve `null` para no mezclar estaciones
+     * ajenas en futuras localidades sin hardware propio.
      *
      * @return array<string, mixed>|null
      */
-    private function resolveLocalReadings(string $localZone): ?array
+    private function resolveRecentOutdoorReadings(?string $localZone, Carbon $nowUtc): ?array
     {
-        $readings = $this->weatherStationService->getZoneReadings($localZone, 'outdoor')
-            ?? $this->weatherStationService->getZoneReadings($localZone);
-
-        if ($readings !== null) {
-            return $readings;
+        if ($localZone === null || trim($localZone) === '') {
+            return null;
         }
 
-        $mainStation = $this->weatherStationService->resolveStation();
+        $cutoff = $nowUtc->copy()->subHours(self::LOCAL_OUTDOOR_MAX_AGE_HOURS);
 
-        return $mainStation ? $this->weatherStationService->getStationReadings($mainStation) : null;
+        $zoneOutdoorIds = $this->weatherStationService
+            ->getZoneStations($localZone, HardwareLocationTypeEnum::Outdoor->value)
+            ->pluck('id')
+            ->all();
+
+        $allOutdoorIds = HardwareDevice::weatherStations()
+            ->where('location_type', HardwareLocationTypeEnum::Outdoor->value)
+            ->pluck('id')
+            ->all();
+
+        if ($zoneOutdoorIds === [] && $allOutdoorIds === []) {
+            return null;
+        }
+
+        $temperature = $this->findRecentOutdoorTemperature($zoneOutdoorIds, $allOutdoorIds, $cutoff);
+        $windAverage = $this->findRecentOutdoorWindAverage($zoneOutdoorIds, $allOutdoorIds, $cutoff);
+        $windDirection = $this->findRecentOutdoorWindDirection($zoneOutdoorIds, $allOutdoorIds, $cutoff);
+        $uvIndex = $this->findRecentOutdoorUvIndex($zoneOutdoorIds, $allOutdoorIds, $cutoff);
+
+        if ($temperature === null && $windAverage === null && $windDirection === null && $uvIndex === null) {
+            return null;
+        }
+
+        return [
+            'temperature' => $temperature,
+            'wind' => [
+                'average' => $windAverage,
+                'direction' => $windDirection,
+            ],
+            'light' => [
+                'uv_index' => $uvIndex,
+            ],
+        ];
+    }
+
+    /**
+     * @param  list<int>  $zoneIds
+     * @param  list<int>  $fallbackIds
+     */
+    private function findRecentOutdoorTemperature(array $zoneIds, array $fallbackIds, Carbon $cutoff): ?float
+    {
+        foreach ([$zoneIds, $fallbackIds] as $ids) {
+            if ($ids === []) {
+                continue;
+            }
+
+            $reading = Temperature::query()
+                ->whereIn('hardware_device_id', $ids)
+                ->whereNotNull('value')
+                ->where('created_at', '>=', $cutoff)
+                ->latest('created_at')
+                ->latest('id')
+                ->first();
+
+            if ($reading !== null && is_numeric($reading->value)) {
+                return (float) $reading->value;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  list<int>  $zoneIds
+     * @param  list<int>  $fallbackIds
+     */
+    private function findRecentOutdoorWindAverage(array $zoneIds, array $fallbackIds, Carbon $cutoff): ?float
+    {
+        foreach ([$zoneIds, $fallbackIds] as $ids) {
+            if ($ids === []) {
+                continue;
+            }
+
+            $reading = Wind::query()
+                ->whereIn('hardware_device_id', $ids)
+                ->whereNotNull('average')
+                ->where('created_at', '>=', $cutoff)
+                ->latest('created_at')
+                ->latest('id')
+                ->first();
+
+            if ($reading !== null && is_numeric($reading->average)) {
+                return (float) $reading->average;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  list<int>  $zoneIds
+     * @param  list<int>  $fallbackIds
+     */
+    private function findRecentOutdoorWindDirection(array $zoneIds, array $fallbackIds, Carbon $cutoff): ?string
+    {
+        foreach ([$zoneIds, $fallbackIds] as $ids) {
+            if ($ids === []) {
+                continue;
+            }
+
+            $reading = WindDirection::query()
+                ->whereIn('hardware_device_id', $ids)
+                ->whereNotNull('direction')
+                ->where('direction', '!=', '')
+                ->whereRaw('UPPER(TRIM(direction)) != ?', ['N/A'])
+                ->where('created_at', '>=', $cutoff)
+                ->latest('created_at')
+                ->latest('id')
+                ->first();
+
+            if ($reading !== null && is_string($reading->direction)) {
+                $clean = trim($reading->direction);
+
+                if ($clean !== '' && mb_strtoupper($clean) !== 'N/A') {
+                    return $clean;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  list<int>  $zoneIds
+     * @param  list<int>  $fallbackIds
+     */
+    private function findRecentOutdoorUvIndex(array $zoneIds, array $fallbackIds, Carbon $cutoff): ?float
+    {
+        foreach ([$zoneIds, $fallbackIds] as $ids) {
+            if ($ids === []) {
+                continue;
+            }
+
+            $reading = Light::query()
+                ->whereIn('hardware_device_id', $ids)
+                ->whereNotNull('index')
+                ->where('created_at', '>=', $cutoff)
+                ->latest('created_at')
+                ->latest('id')
+                ->first();
+
+            if ($reading !== null && is_numeric($reading->index)) {
+                return (float) $reading->index;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -432,7 +617,11 @@ class OfficialWeatherService
             ? (float) $beach->water_temperature
             : null;
 
-        $sourcePrefix = $hasLocalTemp
+        $hasLocalWind = isset($localReadings['wind']['average']) && is_numeric($localReadings['wind']['average']);
+        $hasLocalWindDirection = ! empty($localReadings['wind']['direction']) && is_string($localReadings['wind']['direction']);
+        $hasLocalData = $hasLocalTemp || $hasLocalWind || $hasLocalWindDirection;
+
+        $sourcePrefix = $hasLocalData
             ? 'Estación Meteorológica Chipiona + AEMET OpenData'
             : 'AEMET OpenData';
 
@@ -463,7 +652,7 @@ class OfficialWeatherService
      */
     private function buildObservationBlock(
         ?AEMETStationObservation $observation,
-        string $localZone,
+        ?string $localZone,
         Carbon $nowUtc,
     ): ?array {
         if ($observation === null) {
@@ -520,7 +709,7 @@ class OfficialWeatherService
      */
     private function resolveObservationPressure(
         AEMETStationObservation $observation,
-        string $localZone,
+        ?string $localZone,
         Carbon $nowUtc,
     ): array {
         if ($observation->pressure !== null) {
@@ -559,10 +748,14 @@ class OfficialWeatherService
      * del mismo tipo si la zona no dispone de barómetro.
      */
     private function findRecentLocalPressure(
-        string $localZone,
+        ?string $localZone,
         HardwareLocationTypeEnum $locationType,
         Carbon $nowUtc,
     ): ?float {
+        if ($localZone === null || trim($localZone) === '') {
+            return null;
+        }
+
         $cutoff = $nowUtc->copy()->subHours(self::LOCAL_PRESSURE_MAX_AGE_HOURS);
 
         $zoneStationIds = $this->weatherStationService
@@ -680,24 +873,61 @@ class OfficialWeatherService
     /**
      * Construye el bloque `daily_forecast` con la serie diaria desde hoy (hasta 7 días).
      *
+     * Para el día actual (`$todayDate`), aplica un fallback defensivo hacia la
+     * predicción horaria vigente (`$hourly`) y la observación AEMET reciente
+     * (`$freshObservation`) si AEMET entregó vacíos los tramos del día en curso.
+     *
      * @return list<array<string, mixed>>
      */
-    private function buildDailyForecastBlock(string $todayDate): array
-    {
+    private function buildDailyForecastBlock(
+        string $todayDate,
+        ?AEMETPrediction $hourly = null,
+        ?AEMETStationObservation $freshObservation = null,
+    ): array {
         $days = AEMETDailyPrediction::query()
             ->whereDate('date', '>=', $todayDate)
             ->orderBy('date')
             ->limit(self::DAILY_FORECAST_LIMIT)
             ->get();
 
-        return $days->map(function (AEMETDailyPrediction $day): array {
-            $cardinal = ($day->wind_direction !== null && trim($day->wind_direction) !== '')
-                ? $this->normalizeSpanishCardinal($day->wind_direction)
-                : null;
-
+        return $days->map(function (AEMETDailyPrediction $day) use ($todayDate, $hourly, $freshObservation): array {
             $dateString = $day->date instanceof Carbon
                 ? $day->date->toDateString()
                 : Carbon::parse((string) $day->date)->toDateString();
+
+            $isToday = $dateString === $todayDate;
+
+            $skyState = ($day->sky_status !== null && trim($day->sky_status) !== '')
+                ? $day->sky_status
+                : ($isToday && $hourly?->sky_status !== null && trim($hourly->sky_status) !== '' ? $hourly->sky_status : null);
+
+            $skyStateCode = ($day->sky_status_code !== null && trim($day->sky_status_code) !== '')
+                ? $day->sky_status_code
+                : ($isToday && $hourly?->sky_status_code !== null && trim($hourly->sky_status_code) !== '' ? $hourly->sky_status_code : null);
+
+            $rawCardinal = ($day->wind_direction !== null && trim($day->wind_direction) !== '')
+                ? $this->normalizeSpanishCardinal($day->wind_direction)
+                : null;
+
+            $cardinal = $rawCardinal;
+            $windSpeedKmh = $day->wind_speed !== null ? round((float) $day->wind_speed, 1) : null;
+
+            // Compatibilidad con filas antiguas donde `direccion` vino vacía y `velocidad` quedó en 0.0.
+            if ($rawCardinal === null && $windSpeedKmh === 0.0) {
+                $windSpeedKmh = null;
+            }
+
+            if ($isToday && $cardinal === null && $freshObservation?->wind_direction !== null) {
+                $cardinal = $this->degreesToSpanishCardinal((float) $freshObservation->wind_direction);
+            }
+
+            if ($isToday && $windSpeedKmh === null && $freshObservation?->wind_speed !== null) {
+                $windSpeedKmh = Wind::msToKmh($freshObservation->wind_speed);
+            }
+
+            $rainProb = $day->rain_prob !== null
+                ? max(0, min(100, (int) $day->rain_prob))
+                : ($isToday && $hourly?->rain_prob !== null ? max(0, min(100, (int) $hourly->rain_prob)) : null);
 
             $elaborated = $this->parseOfficialTimestamp($day->getRawOriginal('elaborated_at') ?? $day->elaborated_at);
 
@@ -705,12 +935,12 @@ class OfficialWeatherService
                 'date' => $dateString,
                 'temp_min' => $day->temperature_min !== null ? round((float) $day->temperature_min, 1) : null,
                 'temp_max' => $day->temperature_max !== null ? round((float) $day->temperature_max, 1) : null,
-                'sky_state' => $day->sky_status,
-                'sky_state_code' => $day->sky_status_code,
-                'rain_prob' => $day->rain_prob !== null ? max(0, min(100, (int) $day->rain_prob)) : null,
+                'sky_state' => $skyState,
+                'sky_state_code' => $skyStateCode,
+                'rain_prob' => $rainProb,
                 'wind_direction' => $cardinal,
                 'wind_direction_label' => $cardinal !== null ? $this->formatWindDirectionLabel($cardinal) : null,
-                'wind_speed_kmh' => $day->wind_speed !== null ? round((float) $day->wind_speed, 1) : null,
+                'wind_speed_kmh' => $windSpeedKmh,
                 'wind_gust_kmh' => $day->wind_gust !== null ? round((float) $day->wind_gust, 1) : null,
                 'uv_max' => $day->uv_max !== null ? (int) $day->uv_max : null,
                 'humidity_min' => $day->humidity_min !== null ? round((float) $day->humidity_min, 1) : null,
@@ -899,7 +1129,10 @@ class OfficialWeatherService
         ?AEMETStationObservation $observation,
         ?AEMETDailyPrediction $daily,
     ): string {
-        if (! empty($localReadings['wind']['direction']) && is_string($localReadings['wind']['direction'])) {
+        if (! empty($localReadings['wind']['direction'])
+            && is_string($localReadings['wind']['direction'])
+            && mb_strtoupper(trim($localReadings['wind']['direction'])) !== 'N/A'
+        ) {
             return $this->normalizeSpanishCardinal($localReadings['wind']['direction']);
         }
 

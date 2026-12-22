@@ -7,6 +7,7 @@ namespace App\Models\WeatherStation\AEMET;
 use App\Models\BaseModels\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -104,8 +105,25 @@ class AEMETDailyPrediction extends BaseModel
     }
 
     /**
+     * Campos del día actual que AEMET suele vaciar en las emisiones vespertinas
+     * o nocturnas; si ya existía un valor válido guardado para la misma fecha,
+     * no se sobrescribe con `null`.
+     *
+     * @var list<string>
+     */
+    private const PRESERVE_WHEN_NULL = [
+        'sky_status',
+        'sky_status_code',
+        'wind_direction',
+        'wind_speed',
+        'wind_gust',
+        'rain_prob',
+    ];
+
+    /**
      * Recibe las filas ya parseadas (una por día, hasta 7 por sondeo) y las
-     * guarda. Un sondeo repetido sobre el mismo día actualiza, no duplica.
+     * guarda. Un sondeo repetido sobre el mismo día actualiza, no duplica,
+     * preservando datos válidos previos cuando el boletín nocturno vacía hoy.
      *
      * @param  array<int, array<string, mixed>>  $rows
      * @return array<int, self>
@@ -115,14 +133,41 @@ class AEMETDailyPrediction extends BaseModel
         $result = [];
 
         foreach ($rows as $row) {
-            if (! self::isValid($row)) {
+            if (! is_array($row)) {
                 continue;
             }
 
-            $result[] = self::updateOrCreate(
-                ['date' => $row['date']],
-                self::validation($row)->validated(),
-            );
+            $validator = self::validation($row);
+
+            if ($validator->fails()) {
+                Log::warning('AEMET daily prediction row skipped due to validation failure.', [
+                    'date' => $row['date'] ?? null,
+                    'errors' => $validator->errors()->toArray(),
+                ]);
+
+                continue;
+            }
+
+            $validated = $validator->validated();
+            $dateKey = Carbon::parse((string) $validated['date'])->toDateString();
+
+            $existing = self::query()->whereDate('date', $dateKey)->first();
+
+            if ($existing !== null) {
+                foreach (self::PRESERVE_WHEN_NULL as $field) {
+                    if (($validated[$field] ?? null) === null && $existing->{$field} !== null) {
+                        unset($validated[$field]);
+                    }
+                }
+
+                $existing->fill($validated);
+                $existing->save();
+                $result[] = $existing;
+
+                continue;
+            }
+
+            $result[] = self::create($validated);
         }
 
         return $result;

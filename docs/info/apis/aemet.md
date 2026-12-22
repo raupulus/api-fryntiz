@@ -133,7 +133,7 @@ cuota.
 |---|---|---|---|
 | Avisos adversos (CAP) | `aemet:adverse-events` | cada 30 min | 20 min |
 | Contaminación | `aemet:contamination` | cada hora | 1 h |
-| Predicción horaria | `aemet:hourly-prediction` | cada 3 h | 3 h |
+| Predicción horaria | `aemet:hourly-prediction` | cada 4 h | 3 h |
 | Predicción diaria | `aemet:daily-prediction` | cada 6 h | 3 h |
 | Predicciones provinciales (Andalucía) | `aemet:province-predictions` | 4 veces/día (`01:15, 07:15, 13:15, 19:15`) | 6 h |
 | Predicción de playas | `aemet:beaches` | diario | 6 h |

@@ -6,6 +6,7 @@ namespace App\Console\Commands\AEMET;
 
 use App\Console\Commands\AEMET\Concerns\ValidatesAemetPayload;
 use App\Models\WeatherStation\AEMET\AEMETDailyPrediction;
+use App\Services\WeatherStation\OfficialWeatherService;
 use Illuminate\Console\Command;
 
 /**
@@ -25,6 +26,8 @@ class AEMETDailyPredictionCommand extends Command
         $this->info('AEMET · predicción diaria: comenzando.');
 
         $this->guardedSave('daily-prediction', fn () => \AEMETHelper::getDailyPrediction(), [AEMETDailyPrediction::class, 'saveFromApi']);
+
+        OfficialWeatherService::invalidateCache();
 
         $this->info('AEMET · predicción diaria: terminado.');
 

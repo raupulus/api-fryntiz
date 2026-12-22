@@ -6,6 +6,7 @@ namespace Tests\Feature\Console;
 
 use App\Models\WeatherStation\AEMET\AEMETDailyPrediction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -220,5 +221,114 @@ class AemetDailyPredictionCommandTest extends TestCase
         $this->artisan('aemet:daily-prediction')->assertExitCode(0);
 
         $this->assertSame(3, AEMETDailyPrediction::count());
+    }
+
+    #[Test]
+    public function evening_fallback_prefers_18_24_over_past_tramos_and_preserves_previous_values_when_night_bulletin_is_empty(): void
+    {
+        $eveningBody = json_encode([[
+            'elaborado' => '2026-12-21T16:45:11',
+            'nombre' => 'Chipiona',
+            'provincia' => 'Cádiz',
+            'prediccion' => [
+                'dia' => [[
+                    'probPrecipitacion' => [
+                        ['value' => 15, 'periodo' => '00-24'],
+                    ],
+                    'cotaNieveProv' => [['value' => '', 'periodo' => '00-24']],
+                    'estadoCielo' => [
+                        ['value' => '', 'periodo' => '00-24', 'descripcion' => ''],
+                        ['value' => '11', 'periodo' => '00-12', 'descripcion' => 'Despejado'],
+                        ['value' => '', 'periodo' => '12-24', 'descripcion' => ''],
+                        ['value' => '13', 'periodo' => '12-18', 'descripcion' => 'Intervalos nubosos'],
+                        ['value' => '14', 'periodo' => '18-24', 'descripcion' => 'Nuboso'],
+                    ],
+                    'viento' => [
+                        ['direccion' => '', 'velocidad' => 0, 'periodo' => '00-24'],
+                        ['direccion' => 'E', 'velocidad' => 10, 'periodo' => '00-12'],
+                        ['direccion' => '', 'velocidad' => 0, 'periodo' => '12-24'],
+                        ['direccion' => 'SE', 'velocidad' => 15, 'periodo' => '12-18'],
+                        ['direccion' => 'O', 'velocidad' => 20, 'periodo' => '18-24'],
+                    ],
+                    'rachaMax' => [['value' => '', 'periodo' => '00-24']],
+                    'temperatura' => ['maxima' => 16, 'minima' => 11],
+                    'sensTermica' => ['maxima' => 16, 'minima' => 11],
+                    'humedadRelativa' => ['maxima' => 85, 'minima' => 60],
+                    'uvMax' => 2,
+                    'fecha' => '2026-12-21T00:00:00',
+                ]],
+            ],
+        ]]);
+
+        $this->fakeDailyPrediction((string) $eveningBody);
+        $this->artisan('aemet:daily-prediction')->assertExitCode(0);
+
+        $day = AEMETDailyPrediction::whereDate('date', '2026-12-21')->first();
+        $this->assertNotNull($day);
+        $this->assertSame('Nuboso', $day->sky_status);
+        $this->assertSame('14', $day->sky_status_code);
+        $this->assertSame('O', $day->wind_direction);
+        $this->assertSame(20.0, $day->wind_speed);
+
+        // Ahora llega un boletín nocturno con todos los tramos de cielo y viento vacíos:
+        // no debe sobrescribir con null ni con wind_speed=0 los valores válidos previos.
+        $emptyNightBody = json_encode([[
+            'elaborado' => '2026-12-21T22:10:00',
+            'nombre' => 'Chipiona',
+            'provincia' => 'Cádiz',
+            'prediccion' => [
+                'dia' => [[
+                    'probPrecipitacion' => [['value' => '', 'periodo' => '00-24']],
+                    'cotaNieveProv' => [['value' => '', 'periodo' => '00-24']],
+                    'estadoCielo' => [['value' => '', 'periodo' => '00-24', 'descripcion' => '']],
+                    'viento' => [['direccion' => '', 'velocidad' => 0, 'periodo' => '00-24']],
+                    'rachaMax' => [['value' => '', 'periodo' => '00-24']],
+                    'temperatura' => ['maxima' => 16, 'minima' => 11],
+                    'sensTermica' => ['maxima' => 16, 'minima' => 11],
+                    'humedadRelativa' => ['maxima' => 85, 'minima' => 60],
+                    'fecha' => '2026-12-21T00:00:00',
+                ]],
+            ],
+        ]]);
+
+        Http::swap(new Factory);
+        $this->fakeDailyPrediction((string) $emptyNightBody);
+        $this->artisan('aemet:daily-prediction')->assertExitCode(0);
+
+        $day->refresh();
+        $this->assertSame('Nuboso', $day->sky_status);
+        $this->assertSame('14', $day->sky_status_code);
+        $this->assertSame('O', $day->wind_direction);
+        $this->assertSame(20.0, $day->wind_speed);
+        $this->assertSame(15, $day->rain_prob);
+
+        // Y en un día nuevo donde todos los tramos de viento vengan vacíos, `wind_speed` queda null (no 0.0)
+        $emptyNewDayBody = json_encode([[
+            'elaborado' => '2026-12-22T22:10:00',
+            'nombre' => 'Chipiona',
+            'provincia' => 'Cádiz',
+            'prediccion' => [
+                'dia' => [[
+                    'probPrecipitacion' => [['value' => '', 'periodo' => '00-24']],
+                    'cotaNieveProv' => [['value' => '', 'periodo' => '00-24']],
+                    'estadoCielo' => [['value' => '', 'periodo' => '00-24', 'descripcion' => '']],
+                    'viento' => [['direccion' => '', 'velocidad' => 0, 'periodo' => '00-24']],
+                    'rachaMax' => [['value' => '', 'periodo' => '00-24']],
+                    'temperatura' => ['maxima' => 17, 'minima' => 10],
+                    'sensTermica' => ['maxima' => 17, 'minima' => 10],
+                    'humedadRelativa' => ['maxima' => 80, 'minima' => 55],
+                    'fecha' => '2026-12-22T00:00:00',
+                ]],
+            ],
+        ]]);
+
+        Http::swap(new Factory);
+        $this->fakeDailyPrediction((string) $emptyNewDayBody);
+        $this->artisan('aemet:daily-prediction')->assertExitCode(0);
+
+        $emptyDay = AEMETDailyPrediction::whereDate('date', '2026-12-22')->first();
+        $this->assertNotNull($emptyDay);
+        $this->assertNull($emptyDay->wind_direction);
+        $this->assertNull($emptyDay->wind_speed);
     }
 }

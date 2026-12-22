@@ -118,4 +118,77 @@ class AemetHourlyPredictionCommandTest extends TestCase
         $this->assertNull($row->rain);
         $this->assertEquals(19.0, (float) $row->temperature);
     }
+
+    #[Test]
+    public function it_persists_all_24_consecutive_day_and_night_hours_without_dropping_numeric_sky_codes(): void
+    {
+        config(['aemet.api_key' => 'test-key']);
+
+        $dataUrl = 'https://opendata.aemet.es/opendata/sh/fake-hourly-24h';
+        $estadoCielo = [];
+        $temperatura = [];
+        $humedad = [];
+
+        for ($hour = 0; $hour < 24; $hour++) {
+            $period = str_pad((string) $hour, 2, '0', STR_PAD_LEFT);
+            $isDaylight = $hour >= 9 && $hour <= 18;
+
+            $estadoCielo[] = [
+                'value' => $isDaylight ? '12' : '12n',
+                'periodo' => $period,
+                'descripcion' => 'Poco nuboso',
+            ];
+            $temperatura[] = [
+                'value' => (string) (10 + ($hour % 8)),
+                'periodo' => $period,
+            ];
+            $humedad[] = [
+                'value' => '70',
+                'periodo' => $period,
+            ];
+        }
+
+        $body = json_encode([[
+            'elaborado' => '2026-12-21T16:00:00',
+            'nombre' => 'Chipiona',
+            'provincia' => 'Cádiz',
+            'prediccion' => [
+                'dia' => [[
+                    'fecha' => '2026-12-22T00:00:00',
+                    'orto' => '08:28',
+                    'ocaso' => '18:10',
+                    'estadoCielo' => $estadoCielo,
+                    'temperatura' => $temperatura,
+                    'humedadRelativa' => $humedad,
+                    'probPrecipitacion' => [
+                        ['value' => '0', 'periodo' => '0006'],
+                        ['value' => '10', 'periodo' => '0612'],
+                        ['value' => '15', 'periodo' => '1218'],
+                        ['value' => '5', 'periodo' => '1824'],
+                    ],
+                ]],
+            ],
+        ]]);
+
+        Http::fake([
+            'https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/11016' => Http::response(
+                json_encode(['descripcion' => 'exito', 'estado' => 200, 'datos' => $dataUrl]),
+                200,
+                ['Content-Type' => 'application/json']
+            ),
+            $dataUrl => Http::response($body, 200, ['Content-Type' => 'application/json;charset=ISO-8859-15']),
+        ]);
+
+        $this->artisan('aemet:hourly-prediction')->assertExitCode(0);
+
+        $rows = AEMETPrediction::query()
+            ->whereDate('day_start_at', '2026-12-22')
+            ->orderBy('start_at')
+            ->get();
+
+        $this->assertCount(24, $rows);
+        $this->assertSame('12', $rows[9]->sky_status_code);
+        $this->assertSame('12', $rows[18]->sky_status_code);
+        $this->assertSame('12n', $rows[19]->sky_status_code);
+    }
 }

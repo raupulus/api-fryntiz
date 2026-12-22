@@ -1078,4 +1078,195 @@ class OfficialWeatherTest extends ApiTestCase
         $this->assertEquals(1016.2, $response->json('data.observation.pressure_hpa'));
         $this->assertSame('local_indoor', $response->json('data.observation.pressure_source'));
     }
+
+    #[Test]
+    public function weather_ignores_indoor_and_stale_outdoor_sensors_and_falls_back_to_fresh_observation_then_hourly(): void
+    {
+        $type = HardwareType::firstOrCreate(['name' => HardwareType::WEATHER_STATION]);
+
+        // Estación exterior caducada (> 2h) con lectura vieja de 22.8 °C y viento de Levante
+        $staleOutdoor = HardwareDevice::create([
+            'hardware_type_id' => $type->id,
+            'name' => 'Esp32 D1 WS',
+            'location_type' => 'outdoor',
+            'zone' => 'Chipiona1',
+        ]);
+        Temperature::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'value' => 22.8,
+            'created_at' => now()->subDays(10),
+        ]);
+        Wind::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'speed' => 8.0,
+            'average' => 8.0,
+            'min' => 5.0,
+            'max' => 10.0,
+            'created_at' => now()->subDays(10),
+        ]);
+        WindDirection::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'direction' => 'E',
+            'grades' => 90,
+            'created_at' => now()->subDays(10),
+        ]);
+
+        // Estación interior reciente (23.1 °C) — nunca debe entrar en `weather.current_temp`
+        $freshIndoor = HardwareDevice::create([
+            'hardware_type_id' => $type->id,
+            'name' => 'Salón',
+            'location_type' => 'indoor',
+            'zone' => 'Chipiona',
+        ]);
+        Temperature::create([
+            'hardware_device_id' => $freshIndoor->id,
+            'value' => 23.1,
+            'created_at' => now()->subMinutes(5),
+        ]);
+
+        // Observación AEMET reciente (14.3 °C, Poniente 3 m/s = 10.8 km/h)
+        $observation = AEMETStationObservation::create([
+            'station_zone' => 'chipiona_eca',
+            'station_id' => '5906X',
+            'station_name' => 'CHIPIONA ECA',
+            'observed_at' => now()->subMinutes(40),
+            'temperature' => 14.3,
+            'wind_speed' => 3.0,
+            'wind_direction' => 270.0,
+        ]);
+
+        // Predicción horaria vigente (16.5 °C)
+        AEMETPrediction::create([
+            'city' => 'Chipiona',
+            'province' => 'Cádiz',
+            'sky_status' => 'Despejado',
+            'sky_status_code' => '11',
+            'temperature' => 16.5,
+            'rain_prob' => 0,
+            'sunrise' => '2026-12-21 08:27:00',
+            'sunset' => '2026-12-21 18:09:00',
+            'start_at' => '2026-12-21 11:00:00',
+            'end_at' => '2026-12-21 12:00:00',
+            'day_start_at' => '2026-12-21 00:00:00',
+            'day_end_at' => '2026-12-21 23:59:59',
+        ]);
+
+        // Caso 1: ignora exterior vieja e interior fresca -> cae a observación AEMET reciente
+        $res1 = $this->getJson($this->apiUrl('weather-station-official/cities/chipiona'), $this->readHeaders());
+        $this->assertSuccessResponse($res1);
+        $this->assertSame('AEMET OpenData (11016)', $res1->json('data.weather.source'));
+        $this->assertSame(14.3, $res1->json('data.weather.current_temp'));
+        $this->assertSame('Poniente (O)', $res1->json('data.weather.wind_direction'));
+        $this->assertSame('Despejado con brisa atlántica de Poniente', $res1->json('data.weather.sky_state'));
+
+        // Caso 2: si también caduca la observación AEMET (> 6h) -> `weather` cae a `hourly`, `observation` conserva el dato
+        $observation->update(['observed_at' => now()->subHours(8)]);
+        OfficialWeatherService::invalidateCache();
+
+        $res2 = $this->getJson($this->apiUrl('weather-station-official/cities/chipiona'), $this->readHeaders());
+        $this->assertSuccessResponse($res2);
+        $this->assertSame(16.5, $res2->json('data.weather.current_temp'));
+        $this->assertSame(14.3, $res2->json('data.observation.temp'));
+
+        // Caso 3: estación exterior fresca en otra zona con 0.0 °C, calma 0.0 m/s y dirección "N/A"
+        Temperature::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'value' => 0.0,
+            'created_at' => now()->subMinutes(10),
+        ]);
+        Wind::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'speed' => 0.0,
+            'average' => 0.0,
+            'min' => 0.0,
+            'max' => 0.0,
+            'created_at' => now()->subMinutes(10),
+        ]);
+        WindDirection::create([
+            'hardware_device_id' => $staleOutdoor->id,
+            'direction' => 'N/A',
+            'grades' => 0,
+            'created_at' => now()->subMinutes(10),
+        ]);
+        OfficialWeatherService::invalidateCache();
+
+        $res3 = $this->getJson($this->apiUrl('weather-station-official/cities/chipiona'), $this->readHeaders());
+        $this->assertSuccessResponse($res3);
+        $this->assertSame('Estación Meteorológica Chipiona + AEMET OpenData (11016)', $res3->json('data.weather.source'));
+        $this->assertEquals(0.0, $res3->json('data.weather.current_temp'));
+        $this->assertEquals(0.0, $res3->json('data.weather.wind_speed_kmh'));
+        $this->assertNotSame('N/A (N/A)', $res3->json('data.weather.wind_direction'));
+    }
+
+    #[Test]
+    public function daily_forecast_today_falls_back_to_hourly_and_observation_when_aemet_daily_fields_are_empty(): void
+    {
+        // Hoy con tramos vacíos (simulando fila antigua pre-fix con sky_status=null, wind_direction=null, wind_speed=0)
+        AEMETDailyPrediction::create([
+            'date' => '2026-12-21',
+            'sky_status' => null,
+            'sky_status_code' => null,
+            'rain_prob' => null,
+            'wind_direction' => null,
+            'wind_speed' => 0.0,
+            'temperature_min' => 11.0,
+            'temperature_max' => 16.0,
+            'elaborated_at' => '2026-12-21 16:45:11',
+        ]);
+
+        // Mañana también con null para comprobar que el fallback NO contamina días futuros
+        AEMETDailyPrediction::create([
+            'date' => '2026-12-22',
+            'sky_status' => null,
+            'sky_status_code' => null,
+            'wind_direction' => null,
+            'wind_speed' => null,
+            'temperature_min' => 10.0,
+            'temperature_max' => 17.0,
+            'elaborated_at' => '2026-12-21 16:45:11',
+        ]);
+
+        AEMETPrediction::create([
+            'city' => 'Chipiona',
+            'province' => 'Cádiz',
+            'sky_status' => 'Poco nuboso',
+            'sky_status_code' => '12',
+            'temperature' => 15.0,
+            'rain_prob' => 20,
+            'sunrise' => '2026-12-21 08:27:00',
+            'sunset' => '2026-12-21 18:09:00',
+            'start_at' => '2026-12-21 11:00:00',
+            'end_at' => '2026-12-21 12:00:00',
+            'day_start_at' => '2026-12-21 00:00:00',
+            'day_end_at' => '2026-12-21 23:59:59',
+        ]);
+
+        AEMETStationObservation::create([
+            'station_zone' => 'chipiona_eca',
+            'station_id' => '5906X',
+            'observed_at' => now()->subMinutes(30),
+            'temperature' => 14.3,
+            'wind_speed' => 4.0, // 14.4 km/h
+            'wind_direction' => 270.0, // Poniente (O)
+        ]);
+
+        $response = $this->getJson($this->apiUrl('weather-station-official/cities/chipiona'), $this->readHeaders());
+
+        $this->assertSuccessResponse($response);
+
+        $today = $response->json('data.daily_forecast.0');
+        $this->assertSame('2026-12-21', $today['date']);
+        $this->assertSame('Poco nuboso', $today['sky_state']);
+        $this->assertSame('12', $today['sky_state_code']);
+        $this->assertSame(20, $today['rain_prob']);
+        $this->assertSame('O', $today['wind_direction']);
+        $this->assertSame('Poniente (O)', $today['wind_direction_label']);
+        $this->assertEquals(14.4, $today['wind_speed_kmh']);
+
+        $tomorrow = $response->json('data.daily_forecast.1');
+        $this->assertSame('2026-12-22', $tomorrow['date']);
+        $this->assertNull($tomorrow['sky_state']);
+        $this->assertNull($tomorrow['wind_direction']);
+        $this->assertNull($tomorrow['wind_speed_kmh']);
+    }
 }
