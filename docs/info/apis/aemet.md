@@ -287,13 +287,19 @@ se pregunta es «¿hay aviso en mi zona?».
 | `polygons` | Lista de polígonos, pares `lat,lon`. **Al revés que GeoJSON** |
 | `others_fields_json` | Lo que AEMET mande y no esté contemplado, incluidos `senderName`, `web` y `contact` —que son los metadatos de procedencia que la nota legal obliga a conservar— |
 
-### Filtrar por `expires_at`, siempre
+### Filtrar por `expires_at` y reconciliar sustituciones (`superseded_at`)
 
 AEMET **no emite `Cancel`**. Para retirar un aviso manda otro de nivel amarillo
-**que nace caducado** (`expires` = `sent`). Si te fías de `msg_type` verás un
-`Update` amarillo y enseñarás un aviso que ya no existe.
+**que nace caducado** (`expires` = `sent`), y cuando **actualiza** o **retira**
+un aviso que aún no había caducado emite un nuevo `<identifier>` y elimina el
+XML antiguo del paquete `.tar`.
 
-Para eso está `AEMETAdverseEvents::current()`.
+Por eso `aemet:adverse-events` distingue un error de red/formato (`null`, donde
+no toca los avisos activos) de un `.tar` válido (incluso vacío `[]`), donde
+`AEMETAdverseEvents::syncFromApi()` marca con `superseded_at` los avisos de las
+zonas configuradas que han dejado de aparecer en el paquete vigente, conservando
+el histórico sin alterar `expires_at`. `AEMETAdverseEvents::current()` filtra
+automáticamente `superseded_at IS NULL` y `expires_at > now()`.
 
 ### Las horas no vienen todas igual
 
@@ -390,4 +396,4 @@ tail -f storage/logs/laravel-$(date +%Y-%m-%d).log | grep -i aemet
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-12-21
+> Creado: 2026-05-26 · Última revisión: 2026-12-23

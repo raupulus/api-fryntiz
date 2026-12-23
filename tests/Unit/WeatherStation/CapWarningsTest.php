@@ -310,5 +310,7 @@ class CapWarningsTest extends TestCase
     public function a_download_that_is_not_a_tar_does_not_blow_up(): void
     {
         $this->assertSame([], CapWarnings::fromTar('<html>503 Service Unavailable</html>'));
+        $this->assertNull(CapWarnings::tryFromTar('<html>503 Service Unavailable</html>'));
+        $this->assertSame([], CapWarnings::tryFromTar($this->tarFixture(['leeme.txt' => 'sin avisos'])));
     }
 }

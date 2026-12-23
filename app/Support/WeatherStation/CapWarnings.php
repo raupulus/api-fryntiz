@@ -67,6 +67,21 @@ final class CapWarnings
      */
     public static function fromTar(string $bytes): array
     {
+        return self::tryFromTar($bytes) ?? [];
+    }
+
+    /**
+     * Lee el paquete distinguiendo fallo de formato/extracción (`null`) de un
+     * paquete válido que no contiene avisos para nuestras zonas (`[]`).
+     *
+     * Esta distinción permite reconciliar el snapshot vigente en base de datos
+     * sin retirar avisos activos cuando AEMET devuelve un error o cuerpo corrupto.
+     *
+     * @param  string  $bytes  Contenido del `tar`, sin tocar.
+     * @return list<array<string,mixed>>|null
+     */
+    public static function tryFromTar(string $bytes): ?array
+    {
         // Si AEMET o un proxy entrega el paquete comprimido en gzip (magic bytes 1f 8b),
         // lo descomprimimos antes de validar la firma POSIX ustar del tar.
         if (str_starts_with($bytes, "\x1f\x8b")) {
@@ -77,7 +92,7 @@ final class CapWarnings
                     'bytes' => strlen($bytes),
                 ]);
 
-                return [];
+                return null;
             }
 
             $bytes = $inflated;
@@ -88,7 +103,7 @@ final class CapWarnings
                 'bytes' => strlen($bytes),
             ]);
 
-            return [];
+            return null;
         }
 
         // Un directorio por ejecución: dos comandos solapados escribiendo en el
@@ -102,14 +117,14 @@ final class CapWarnings
                 'directory' => $directory,
             ]);
 
-            return [];
+            return null;
         }
 
         try {
             if (file_put_contents($archivePath, $bytes) === false) {
                 Log::error('AEMET warnings: failed to write temporary tar archive.');
 
-                return [];
+                return null;
             }
 
             $tar = new PharData($archivePath);
@@ -133,7 +148,7 @@ final class CapWarnings
         } catch (Throwable $e) {
             Log::error('AEMET warnings: failed to read tar archive.', ['message' => $e->getMessage()]);
 
-            return [];
+            return null;
         } finally {
             // Pase lo que pase, no se deja basura: el paquete nacional son
             // 3,4 MB y esto corre cada media hora.

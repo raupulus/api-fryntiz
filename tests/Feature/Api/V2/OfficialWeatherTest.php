@@ -1005,6 +1005,22 @@ class OfficialWeatherTest extends ApiTestCase
             'read_at' => now()->subHour(),
         ]);
 
+        // Aviso sustituido por un paquete posterior con expires_at aún futuro -> debe descartarse
+        AEMETAdverseEvents::create([
+            'identifier' => 'id-superseded',
+            'name' => 'Litoral gaditano',
+            'slug' => 'litoral_gaditano',
+            'geocode' => '611103',
+            'status' => 'Actual',
+            'msg_type' => 'Update',
+            'severity' => 'Moderate',
+            'level' => 'amarillo',
+            'onset_at' => now()->subHour(),
+            'expires_at' => now()->addHours(4),
+            'superseded_at' => now()->subMinutes(10),
+            'read_at' => now()->subHours(5),
+        ]);
+
         // Fila horaria esqueleto (solo rain_prob, sin temperature ni sky_status) -> debe excluirse
         AEMETPrediction::create([
             'city' => 'Chipiona',

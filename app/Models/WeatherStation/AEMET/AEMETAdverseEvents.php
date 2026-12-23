@@ -52,6 +52,7 @@ use Illuminate\Support\Facades\Validator;
  * @property Carbon|null $effective_at
  * @property Carbon|null $onset_at
  * @property Carbon|null $expires_at
+ * @property Carbon|null $superseded_at Momento en que dejó de figurar en el último paquete vigente de AEMET
  * @property Carbon $read_at Emisión del aviso (`sent`), en UTC
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -89,7 +90,7 @@ class AEMETAdverseEvents extends BaseModel
         'response_type', 'probability', 'parameter',
         'headline', 'description', 'instruction',
         'polygons', 'others_fields_json',
-        'effective_at', 'onset_at', 'expires_at', 'read_at',
+        'effective_at', 'onset_at', 'expires_at', 'superseded_at', 'read_at',
     ];
 
     protected $casts = [
@@ -97,13 +98,15 @@ class AEMETAdverseEvents extends BaseModel
         'effective_at' => 'datetime',
         'onset_at' => 'datetime',
         'expires_at' => 'datetime',
+        'superseded_at' => 'datetime',
         'read_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
 
     /**
-     * Los que siguen vigentes.
+     * Los que siguen vigentes (no sustituidos/retirados por un paquete posterior
+     * de AEMET y sin haber alcanzado `expires_at`).
      *
      * Un aviso sin `expires_at` se considera vigente: es preferible enseñar de
      * más que esconder un aviso rojo por no traer fecha de fin.
@@ -113,10 +116,12 @@ class AEMETAdverseEvents extends BaseModel
      */
     public function scopeCurrent(Builder $query): Builder
     {
-        return $query->where(fn (Builder $q) => $q
-            ->whereNull('expires_at')
-            ->orWhere('expires_at', '>', now())
-        );
+        return $query
+            ->whereNull('superseded_at')
+            ->where(fn (Builder $q) => $q
+                ->whereNull('expires_at')
+                ->orWhere('expires_at', '>', now())
+            );
     }
 
     /**
@@ -147,7 +152,8 @@ class AEMETAdverseEvents extends BaseModel
      */
     public function isRunning(): bool
     {
-        return $this->onset_at !== null && $this->onset_at->isPast()
+        return $this->superseded_at === null
+            && $this->onset_at !== null && $this->onset_at->isPast()
             && ($this->expires_at === null || $this->expires_at->isFuture());
     }
 
@@ -205,9 +211,53 @@ class AEMETAdverseEvents extends BaseModel
                     'read_at' => $register['read_at'],
                 ];
 
-            $result[] = self::updateOrCreate($key, $register);
+            $result[] = self::updateOrCreate($key, $register + ['superseded_at' => null]);
         }
 
         return $result === [] ? null : $result;
+    }
+
+    /**
+     * Reconcilia la base de datos contra un snapshot completo y válido del último
+     * paquete CAP de AEMET (`avisos_cap/ultimoelaborado/area/{area}`).
+     *
+     * Guarda/reactiva todos los avisos presentes en el paquete y marca con
+     * `superseded_at` los avisos que seguían figurando como vigentes dentro de
+     * las zonas gestionadas pero ya han sido sustituidos o retirados por AEMET.
+     *
+     * @param  array<int, array<string, mixed>>  $apiResponse
+     * @param  array<int, string>|null  $managedZones  Prefijos de zona gestionados; por defecto `config('aemet.warnings.zones')`.
+     * @return array{saved: list<self>, superseded_count: int}
+     */
+    public static function syncFromApi(array $apiResponse, ?array $managedZones = null): array
+    {
+        $saved = self::saveFromApi($apiResponse) ?? [];
+        $activeIds = array_values(array_map(static fn (self $item): int => $item->id, $saved));
+        $zones = $managedZones ?? (array) config('aemet.warnings.zones', []);
+
+        $query = self::query()->current();
+
+        if ($activeIds !== []) {
+            $query->whereNotIn('id', $activeIds);
+        }
+
+        if ($zones !== []) {
+            $query->where(static function (Builder $builder) use ($zones): void {
+                foreach ($zones as $zonePrefix) {
+                    $prefix = trim((string) $zonePrefix);
+
+                    if ($prefix !== '') {
+                        $builder->orWhere('geocode', 'like', $prefix.'%');
+                    }
+                }
+            });
+        }
+
+        $supersededCount = $query->update(['superseded_at' => now()]);
+
+        return [
+            'saved' => $saved,
+            'superseded_count' => $supersededCount,
+        ];
     }
 }

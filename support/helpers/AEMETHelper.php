@@ -98,23 +98,23 @@ class AEMETHelper
      * `Content-Type` del paquete dice `ISO-8859-15`, y pasarle un binario por
      * `mb_convert_encoding()` lo deja irreconocible.
      *
-     * @return array<int,array<string,mixed>>
+     * @return array<int,array<string,mixed>>|null Null si falló la descarga o el paquete no es un tar válido; `[]` si el paquete es válido pero no trae avisos para nuestras zonas.
      */
-    public static function getAvisosCap(): array
+    public static function getAvisosCap(): ?array
     {
         $sobre = self::getCurl(self::getUrl('avisos_cap'));
 
         if (! is_array($sobre) || empty($sobre['datos'])) {
-            return [];
+            return null;
         }
 
         $paquete = app(AEMETService::class)->fetchBinary((string) $sobre['datos']);
 
         if ($paquete === null) {
-            return [];
+            return null;
         }
 
-        return CapWarnings::fromTar($paquete);
+        return CapWarnings::tryFromTar($paquete);
     }
 
     /**

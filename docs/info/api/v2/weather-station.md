@@ -496,7 +496,7 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 - **Notas clave de contrato**:
   - `weather`: resumen retrocompatible del día. Usa estaciones locales **solo de exterior** (`outdoor`) con lectura reciente (`<= 2 h`, nunca sensores `indoor` ni datos caducados); si no hay lectura local fresca, cae a la observación oficial AEMET si es reciente (`<= 6 h`) y, en último término, a la predicción horaria vigente.
   - `observation`: datos reales de la estación convencional AEMET (separados de la predicción), con viento y racha convertidos a **km/h** y prioridad jerárquica para `pressure_hpa`: 1) AEMET (`pressure_source: "aemet"`), 2) estaciones propias de exterior con lectura < 2 h (`"local_outdoor"`), 3) estaciones propias de interior con lectura < 2 h (`"local_indoor"`), 4) `null`.
-  - `warnings`: solo avisos CAP vigentes (`expires_at > now` o `null`), `status = Actual`, descartando `Minor`/verde y `Test`, filtrados por el prefijo de zona de la provincia consultada (`6111` en Cádiz, incluyendo `611101` Grazalema y excluyendo Huelva `6121*`), ordenados por severidad descendente y `onset_at` ascendente.
+  - `warnings`: solo avisos CAP vigentes (`superseded_at IS NULL` y `expires_at > now` o `null`), `status = Actual`, descartando `Minor`/verde, `Test`, `Cancel` y avisos sustituidos/retirados por un paquete `.tar` posterior de AEMET; filtrados por el prefijo de zona de la provincia consultada (`6111` en Cádiz, incluyendo `611101` Grazalema y excluyendo Huelva `6121*`), ordenados por severidad descendente y `onset_at` ascendente.
   - `daily_forecast`: hasta 7 días desde hoy en `Europe/Madrid`. Prioriza el tramo `00-24` cuando tiene datos y, si AEMET lo vacía por la tarde/noche, cae en orden por los tramos vigentes más tardíos (`12-24` → `18-24` → `12-18` → ...), preservando datos previos válidos del mismo día y con fallback de solo lectura para hoy hacia `hourly`/`observation`.
   - `hourly_forecast`: hasta 24 tramos horarios vigentes/futuros en `Europe/Madrid` con ISO 8601 y offset (`+01:00`/`+02:00`).
   - `maritime`: boletín marítimo costero oficial de la subzona (`8011111`, «Del Guadalquivir al Cabo Roche», costa `42`), con `sea_state` extraído y bandera `is_valid`.
@@ -797,4 +797,4 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-12-21
+> Creado: 2026-08-30 · Última revisión: 2026-12-23
