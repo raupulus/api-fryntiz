@@ -646,7 +646,7 @@ endpoints:
         name: updated_since
         description: 'Must be a valid date.'
         required: false
-        example: '2026-12-21T11:08:20'
+        example: '2026-12-24T14:20:40'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -668,7 +668,7 @@ endpoints:
       per_page: 22
       status: architecto
       locale: sr_BA
-      updated_since: '2026-12-21T11:08:20'
+      updated_since: '2026-12-24T14:20:40'
       q: 'n'
     fileParameters: []
     responses:

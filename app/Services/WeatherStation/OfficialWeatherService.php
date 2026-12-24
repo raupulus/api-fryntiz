@@ -22,6 +22,7 @@ use App\Models\WeatherStation\Pressure;
 use App\Models\WeatherStation\Temperature;
 use App\Models\WeatherStation\Wind;
 use App\Models\WeatherStation\WindDirection;
+use App\Services\Ign\IgnEarthquakeService;
 use App\Support\WeatherStation\MoonPhase;
 use App\Support\WeatherStation\OfficialWeatherLocationCatalog;
 use App\Support\WeatherStation\SeaStateExtractor;
@@ -82,7 +83,10 @@ class OfficialWeatherService
      */
     private const UPCOMING_TIDES_LIMIT = 6;
 
-    public function __construct(private readonly WeatherStationService $weatherStationService) {}
+    public function __construct(
+        private readonly WeatherStationService $weatherStationService,
+        private readonly IgnEarthquakeService $ignEarthquakeService,
+    ) {}
 
     /**
      * Obtiene el parte meteorológico y de mareas para una ciudad del catálogo.
@@ -243,6 +247,40 @@ class OfficialWeatherService
     {
         $now = Carbon::now('UTC');
         $nowOfficial = $now->copy()->setTimezone(self::OFFICIAL_TIMEZONE);
+        $hasFullWeather = (bool) ($location['has_full_weather'] ?? true);
+
+        $narrative = $this->buildNarrativeBlock(
+            provinceCode: (string) $location['province_code'],
+            provinceName: (string) $location['province'],
+        );
+
+        $earthquakes = $this->ignEarthquakeService->buildOfficialSummaryForProvince(
+            (string) $location['province_code']
+        );
+
+        if (! $hasFullWeather) {
+            $updatedAt = $this->resolveNarrativeLatestTimestamp($narrative) ?? $now;
+
+            return [
+                'municipality' => $location['municipality'],
+                'province' => $location['province'],
+                'province_code' => $location['province_code'],
+                'aemet_code' => $location['aemet_code'],
+                'updated_at' => $updatedAt->copy()->setTimezone(self::OFFICIAL_TIMEZONE)->format('d/m/Y H:i'),
+                'updated_at_iso' => $updatedAt->copy()->utc()->toISOString(),
+                'weather' => null,
+                'observation' => null,
+                'warnings' => [],
+                'daily_forecast' => [],
+                'hourly_forecast' => [],
+                'maritime' => null,
+                'tides' => null,
+                'narrative' => $narrative,
+                'earthquakes' => $earthquakes,
+                'attribution' => $this->buildAttributionBlock(includeTides: false),
+            ];
+        }
+
         $todayDate = $nowOfficial->toDateString();
         $nowOfficialWallClock = $nowOfficial->format('Y-m-d H:i:s');
 
@@ -307,12 +345,7 @@ class OfficialWeatherService
             hasCorrales: (bool) $location['has_corrales'],
         );
 
-        $narrative = $this->buildNarrativeBlock(
-            provinceCode: (string) $location['province_code'],
-            provinceName: (string) $location['province'],
-        );
-
-        $attribution = $this->buildAttributionBlock();
+        $attribution = $this->buildAttributionBlock(includeTides: true);
 
         $updatedAt = $this->resolveLatestTimestamp($daily, $hourly, $observation, $beach) ?? $now;
 
@@ -331,6 +364,7 @@ class OfficialWeatherService
             'maritime' => $maritime,
             'tides' => $tides,
             'narrative' => $narrative,
+            'earthquakes' => $earthquakes,
             'attribution' => $attribution,
         ];
     }
@@ -1075,20 +1109,54 @@ class OfficialWeatherService
 
     /**
      * Construye el bloque `attribution` con los avisos legales obligatorios de
-     * AEMET (Ley 18/2015) y Open-Meteo Marine (CC BY 4.0).
+     * AEMET (Ley 18/2015), Open-Meteo Marine (CC BY 4.0) e IGN (CC BY 4.0).
      *
      * @return array<string, mixed>
      */
-    private function buildAttributionBlock(): array
+    private function buildAttributionBlock(bool $includeTides = true): array
     {
         return [
             'aemet' => config('aemet.attribution'),
-            'tides' => [
+            'tides' => $includeTides ? [
                 'source' => 'Open-Meteo Marine',
                 'license' => 'CC BY 4.0',
                 'url' => 'https://open-meteo.com/',
-            ],
+            ] : null,
+            'ign' => config('ign_earthquakes.attribution'),
         ];
+    }
+
+    /**
+     * Determina la marca de actualización más reciente para provincias que sólo
+     * publican predicción narrativa oficial (sin estación/mareas).
+     *
+     * @param  array<string, mixed>  $narrative
+     */
+    private function resolveNarrativeLatestTimestamp(array $narrative): ?Carbon
+    {
+        $candidates = [];
+
+        foreach (['today', 'tomorrow'] as $horizon) {
+            $entry = $narrative[$horizon] ?? null;
+            if (! is_array($entry)) {
+                continue;
+            }
+
+            foreach (['fetched_at', 'elaborated_at'] as $field) {
+                $raw = $entry[$field] ?? null;
+                if (is_string($raw) && trim($raw) !== '') {
+                    $candidates[] = Carbon::parse($raw)->utc();
+                }
+            }
+        }
+
+        if ($candidates === []) {
+            return null;
+        }
+
+        usort($candidates, static fn (Carbon $a, Carbon $b): int => $b->getTimestamp() <=> $a->getTimestamp());
+
+        return $candidates[0];
     }
 
     /**

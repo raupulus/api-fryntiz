@@ -103,7 +103,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - 'keycounter:read'
+                    - 'airflight:read'
                   items:
                     type: string
                     enum:
@@ -129,7 +129,7 @@ paths:
                 expires_at:
                   type: string
                   description: 'Must be a valid date. Must be a date after <code>now</code>.'
-                  example: '2053-01-13'
+                  example: '2053-01-17'
                   nullable: true
               required:
                 - device_id
@@ -228,7 +228,7 @@ paths:
                 contactme:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                 attributes:
                   type: array
                   description: 'Must not be greater than 255 characters.'
@@ -250,7 +250,7 @@ paths:
                 cf-turnstile-response:
                   type: string
                   description: ''
-                  example: architecto
+                  example: voluptas
                   nullable: true
                 turnstile_token:
                   type: string
@@ -1724,8 +1724,8 @@ paths:
                   nullable: true
                 read_at:
                   type: string
-                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-21 12:08:20</code>.'
-                  example: '2023-01-14'
+                  description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-24 15:20:40</code>.'
+                  example: '2023-01-18'
                   nullable: true
                 energy:
                   type: object
@@ -1964,11 +1964,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-21 11:08:20'
+                  example: '2026-12-24 14:20:40'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2053-01-13'
+                  example: '2053-01-16'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2062,11 +2062,11 @@ paths:
                 start_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
-                  example: '2026-12-21 11:08:20'
+                  example: '2026-12-24 14:20:40'
                 end_at:
                   type: string
                   description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
-                  example: '2053-01-13'
+                  example: '2053-01-16'
                 duration:
                   type: integer
                   description: 'Must be at least 0.'
@@ -2290,17 +2290,17 @@ paths:
                 full_water_tank:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
                 waterpump_enabled:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
                 vaporizer_enabled:
                   type: boolean
                   description: ''
-                  example: false
+                  example: true
                   nullable: true
               required:
                 - plant_id
@@ -2367,7 +2367,7 @@ paths:
                 location_type:
                   type: string
                   description: ''
-                  example: indoor
+                  example: outdoor
                   enum:
                     - indoor
                     - outdoor
@@ -2409,7 +2409,7 @@ paths:
                   type: array
                   description: ''
                   example:
-                    - temperature
+                    - lightning
                   items:
                     type: string
                     enum:
@@ -2608,7 +2608,32 @@ paths:
       summary: 'Parte meteorológico y tabla de mareas para una ciudad/municipio.'
       operationId: parteMeteorolgicoYTablaDeMareasParaUnaCiudadmunicipio
       description: ''
-      parameters: []
+      parameters:
+        -
+          in: query
+          name: sections
+          description: ''
+          example:
+            - maritime
+          required: true
+          schema:
+            type: array
+            description: ''
+            example:
+              - maritime
+            items:
+              type: string
+              enum:
+                - weather
+                - observation
+                - warnings
+                - daily_forecast
+                - hourly_forecast
+                - maritime
+                - tides
+                - narrative
+                - earthquakes
+                - attribution
       responses:
         401:
           description: ''
@@ -2628,32 +2653,6 @@ paths:
                     example: Unauthenticated
       tags:
         - Endpoints
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                sections:
-                  type: array
-                  description: ''
-                  example:
-                    - maritime
-                  items:
-                    type: string
-                    enum:
-                      - weather
-                      - observation
-                      - warnings
-                      - daily_forecast
-                      - hourly_forecast
-                      - maritime
-                      - tides
-                      - narrative
-                      - attribution
-              required:
-                - sections
       security: []
     parameters:
       -
@@ -2664,10 +2663,236 @@ paths:
         required: true
         schema:
           type: string
-  /api/v2/weather-station-official/provinces/narratives:
+      -
+        in: path
+        name: city
+        description: 'Slug del municipio soportado.'
+        example: chipiona
+        required: true
+        schema:
+          type: string
+  /api/v2/weather-station-official/earthquakes:
     get:
-      summary: "Colección paginada de predicciones narrativas oficiales para las 8\nprovincias de Andalucía."
-      operationId: coleccinPaginadaDePrediccionesNarrativasOficialesParaLas8ProvinciasDeAndaluca
+      summary: "Listado paginado de terremotos almacenados desde el IGN con filtros por\nprovincia, nivel de alerta (`low|medium|high`), magnitud, fechas y radio."
+      operationId: listadoPaginadoDeTerremotosAlmacenadosDesdeElIGNConFiltrosPorProvinciaNivelDeAlertalowmediumhighMagnitudFechasYRadio
+      description: ''
+      parameters:
+        -
+          in: query
+          name: province
+          description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+          example: cadiz
+          required: false
+          schema:
+            type: string
+            description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+            example: cadiz
+            nullable: true
+        -
+          in: query
+          name: alert_level
+          description: ''
+          example:
+            - medium
+          required: true
+          schema:
+            type: array
+            description: ''
+            example:
+              - medium
+            items:
+              type: string
+              enum:
+                - low
+                - medium
+                - high
+        -
+          in: query
+          name: min_alert_level
+          description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+          example: medium
+          required: false
+          schema:
+            type: string
+            description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+            example: medium
+            enum:
+              - low
+              - medium
+              - high
+            nullable: true
+        -
+          in: query
+          name: min_magnitude
+          description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+          example: 2.5
+          required: false
+          schema:
+            type: number
+            description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+            example: 2.5
+            nullable: true
+        -
+          in: query
+          name: max_magnitude
+          description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+          example: 6.0
+          required: false
+          schema:
+            type: number
+            description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+            example: 6.0
+            nullable: true
+        -
+          in: query
+          name: offshore
+          description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+            example: true
+            nullable: true
+        -
+          in: query
+          name: felt_only
+          description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+          example: false
+          required: false
+          schema:
+            type: boolean
+            description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+            example: false
+            nullable: true
+        -
+          in: query
+          name: days
+          description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+            example: 10
+            nullable: true
+        -
+          in: query
+          name: from
+          description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+          example: '2026-12-01'
+          required: false
+          schema:
+            type: string
+            description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+            example: '2026-12-01'
+            nullable: true
+        -
+          in: query
+          name: to
+          description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+          example: '2026-12-31'
+          required: false
+          schema:
+            type: string
+            description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+            example: '2026-12-31'
+            nullable: true
+        -
+          in: query
+          name: lat
+          description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+          example: 36.7371
+          required: false
+          schema:
+            type: number
+            description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+            example: 36.7371
+            nullable: true
+        -
+          in: query
+          name: lon
+          description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+          example: -6.4348
+          required: false
+          schema:
+            type: number
+            description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+            example: -6.4348
+            nullable: true
+        -
+          in: query
+          name: radius_km
+          description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+          example: 120.0
+          required: false
+          schema:
+            type: number
+            description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+            example: 120.0
+            nullable: true
+        -
+          in: query
+          name: sort
+          description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+          example: '-occurred_at'
+          required: false
+          schema:
+            type: string
+            description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+            example: '-occurred_at'
+            enum:
+              - '-occurred_at'
+              - occurred_at
+              - '-magnitude'
+              - magnitude
+            nullable: true
+        -
+          in: query
+          name: page
+          description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+            example: 1
+            nullable: true
+        -
+          in: query
+          name: per_page
+          description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+          example: 25
+          required: false
+          schema:
+            type: integer
+            description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+            example: 25
+            nullable: true
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Unauthenticated
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated
+      tags:
+        - Endpoints
+      security: []
+  '/api/v2/weather-station-official/earthquakes/{eventId}':
+    get:
+      summary: 'Detalle de un terremoto concreto por su identificador oficial del IGN (`evid`).'
+      operationId: detalleDeUnTerremotoConcretoPorSuIdentificadorOficialDelIGNevid
       description: ''
       parameters: []
       responses:
@@ -2689,23 +2914,63 @@ paths:
                     example: Unauthenticated
       tags:
         - Endpoints
-      requestBody:
-        required: false
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                page:
-                  type: integer
-                  description: 'Must be at least 1.'
-                  example: 16
-                  nullable: true
-                per_page:
-                  type: integer
-                  description: 'Must be at least 1.'
-                  example: 22
-                  nullable: true
+      security: []
+    parameters:
+      -
+        in: path
+        name: eventId
+        description: 'Identificador oficial del evento en el IGN.'
+        example: es2026yrcdx
+        required: true
+        schema:
+          type: string
+  /api/v2/weather-station-official/provinces/narratives:
+    get:
+      summary: "Colección paginada de predicciones narrativas oficiales para las 8\nprovincias de Andalucía."
+      operationId: coleccinPaginadaDePrediccionesNarrativasOficialesParaLas8ProvinciasDeAndaluca
+      description: ''
+      parameters:
+        -
+          in: query
+          name: page
+          description: 'Número de página (entre 1 y 1000). Must be at least 1. Must not be greater than 1000.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Número de página (entre 1 y 1000). Must be at least 1. Must not be greater than 1000.'
+            example: 1
+            nullable: true
+        -
+          in: query
+          name: per_page
+          description: 'Elementos por página (entre 1 y 100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+          example: 25
+          required: false
+          schema:
+            type: integer
+            description: 'Elementos por página (entre 1 y 100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+            example: 25
+            nullable: true
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Unauthenticated
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: Unauthenticated
+      tags:
+        - Endpoints
       security: []
   '/api/v2/weather-station-official/provinces/{province_id}/narrative':
     get:
@@ -2742,12 +3007,212 @@ paths:
         required: true
         schema:
           type: string
-  '/api/v2/weather-station-official/provinces/{id}':
+      -
+        in: path
+        name: province
+        description: 'Slug, nombre o código INE de una provincia andaluza.'
+        example: sevilla
+        required: true
+        schema:
+          type: string
+  '/api/v2/weather-station-official/provinces/{province_id}/earthquakes':
     get:
-      summary: 'Parte meteorológico y tabla de mareas para una provincia.'
-      operationId: parteMeteorolgicoYTablaDeMareasParaUnaProvincia
+      summary: "Listado paginado de terremotos (terrestres y marítimos cercanos) que\nafectan a una provincia configurada (Andalucía por defecto)."
+      operationId: listadoPaginadoDeTerremotosterrestresYMartimosCercanosQueAfectanAUnaProvinciaConfiguradaAndalucaPorDefecto
       description: ''
-      parameters: []
+      parameters:
+        -
+          in: query
+          name: province
+          description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+          example: cadiz
+          required: false
+          schema:
+            type: string
+            description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+            example: cadiz
+            nullable: true
+        -
+          in: query
+          name: alert_level
+          description: ''
+          example:
+            - low
+          required: true
+          schema:
+            type: array
+            description: ''
+            example:
+              - low
+            items:
+              type: string
+              enum:
+                - low
+                - medium
+                - high
+        -
+          in: query
+          name: min_alert_level
+          description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+          example: medium
+          required: false
+          schema:
+            type: string
+            description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+            example: medium
+            enum:
+              - low
+              - medium
+              - high
+            nullable: true
+        -
+          in: query
+          name: min_magnitude
+          description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+          example: 2.5
+          required: false
+          schema:
+            type: number
+            description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+            example: 2.5
+            nullable: true
+        -
+          in: query
+          name: max_magnitude
+          description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+          example: 6.0
+          required: false
+          schema:
+            type: number
+            description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+            example: 6.0
+            nullable: true
+        -
+          in: query
+          name: offshore
+          description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+          example: true
+          required: false
+          schema:
+            type: boolean
+            description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+            example: true
+            nullable: true
+        -
+          in: query
+          name: felt_only
+          description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+          example: false
+          required: false
+          schema:
+            type: boolean
+            description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+            example: false
+            nullable: true
+        -
+          in: query
+          name: days
+          description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+          example: 10
+          required: false
+          schema:
+            type: integer
+            description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+            example: 10
+            nullable: true
+        -
+          in: query
+          name: from
+          description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+          example: '2026-12-01'
+          required: false
+          schema:
+            type: string
+            description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+            example: '2026-12-01'
+            nullable: true
+        -
+          in: query
+          name: to
+          description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+          example: '2026-12-31'
+          required: false
+          schema:
+            type: string
+            description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+            example: '2026-12-31'
+            nullable: true
+        -
+          in: query
+          name: lat
+          description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+          example: 36.7371
+          required: false
+          schema:
+            type: number
+            description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+            example: 36.7371
+            nullable: true
+        -
+          in: query
+          name: lon
+          description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+          example: -6.4348
+          required: false
+          schema:
+            type: number
+            description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+            example: -6.4348
+            nullable: true
+        -
+          in: query
+          name: radius_km
+          description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+          example: 120.0
+          required: false
+          schema:
+            type: number
+            description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+            example: 120.0
+            nullable: true
+        -
+          in: query
+          name: sort
+          description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+          example: '-occurred_at'
+          required: false
+          schema:
+            type: string
+            description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+            example: '-occurred_at'
+            enum:
+              - '-occurred_at'
+              - occurred_at
+              - '-magnitude'
+              - magnitude
+            nullable: true
+        -
+          in: query
+          name: page
+          description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+          example: 1
+          required: false
+          schema:
+            type: integer
+            description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+            example: 1
+            nullable: true
+        -
+          in: query
+          name: per_page
+          description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+          example: 25
+          required: false
+          schema:
+            type: integer
+            description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+            example: 25
+            nullable: true
       responses:
         401:
           description: ''
@@ -2767,32 +3232,74 @@ paths:
                     example: Unauthenticated
       tags:
         - Endpoints
-      requestBody:
+      security: []
+    parameters:
+      -
+        in: path
+        name: province_id
+        description: 'The ID of the province.'
+        example: architecto
         required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                sections:
-                  type: array
-                  description: ''
-                  example:
-                    - maritime
-                  items:
+        schema:
+          type: string
+      -
+        in: path
+        name: province
+        description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11).'
+        example: cadiz
+        required: true
+        schema:
+          type: string
+  '/api/v2/weather-station-official/provinces/{id}':
+    get:
+      summary: 'Parte meteorológico y tabla de mareas para una provincia.'
+      operationId: parteMeteorolgicoYTablaDeMareasParaUnaProvincia
+      description: ''
+      parameters:
+        -
+          in: query
+          name: sections
+          description: ''
+          example:
+            - attribution
+          required: true
+          schema:
+            type: array
+            description: ''
+            example:
+              - attribution
+            items:
+              type: string
+              enum:
+                - weather
+                - observation
+                - warnings
+                - daily_forecast
+                - hourly_forecast
+                - maritime
+                - tides
+                - narrative
+                - earthquakes
+                - attribution
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  success: false
+                  message: Unauthenticated
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
                     type: string
-                    enum:
-                      - weather
-                      - observation
-                      - warnings
-                      - daily_forecast
-                      - hourly_forecast
-                      - maritime
-                      - tides
-                      - narrative
-                      - attribution
-              required:
-                - sections
+                    example: Unauthenticated
+      tags:
+        - Endpoints
       security: []
     parameters:
       -
@@ -2800,6 +3307,14 @@ paths:
         name: id
         description: 'The ID of the province.'
         example: architecto
+        required: true
+        schema:
+          type: string
+      -
+        in: path
+        name: province
+        description: 'Slug de la provincia soportada (insensible a tildes).'
+        example: cadiz
         required: true
         schema:
           type: string
@@ -3250,7 +3765,7 @@ paths:
                 is_favorite:
                   type: boolean
                   description: ''
-                  example: true
+                  example: false
                   nullable: true
       security: []
     parameters:
@@ -3312,7 +3827,7 @@ paths:
                 status:
                   type: string
                   description: ''
-                  example: failed
+                  example: out_of_paper
                   enum:
                     - completed
                     - failed
@@ -4500,7 +5015,7 @@ paths:
                 updated_since:
                   type: string
                   description: 'Must be a valid date.'
-                  example: '2026-12-21T11:08:20'
+                  example: '2026-12-24T14:20:40'
                   nullable: true
                 q:
                   type: string

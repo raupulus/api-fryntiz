@@ -10,7 +10,7 @@
     ],
     "info": {
         "name": "Api Raupulus API Documentation",
-        "_postman_id": "4d4d70d4-637e-47bf-b7bc-6dd27fd0b7be",
+        "_postman_id": "0d6a2bbb-0263-4bf3-b370-fdf298f38925",
         "description": "",
         "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
     },
@@ -152,7 +152,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"device_id\":16,\"abilities\":[\"keycounter:read\"],\"name\":\"n\",\"expires_at\":\"2053-01-13\"}"
+                            "raw": "{\"device_id\":16,\"abilities\":[\"airflight:read\"],\"name\":\"n\",\"expires_at\":\"2053-01-17\"}"
                         },
                         "description": "Va por `DeviceTokenService`, que es la fuente \u00fanica: comprueba que las\nabilities est\u00e1n en el cat\u00e1logo, que el dispositivo es del usuario, y\na\u00f1ade `device:{id}`. No emite nunca el comod\u00edn ni la ability de sesi\u00f3n.",
                         "auth": {
@@ -327,7 +327,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"subject\":\"i\",\"message\":\"y\",\"privacity\":true,\"contactme\":false,\"attributes\":[\"v\"],\"g-recaptcha-response\":\"architecto\",\"recaptcha_token\":\"architecto\",\"cf-turnstile-response\":\"architecto\",\"turnstile_token\":\"architecto\"}"
+                            "raw": "{\"name\":\"b\",\"email\":\"zbailey@example.net\",\"subject\":\"i\",\"message\":\"y\",\"privacity\":true,\"contactme\":true,\"attributes\":[\"v\"],\"g-recaptcha-response\":\"architecto\",\"recaptcha_token\":\"architecto\",\"cf-turnstile-response\":\"voluptas\",\"turnstile_token\":\"architecto\"}"
                         },
                         "description": "",
                         "auth": {
@@ -2318,7 +2318,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2023-01-14\",\"energy\":[]}"
+                            "raw": "{\"hardware_device_id\":16,\"duration\":22,\"read_at\":\"2023-01-18\",\"energy\":[]}"
                         },
                         "description": "Requiere ability `energy:write`. Procesa subsistemas de generador, bater\u00eda y consumos.",
                         "auth": {
@@ -2890,7 +2890,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-21 11:08:20\",\"end_at\":\"2053-01-13\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-24 14:20:40\",\"end_at\":\"2053-01-16\",\"duration\":39,\"pulsations\":84,\"pulsations_special_keys\":12,\"pulsation_average\":77,\"score\":8,\"weekday\":1}"
                         },
                         "description": "",
                         "auth": {
@@ -2921,7 +2921,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-21 11:08:20\",\"end_at\":\"2053-01-13\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
+                            "raw": "{\"hardware_device_id\":16,\"user_id\":16,\"start_at\":\"2026-12-24 14:20:40\",\"end_at\":\"2053-01-16\",\"duration\":39,\"clicks_left\":84,\"clicks_right\":12,\"clicks_middle\":77,\"total_clicks\":8,\"clicks_average\":76,\"weekday\":4}"
                         },
                         "description": "",
                         "auth": {
@@ -3136,7 +3136,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":true,\"waterpump_enabled\":true,\"vaporizer_enabled\":false}"
+                            "raw": "{\"plant_id\":16,\"hardware_device_id\":16,\"uv\":1,\"pressure\":800,\"temperature\":-49,\"humidity\":0,\"soil_humidity\":15,\"soil_humidity_raw\":8,\"full_water_tank\":false,\"waterpump_enabled\":false,\"vaporizer_enabled\":true}"
                         },
                         "description": "",
                         "auth": {
@@ -3167,7 +3167,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"wind\"],\"location_type\":\"indoor\"}"
+                            "raw": "{\"sensors\":[\"wind\"],\"location_type\":\"outdoor\"}"
                         },
                         "description": "?zone=chipiona\n  ?location_type=indoor|outdoor",
                         "auth": {
@@ -3258,7 +3258,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"sensors\":[\"temperature\"]}"
+                            "raw": "{\"sensors\":[\"lightning\"]}"
                         },
                         "description": "",
                         "auth": {
@@ -3613,14 +3613,27 @@
                         "url": {
                             "host": "{{baseUrl}}",
                             "path": "api\/v2\/weather-station-official\/cities\/:id",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/cities\/:id",
+                            "query": [
+                                {
+                                    "key": "sections[0]",
+                                    "value": "maritime",
+                                    "description": "",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/cities\/:id?sections%5B0%5D=maritime",
                             "variable": [
                                 {
                                     "id": "id",
                                     "key": "id",
                                     "value": "architecto",
                                     "description": "The ID of the city."
+                                },
+                                {
+                                    "id": "city",
+                                    "key": "city",
+                                    "value": "chipiona",
+                                    "description": "Slug del municipio soportado."
                                 }
                             ]
                         },
@@ -3635,10 +3648,272 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\"sections\":[\"maritime\"]}"
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "content-language",
+                                    "value": "en"
+                                },
+                                {
+                                    "key": "vary",
+                                    "value": "Accept-Language, Origin"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "SAMEORIGIN"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+                                },
+                                {
+                                    "key": "cross-origin-opener-policy",
+                                    "value": "same-origin"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                },
+                                {
+                                    "key": "cross-origin-resource-policy",
+                                    "value": "cross-origin"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"Unauthenticated\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Listado paginado de terremotos almacenados desde el IGN con filtros por\nprovincia, nivel de alerta (`low|medium|high`), magnitud, fechas y radio.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/weather-station-official\/earthquakes",
+                            "query": [
+                                {
+                                    "key": "province",
+                                    "value": "cadiz",
+                                    "description": "Slug, nombre o c\u00f3digo INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "alert_level[0]",
+                                    "value": "medium",
+                                    "description": "",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_alert_level",
+                                    "value": "medium",
+                                    "description": "Nivel m\u00ednimo de alerta inclusivo (low, medium o high).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_magnitude",
+                                    "value": "2.5",
+                                    "description": "Magnitud m\u00ednima inclusiva (0\u201310). Must be at least 0. Must not be greater than 10.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "max_magnitude",
+                                    "value": "6",
+                                    "description": "Magnitud m\u00e1xima inclusiva (0\u201310). Must be at least 0. Must not be greater than 10.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "offshore",
+                                    "value": "1",
+                                    "description": "Filtra terremotos mar\u00edtimos (true) o terrestres (false).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "felt_only",
+                                    "value": "",
+                                    "description": "Si es true, devuelve solo sismos con intensidad percibida por la poblaci\u00f3n.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "days",
+                                    "value": "10",
+                                    "description": "Limita los resultados a los \u00faltimos N d\u00edas desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "from",
+                                    "value": "2026-12-01",
+                                    "description": "Fecha\/hora m\u00ednima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "2026-12-31",
+                                    "description": "Fecha\/hora m\u00e1xima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to from.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lat",
+                                    "value": "36.7371",
+                                    "description": "Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when lon or radius_km is present. Must be between -90 and 90.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lon",
+                                    "value": "-6.4348",
+                                    "description": "Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when lat or radius_km is present. Must be between -180 and 180.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "radius_km",
+                                    "value": "120",
+                                    "description": "Radio en kil\u00f3metros alrededor de (lat, lon) (1\u20131000). This field is required when lat or lon is present. Must be at least 1. Must not be greater than 1000.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-occurred_at",
+                                    "description": "Ordenaci\u00f3n: -occurred_at (defecto), occurred_at, -magnitude o magnitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "N\u00famero de p\u00e1gina. Must be at least 1. Must not be greater than 100000.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "25",
+                                    "description": "Resultados por p\u00e1gina (1\u2013100, por defecto 25). Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/earthquakes?province=cadiz&alert_level%5B0%5D=medium&min_alert_level=medium&min_magnitude=2.5&max_magnitude=6&offshore=1&felt_only=&days=10&from=2026-12-01&to=2026-12-31&lat=36.7371&lon=-6.4348&radius_km=120&sort=-occurred_at&page=1&per_page=25"
                         },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "content-language",
+                                    "value": "en"
+                                },
+                                {
+                                    "key": "vary",
+                                    "value": "Accept-Language, Origin"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "SAMEORIGIN"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+                                },
+                                {
+                                    "key": "cross-origin-opener-policy",
+                                    "value": "same-origin"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                },
+                                {
+                                    "key": "cross-origin-resource-policy",
+                                    "value": "cross-origin"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"Unauthenticated\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Detalle de un terremoto concreto por su identificador oficial del IGN (`evid`).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/weather-station-official\/earthquakes\/:eventId",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/earthquakes\/:eventId",
+                            "variable": [
+                                {
+                                    "id": "eventId",
+                                    "key": "eventId",
+                                    "value": "es2026yrcdx",
+                                    "description": "Identificador oficial del evento en el IGN."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
                         "description": "",
                         "auth": {
                             "type": "noauth"
@@ -3704,8 +3979,21 @@
                         "url": {
                             "host": "{{baseUrl}}",
                             "path": "api\/v2\/weather-station-official\/provinces\/narratives",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/provinces\/narratives"
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "N\u00famero de p\u00e1gina (entre 1 y 1000). Must be at least 1. Must not be greater than 1000.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "25",
+                                    "description": "Elementos por p\u00e1gina (entre 1 y 100, por defecto 25). Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/provinces\/narratives?page=1&per_page=25"
                         },
                         "method": "GET",
                         "header": [
@@ -3718,10 +4006,7 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\"page\":16,\"per_page\":22}"
-                        },
+                        "body": null,
                         "description": "",
                         "auth": {
                             "type": "noauth"
@@ -3795,6 +4080,203 @@
                                     "key": "province_id",
                                     "value": "architecto",
                                     "description": "The ID of the province."
+                                },
+                                {
+                                    "id": "province",
+                                    "key": "province",
+                                    "value": "sevilla",
+                                    "description": "Slug, nombre o c\u00f3digo INE de una provincia andaluza."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "content-language",
+                                    "value": "en"
+                                },
+                                {
+                                    "key": "vary",
+                                    "value": "Accept-Language, Origin"
+                                },
+                                {
+                                    "key": "x-content-type-options",
+                                    "value": "nosniff"
+                                },
+                                {
+                                    "key": "x-frame-options",
+                                    "value": "SAMEORIGIN"
+                                },
+                                {
+                                    "key": "referrer-policy",
+                                    "value": "strict-origin-when-cross-origin"
+                                },
+                                {
+                                    "key": "permissions-policy",
+                                    "value": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+                                },
+                                {
+                                    "key": "cross-origin-opener-policy",
+                                    "value": "same-origin"
+                                },
+                                {
+                                    "key": "content-security-policy",
+                                    "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https:\/\/fonts.googleapis.com; img-src 'self' data: blob: https:\/\/tile.openstreetmap.org https:\/\/*.tile.openstreetmap.org https:\/\/i.ytimg.com; font-src 'self' data: https:\/\/fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https:\/\/www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+                                },
+                                {
+                                    "key": "cross-origin-resource-policy",
+                                    "value": "cross-origin"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"success\":false,\"message\":\"Unauthenticated\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Listado paginado de terremotos (terrestres y mar\u00edtimos cercanos) que\nafectan a una provincia configurada (Andaluc\u00eda por defecto).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v2\/weather-station-official\/provinces\/:province_id\/earthquakes",
+                            "query": [
+                                {
+                                    "key": "province",
+                                    "value": "cadiz",
+                                    "description": "Slug, nombre o c\u00f3digo INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "alert_level[0]",
+                                    "value": "low",
+                                    "description": "",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_alert_level",
+                                    "value": "medium",
+                                    "description": "Nivel m\u00ednimo de alerta inclusivo (low, medium o high).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "min_magnitude",
+                                    "value": "2.5",
+                                    "description": "Magnitud m\u00ednima inclusiva (0\u201310). Must be at least 0. Must not be greater than 10.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "max_magnitude",
+                                    "value": "6",
+                                    "description": "Magnitud m\u00e1xima inclusiva (0\u201310). Must be at least 0. Must not be greater than 10.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "offshore",
+                                    "value": "1",
+                                    "description": "Filtra terremotos mar\u00edtimos (true) o terrestres (false).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "felt_only",
+                                    "value": "",
+                                    "description": "Si es true, devuelve solo sismos con intensidad percibida por la poblaci\u00f3n.",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "days",
+                                    "value": "10",
+                                    "description": "Limita los resultados a los \u00faltimos N d\u00edas desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "from",
+                                    "value": "2026-12-01",
+                                    "description": "Fecha\/hora m\u00ednima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "to",
+                                    "value": "2026-12-31",
+                                    "description": "Fecha\/hora m\u00e1xima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to from.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lat",
+                                    "value": "36.7371",
+                                    "description": "Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when lon or radius_km is present. Must be between -90 and 90.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "lon",
+                                    "value": "-6.4348",
+                                    "description": "Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when lat or radius_km is present. Must be between -180 and 180.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "radius_km",
+                                    "value": "120",
+                                    "description": "Radio en kil\u00f3metros alrededor de (lat, lon) (1\u20131000). This field is required when lat or lon is present. Must be at least 1. Must not be greater than 1000.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-occurred_at",
+                                    "description": "Ordenaci\u00f3n: -occurred_at (defecto), occurred_at, -magnitude o magnitude.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "N\u00famero de p\u00e1gina. Must be at least 1. Must not be greater than 100000.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "25",
+                                    "description": "Resultados por p\u00e1gina (1\u2013100, por defecto 25). Must be at least 1. Must not be greater than 100.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/provinces\/:province_id\/earthquakes?province=cadiz&alert_level%5B0%5D=low&min_alert_level=medium&min_magnitude=2.5&max_magnitude=6&offshore=1&felt_only=&days=10&from=2026-12-01&to=2026-12-31&lat=36.7371&lon=-6.4348&radius_km=120&sort=-occurred_at&page=1&per_page=25",
+                            "variable": [
+                                {
+                                    "id": "province_id",
+                                    "key": "province_id",
+                                    "value": "architecto",
+                                    "description": "The ID of the province."
+                                },
+                                {
+                                    "id": "province",
+                                    "key": "province",
+                                    "value": "cadiz",
+                                    "description": "Slug, nombre o c\u00f3digo INE de la provincia (ej. cadiz, granada, 11)."
                                 }
                             ]
                         },
@@ -3875,14 +4357,27 @@
                         "url": {
                             "host": "{{baseUrl}}",
                             "path": "api\/v2\/weather-station-official\/provinces\/:id",
-                            "query": [],
-                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/provinces\/:id",
+                            "query": [
+                                {
+                                    "key": "sections[0]",
+                                    "value": "attribution",
+                                    "description": "",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/v2\/weather-station-official\/provinces\/:id?sections%5B0%5D=attribution",
                             "variable": [
                                 {
                                     "id": "id",
                                     "key": "id",
                                     "value": "architecto",
                                     "description": "The ID of the province."
+                                },
+                                {
+                                    "id": "province",
+                                    "key": "province",
+                                    "value": "cadiz",
+                                    "description": "Slug de la provincia soportada (insensible a tildes)."
                                 }
                             ]
                         },
@@ -3897,10 +4392,7 @@
                                 "value": "application\/json"
                             }
                         ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\"sections\":[\"maritime\"]}"
-                        },
+                        "body": null,
                         "description": "",
                         "auth": {
                             "type": "noauth"
@@ -4984,7 +5476,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"is_favorite\":true}"
+                            "raw": "{\"is_favorite\":false}"
                         },
                         "description": "",
                         "auth": {
@@ -5098,7 +5590,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"status\":\"failed\",\"error_message\":\"b\"}"
+                            "raw": "{\"status\":\"out_of_paper\",\"error_message\":\"b\"}"
                         },
                         "description": "Consumido por el microcontrolador para reportar el \u00e9xito ('completed') o fallo ('failed')\nde la ejecuci\u00f3n del ticket.",
                         "auth": {
@@ -5554,7 +6046,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"platform\":\"b\",\"per_page\":22,\"status\":\"architecto\",\"locale\":\"sr_BA\",\"updated_since\":\"2026-12-21T11:08:20\",\"q\":\"n\"}"
+                            "raw": "{\"platform\":\"b\",\"per_page\":22,\"status\":\"architecto\",\"locale\":\"sr_BA\",\"updated_since\":\"2026-12-24T14:20:40\",\"q\":\"n\"}"
                         },
                         "description": ""
                     },

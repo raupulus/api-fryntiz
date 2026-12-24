@@ -230,6 +230,13 @@ la primera página. Con `?include=` lo que se pida (`all`, todo).</a>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-cities--id-">
                                 <a href="#endpoints-GETapi-v2-weather-station-official-cities--id-">Parte meteorológico y tabla de mareas para una ciudad/municipio.</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-earthquakes">
+                                <a href="#endpoints-GETapi-v2-weather-station-official-earthquakes">Listado paginado de terremotos almacenados desde el IGN con filtros por
+provincia, nivel de alerta (`low|medium|high`), magnitud, fechas y radio.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-earthquakes--eventId-">
+                                <a href="#endpoints-GETapi-v2-weather-station-official-earthquakes--eventId-">Detalle de un terremoto concreto por su identificador oficial del IGN (`evid`).</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-provinces-narratives">
                                 <a href="#endpoints-GETapi-v2-weather-station-official-provinces-narratives">Colección paginada de predicciones narrativas oficiales para las 8
 provincias de Andalucía.</a>
@@ -237,6 +244,10 @@ provincias de Andalucía.</a>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-provinces--province_id--narrative">
                                 <a href="#endpoints-GETapi-v2-weather-station-official-provinces--province_id--narrative">Predicción narrativa oficial en texto plano de AEMET para una de las
 8 provincias de Andalucía.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">
+                                <a href="#endpoints-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">Listado paginado de terremotos (terrestres y marítimos cercanos) que
+afectan a una provincia configurada (Andalucía por defecto).</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v2-weather-station-official-provinces--id-">
                                 <a href="#endpoints-GETapi-v2-weather-station-official-provinces--id-">Parte meteorológico y tabla de mareas para una provincia.</a>
@@ -359,7 +370,7 @@ sin pisar subclaves SEO omitidas ni degradar `status` si llega `null`).</a>
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: December 21, 2026</li>
+        <li>Last updated: December 24, 2026</li>
     </ul>
 </div>
 
@@ -688,10 +699,10 @@ añade <code>device:{id}</code>. No emite nunca el comodín ni la ability de ses
     --data "{
     \"device_id\": 16,
     \"abilities\": [
-        \"keycounter:read\"
+        \"airflight:read\"
     ],
     \"name\": \"n\",
-    \"expires_at\": \"2053-01-13\"
+    \"expires_at\": \"2053-01-17\"
 }"
 </code></pre></div>
 
@@ -709,10 +720,10 @@ const headers = {
 let body = {
     "device_id": 16,
     "abilities": [
-        "keycounter:read"
+        "airflight:read"
     ],
     "name": "n",
-    "expires_at": "2053-01-13"
+    "expires_at": "2053-01-17"
 };
 
 fetch(url, {
@@ -844,10 +855,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="expires_at"                data-endpoint="POSTapi-v2-auth-tokens-devices"
-               value="2053-01-13"
+               value="2053-01-17"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2053-01-13</code></p>
+<p>Must be a valid date. Must be a date after <code>now</code>. Example: <code>2053-01-17</code></p>
         </div>
         </form>
 
@@ -1244,13 +1255,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"subject\": \"i\",
     \"message\": \"y\",
     \"privacity\": true,
-    \"contactme\": false,
+    \"contactme\": true,
     \"attributes\": [
         \"v\"
     ],
     \"g-recaptcha-response\": \"architecto\",
     \"recaptcha_token\": \"architecto\",
-    \"cf-turnstile-response\": \"architecto\",
+    \"cf-turnstile-response\": \"voluptas\",
     \"turnstile_token\": \"architecto\"
 }"
 </code></pre></div>
@@ -1272,13 +1283,13 @@ let body = {
     "subject": "i",
     "message": "y",
     "privacity": true,
-    "contactme": false,
+    "contactme": true,
     "attributes": [
         "v"
     ],
     "g-recaptcha-response": "architecto",
     "recaptcha_token": "architecto",
-    "cf-turnstile-response": "architecto",
+    "cf-turnstile-response": "voluptas",
     "turnstile_token": "architecto"
 };
 
@@ -1454,7 +1465,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>attributes</code></b>&nbsp;&nbsp;
@@ -1501,10 +1512,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="cf-turnstile-response"                data-endpoint="POSTapi-v2-contact-messages"
-               value="architecto"
+               value="voluptas"
                data-component="body">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Example: <code>voluptas</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>turnstile_token</code></b>&nbsp;&nbsp;
@@ -6335,7 +6346,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"duration\": 22,
-    \"read_at\": \"2023-01-14\",
+    \"read_at\": \"2023-01-18\",
     \"energy\": []
 }"
 </code></pre></div>
@@ -6354,7 +6365,7 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "duration": 22,
-    "read_at": "2023-01-14",
+    "read_at": "2023-01-18",
     "energy": []
 };
 
@@ -6495,10 +6506,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="read_at"                data-endpoint="POSTapi-v2-energy-readings"
-               value="2023-01-14"
+               value="2023-01-18"
                data-component="body">
     <br>
-<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-21 12:08:20</code>. Example: <code>2023-01-14</code></p>
+<p>Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-24 15:20:40</code>. Example: <code>2023-01-18</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>energy</code></b>&nbsp;&nbsp;
@@ -7750,8 +7761,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-12-21 11:08:20\",
-    \"end_at\": \"2053-01-13\",
+    \"start_at\": \"2026-12-24 14:20:40\",
+    \"end_at\": \"2053-01-16\",
     \"duration\": 39,
     \"pulsations\": 84,
     \"pulsations_special_keys\": 12,
@@ -7775,8 +7786,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-12-21 11:08:20",
-    "end_at": "2053-01-13",
+    "start_at": "2026-12-24 14:20:40",
+    "end_at": "2053-01-16",
     "duration": 39,
     "pulsations": 84,
     "pulsations_special_keys": 12,
@@ -7910,10 +7921,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2026-12-21 11:08:20"
+               value="2026-12-24 14:20:40"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-21 11:08:20</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-24 14:20:40</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -7922,10 +7933,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-keyboard-sessions"
-               value="2053-01-13"
+               value="2053-01-16"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-13</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-16</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -8020,8 +8031,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"hardware_device_id\": 16,
     \"user_id\": 16,
-    \"start_at\": \"2026-12-21 11:08:20\",
-    \"end_at\": \"2053-01-13\",
+    \"start_at\": \"2026-12-24 14:20:40\",
+    \"end_at\": \"2053-01-16\",
     \"duration\": 39,
     \"clicks_left\": 84,
     \"clicks_right\": 12,
@@ -8046,8 +8057,8 @@ const headers = {
 let body = {
     "hardware_device_id": 16,
     "user_id": 16,
-    "start_at": "2026-12-21 11:08:20",
-    "end_at": "2053-01-13",
+    "start_at": "2026-12-24 14:20:40",
+    "end_at": "2053-01-16",
     "duration": 39,
     "clicks_left": 84,
     "clicks_right": 12,
@@ -8182,10 +8193,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="start_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2026-12-21 11:08:20"
+               value="2026-12-24 14:20:40"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-21 11:08:20</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Example: <code>2026-12-24 14:20:40</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>end_at</code></b>&nbsp;&nbsp;
@@ -8194,10 +8205,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="end_at"                data-endpoint="POSTapi-v2-keycounter-mouse-sessions"
-               value="2053-01-13"
+               value="2053-01-16"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-13</code></p>
+<p>Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>. Example: <code>2053-01-16</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
@@ -8597,9 +8608,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"humidity\": 0,
     \"soil_humidity\": 15,
     \"soil_humidity_raw\": 8,
-    \"full_water_tank\": true,
-    \"waterpump_enabled\": true,
-    \"vaporizer_enabled\": false
+    \"full_water_tank\": false,
+    \"waterpump_enabled\": false,
+    \"vaporizer_enabled\": true
 }"
 </code></pre></div>
 
@@ -8623,9 +8634,9 @@ let body = {
     "humidity": 0,
     "soil_humidity": 15,
     "soil_humidity_raw": 8,
-    "full_water_tank": true,
-    "waterpump_enabled": true,
-    "vaporizer_enabled": false
+    "full_water_tank": false,
+    "waterpump_enabled": false,
+    "vaporizer_enabled": true
 };
 
 fetch(url, {
@@ -8851,7 +8862,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>waterpump_enabled</code></b>&nbsp;&nbsp;
@@ -8873,7 +8884,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>vaporizer_enabled</code></b>&nbsp;&nbsp;
@@ -8895,7 +8906,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 
@@ -8920,7 +8931,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"sensors\": [
         \"wind\"
     ],
-    \"location_type\": \"indoor\"
+    \"location_type\": \"outdoor\"
 }"
 </code></pre></div>
 
@@ -8939,7 +8950,7 @@ let body = {
     "sensors": [
         "wind"
     ],
-    "location_type": "indoor"
+    "location_type": "outdoor"
 };
 
 fetch(url, {
@@ -9072,10 +9083,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="location_type"                data-endpoint="GETapi-v2-weather-stations"
-               value="indoor"
+               value="outdoor"
                data-component="body">
     <br>
-<p>Example: <code>indoor</code></p>
+<p>Example: <code>outdoor</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>indoor</code></li> <li><code>outdoor</code></li></ul>
         </div>
@@ -9099,7 +9110,7 @@ Must be one of:
     --header "Accept: application/json" \
     --data "{
     \"sensors\": [
-        \"temperature\"
+        \"lightning\"
     ]
 }"
 </code></pre></div>
@@ -9117,7 +9128,7 @@ const headers = {
 
 let body = {
     "sensors": [
-        "temperature"
+        "lightning"
     ]
 };
 
@@ -9974,15 +9985,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://api.raupulus.dev/api/v2/weather-station-official/cities/architecto" \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/cities/architecto?sections[]=maritime" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"sections\": [
-        \"maritime\"
-    ]
-}"
-</code></pre></div>
+    --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
@@ -9990,21 +9995,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
     "https://api.raupulus.dev/api/v2/weather-station-official/cities/architecto"
 );
 
+const params = {
+    "sections[0]": "maritime",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
 const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
-let body = {
-    "sections": [
-        "maritime"
-    ]
-};
 
 fetch(url, {
     method: "GET",
     headers,
-    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -10120,24 +10125,564 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>The ID of the city. Example: <code>architecto</code></p>
             </div>
-                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>sections</code></b>&nbsp;&nbsp;
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>city</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="city"                data-endpoint="GETapi-v2-weather-station-official-cities--id-"
+               value="chipiona"
+               data-component="url">
+    <br>
+<p>Slug del municipio soportado. Example: <code>chipiona</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>sections</code></b>&nbsp;&nbsp;
 <small>string[]</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="sections[0]"                data-endpoint="GETapi-v2-weather-station-official-cities--id-"
-               data-component="body">
+               data-component="query">
         <input type="text" style="display: none"
                name="sections[1]"                data-endpoint="GETapi-v2-weather-station-official-cities--id-"
-               data-component="body">
+               data-component="query">
     <br>
 
 Must be one of:
-<ul style="list-style-type: square;"><li><code>weather</code></li> <li><code>observation</code></li> <li><code>warnings</code></li> <li><code>daily_forecast</code></li> <li><code>hourly_forecast</code></li> <li><code>maritime</code></li> <li><code>tides</code></li> <li><code>narrative</code></li> <li><code>attribution</code></li></ul>
-        </div>
-        </form>
+<ul style="list-style-type: square;"><li><code>weather</code></li> <li><code>observation</code></li> <li><code>warnings</code></li> <li><code>daily_forecast</code></li> <li><code>hourly_forecast</code></li> <li><code>maritime</code></li> <li><code>tides</code></li> <li><code>narrative</code></li> <li><code>earthquakes</code></li> <li><code>attribution</code></li></ul>
+            </div>
+                </form>
+
+                    <h2 id="endpoints-GETapi-v2-weather-station-official-earthquakes">Listado paginado de terremotos almacenados desde el IGN con filtros por
+provincia, nivel de alerta (`low|medium|high`), magnitud, fechas y radio.</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-weather-station-official-earthquakes">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/earthquakes?province=cadiz&amp;alert_level[]=medium&amp;min_alert_level=medium&amp;min_magnitude=2.5&amp;max_magnitude=6&amp;offshore=1&amp;felt_only=&amp;days=10&amp;from=2026-12-01&amp;to=2026-12-31&amp;lat=36.7371&amp;lon=-6.4348&amp;radius_km=120&amp;sort=-occurred_at&amp;page=1&amp;per_page=25" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/weather-station-official/earthquakes"
+);
+
+const params = {
+    "province": "cadiz",
+    "alert_level[0]": "medium",
+    "min_alert_level": "medium",
+    "min_magnitude": "2.5",
+    "max_magnitude": "6",
+    "offshore": "1",
+    "felt_only": "0",
+    "days": "10",
+    "from": "2026-12-01",
+    "to": "2026-12-31",
+    "lat": "36.7371",
+    "lon": "-6.4348",
+    "radius_km": "120",
+    "sort": "-occurred_at",
+    "page": "1",
+    "per_page": "25",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-weather-station-official-earthquakes">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+content-language: en
+vary: Accept-Language, Origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+cross-origin-opener-policy: same-origin
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; worker-src &#039;self&#039; blob:; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+cross-origin-resource-policy: cross-origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Unauthenticated&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-weather-station-official-earthquakes" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-weather-station-official-earthquakes"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-weather-station-official-earthquakes"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-weather-station-official-earthquakes" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-weather-station-official-earthquakes">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-weather-station-official-earthquakes" data-method="GET"
+      data-path="api/v2/weather-station-official/earthquakes"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-weather-station-official-earthquakes', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-weather-station-official-earthquakes"
+                    onclick="tryItOut('GETapi-v2-weather-station-official-earthquakes');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-weather-station-official-earthquakes"
+                    onclick="cancelTryOut('GETapi-v2-weather-station-official-earthquakes');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-weather-station-official-earthquakes"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/weather-station-official/earthquakes</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="cadiz"
+               data-component="query">
+    <br>
+<p>Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters. Example: <code>cadiz</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>alert_level</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="alert_level[0]"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               data-component="query">
+        <input type="text" style="display: none"
+               name="alert_level[1]"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               data-component="query">
+    <br>
+
+Must be one of:
+<ul style="list-style-type: square;"><li><code>low</code></li> <li><code>medium</code></li> <li><code>high</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_alert_level</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="min_alert_level"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="medium"
+               data-component="query">
+    <br>
+<p>Nivel mínimo de alerta inclusivo (low, medium o high). Example: <code>medium</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>low</code></li> <li><code>medium</code></li> <li><code>high</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_magnitude</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="min_magnitude"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="2.5"
+               data-component="query">
+    <br>
+<p>Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10. Example: <code>2.5</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>max_magnitude</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="max_magnitude"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="6"
+               data-component="query">
+    <br>
+<p>Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10. Example: <code>6</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>offshore</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v2-weather-station-official-earthquakes" style="display: none">
+            <input type="radio" name="offshore"
+                   value="1"
+                   data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v2-weather-station-official-earthquakes" style="display: none">
+            <input type="radio" name="offshore"
+                   value="0"
+                   data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Filtra terremotos marítimos (true) o terrestres (false). Example: <code>true</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>felt_only</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v2-weather-station-official-earthquakes" style="display: none">
+            <input type="radio" name="felt_only"
+                   value="1"
+                   data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v2-weather-station-official-earthquakes" style="display: none">
+            <input type="radio" name="felt_only"
+                   value="0"
+                   data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Si es true, devuelve solo sismos con intensidad percibida por la población. Example: <code>false</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>days</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="days"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="10"
+               data-component="query">
+    <br>
+<p>Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650. Example: <code>10</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>from</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="from"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="2026-12-01"
+               data-component="query">
+    <br>
+<p>Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Example: <code>2026-12-01</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="to"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="2026-12-31"
+               data-component="query">
+    <br>
+<p>Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>. Example: <code>2026-12-31</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lat"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="36.7371"
+               data-component="query">
+    <br>
+<p>Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90. Example: <code>36.7371</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lon</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lon"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="-6.4348"
+               data-component="query">
+    <br>
+<p>Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180. Example: <code>-6.4348</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>radius_km</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="radius_km"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="120"
+               data-component="query">
+    <br>
+<p>Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000. Example: <code>120</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>sort</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="sort"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="-occurred_at"
+               data-component="query">
+    <br>
+<p>Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude. Example: <code>-occurred_at</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>-occurred_at</code></li> <li><code>occurred_at</code></li> <li><code>-magnitude</code></li> <li><code>magnitude</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="1"
+               data-component="query">
+    <br>
+<p>Número de página. Must be at least 1. Must not be greater than 100000. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-v2-weather-station-official-earthquakes"
+               value="25"
+               data-component="query">
+    <br>
+<p>Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100. Example: <code>25</code></p>
+            </div>
+                </form>
+
+                    <h2 id="endpoints-GETapi-v2-weather-station-official-earthquakes--eventId-">Detalle de un terremoto concreto por su identificador oficial del IGN (`evid`).</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-weather-station-official-earthquakes--eventId-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/earthquakes/es2026yrcdx" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/weather-station-official/earthquakes/es2026yrcdx"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-weather-station-official-earthquakes--eventId-">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+content-language: en
+vary: Accept-Language, Origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+cross-origin-opener-policy: same-origin
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; worker-src &#039;self&#039; blob:; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+cross-origin-resource-policy: cross-origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Unauthenticated&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-weather-station-official-earthquakes--eventId-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-weather-station-official-earthquakes--eventId-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-weather-station-official-earthquakes--eventId-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-weather-station-official-earthquakes--eventId-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-weather-station-official-earthquakes--eventId-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-weather-station-official-earthquakes--eventId-" data-method="GET"
+      data-path="api/v2/weather-station-official/earthquakes/{eventId}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-weather-station-official-earthquakes--eventId-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-weather-station-official-earthquakes--eventId-"
+                    onclick="tryItOut('GETapi-v2-weather-station-official-earthquakes--eventId-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-weather-station-official-earthquakes--eventId-"
+                    onclick="cancelTryOut('GETapi-v2-weather-station-official-earthquakes--eventId-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-weather-station-official-earthquakes--eventId-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/weather-station-official/earthquakes/{eventId}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-weather-station-official-earthquakes--eventId-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-weather-station-official-earthquakes--eventId-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>eventId</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="eventId"                data-endpoint="GETapi-v2-weather-station-official-earthquakes--eventId-"
+               value="es2026yrcdx"
+               data-component="url">
+    <br>
+<p>Identificador oficial del evento en el IGN. Example: <code>es2026yrcdx</code></p>
+            </div>
+                    </form>
 
                     <h2 id="endpoints-GETapi-v2-weather-station-official-provinces-narratives">Colección paginada de predicciones narrativas oficiales para las 8
 provincias de Andalucía.</h2>
@@ -10153,14 +10698,9 @@ provincias de Andalucía.</h2>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://api.raupulus.dev/api/v2/weather-station-official/provinces/narratives" \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/provinces/narratives?page=1&amp;per_page=25" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"page\": 16,
-    \"per_page\": 22
-}"
-</code></pre></div>
+    --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
@@ -10168,20 +10708,22 @@ provincias de Andalucía.</h2>
     "https://api.raupulus.dev/api/v2/weather-station-official/provinces/narratives"
 );
 
+const params = {
+    "page": "1",
+    "per_page": "25",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
 const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
-let body = {
-    "page": 16,
-    "per_page": 22
-};
 
 fetch(url, {
     method: "GET",
     headers,
-    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -10284,32 +10826,32 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="page"                data-endpoint="GETapi-v2-weather-station-official-provinces-narratives"
-               value="16"
-               data-component="body">
+               value="1"
+               data-component="query">
     <br>
-<p>Must be at least 1. Example: <code>16</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<p>Número de página (entre 1 y 1000). Must be at least 1. Must not be greater than 1000. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="per_page"                data-endpoint="GETapi-v2-weather-station-official-provinces-narratives"
-               value="22"
-               data-component="body">
+               value="25"
+               data-component="query">
     <br>
-<p>Must be at least 1. Example: <code>22</code></p>
-        </div>
-        </form>
+<p>Elementos por página (entre 1 y 100, por defecto 25). Must be at least 1. Must not be greater than 100. Example: <code>25</code></p>
+            </div>
+                </form>
 
                     <h2 id="endpoints-GETapi-v2-weather-station-official-provinces--province_id--narrative">Predicción narrativa oficial en texto plano de AEMET para una de las
 8 provincias de Andalucía.</h2>
@@ -10459,7 +11001,423 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>The ID of the province. Example: <code>architecto</code></p>
             </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--narrative"
+               value="sevilla"
+               data-component="url">
+    <br>
+<p>Slug, nombre o código INE de una provincia andaluza. Example: <code>sevilla</code></p>
+            </div>
                     </form>
+
+                    <h2 id="endpoints-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">Listado paginado de terremotos (terrestres y marítimos cercanos) que
+afectan a una provincia configurada (Andalucía por defecto).</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/provinces/architecto/earthquakes?province=cadiz&amp;alert_level[]=low&amp;min_alert_level=medium&amp;min_magnitude=2.5&amp;max_magnitude=6&amp;offshore=1&amp;felt_only=&amp;days=10&amp;from=2026-12-01&amp;to=2026-12-31&amp;lat=36.7371&amp;lon=-6.4348&amp;radius_km=120&amp;sort=-occurred_at&amp;page=1&amp;per_page=25" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "https://api.raupulus.dev/api/v2/weather-station-official/provinces/architecto/earthquakes"
+);
+
+const params = {
+    "province": "cadiz",
+    "alert_level[0]": "low",
+    "min_alert_level": "medium",
+    "min_magnitude": "2.5",
+    "max_magnitude": "6",
+    "offshore": "1",
+    "felt_only": "0",
+    "days": "10",
+    "from": "2026-12-01",
+    "to": "2026-12-31",
+    "lat": "36.7371",
+    "lon": "-6.4348",
+    "radius_km": "120",
+    "sort": "-occurred_at",
+    "page": "1",
+    "per_page": "25",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+content-language: en
+vary: Accept-Language, Origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+cross-origin-opener-policy: same-origin
+content-security-policy: default-src &#039;self&#039;; script-src &#039;self&#039; &#039;unsafe-inline&#039; &#039;unsafe-eval&#039;; worker-src &#039;self&#039; blob:; style-src &#039;self&#039; &#039;unsafe-inline&#039; https://fonts.googleapis.com; img-src &#039;self&#039; data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src &#039;self&#039; data: https://fonts.gstatic.com; connect-src &#039;self&#039; ws: wss:; frame-src &#039;self&#039; https://www.youtube-nocookie.com; object-src &#039;none&#039;; base-uri &#039;self&#039;; form-action &#039;self&#039;; frame-ancestors &#039;self&#039;
+cross-origin-resource-policy: cross-origin
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;success&quot;: false,
+    &quot;message&quot;: &quot;Unauthenticated&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v2-weather-station-official-provinces--province_id--earthquakes" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-v2-weather-station-official-provinces--province_id--earthquakes"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v2-weather-station-official-provinces--province_id--earthquakes" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v2-weather-station-official-provinces--province_id--earthquakes">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-v2-weather-station-official-provinces--province_id--earthquakes" data-method="GET"
+      data-path="api/v2/weather-station-official/provinces/{province_id}/earthquakes"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v2-weather-station-official-provinces--province_id--earthquakes', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                    onclick="tryItOut('GETapi-v2-weather-station-official-provinces--province_id--earthquakes');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                    onclick="cancelTryOut('GETapi-v2-weather-station-official-provinces--province_id--earthquakes');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v2/weather-station-official/provinces/{province_id}/earthquakes</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province_id"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the province. Example: <code>architecto</code></p>
+            </div>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="cadiz"
+               data-component="url">
+    <br>
+<p>Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Example: <code>cadiz</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="cadiz"
+               data-component="query">
+    <br>
+<p>Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters. Example: <code>cadiz</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>alert_level</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="alert_level[0]"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               data-component="query">
+        <input type="text" style="display: none"
+               name="alert_level[1]"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               data-component="query">
+    <br>
+
+Must be one of:
+<ul style="list-style-type: square;"><li><code>low</code></li> <li><code>medium</code></li> <li><code>high</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_alert_level</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="min_alert_level"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="medium"
+               data-component="query">
+    <br>
+<p>Nivel mínimo de alerta inclusivo (low, medium o high). Example: <code>medium</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>low</code></li> <li><code>medium</code></li> <li><code>high</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>min_magnitude</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="min_magnitude"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="2.5"
+               data-component="query">
+    <br>
+<p>Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10. Example: <code>2.5</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>max_magnitude</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="max_magnitude"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="6"
+               data-component="query">
+    <br>
+<p>Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10. Example: <code>6</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>offshore</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes" style="display: none">
+            <input type="radio" name="offshore"
+                   value="1"
+                   data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes" style="display: none">
+            <input type="radio" name="offshore"
+                   value="0"
+                   data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Filtra terremotos marítimos (true) o terrestres (false). Example: <code>true</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>felt_only</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes" style="display: none">
+            <input type="radio" name="felt_only"
+                   value="1"
+                   data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes" style="display: none">
+            <input type="radio" name="felt_only"
+                   value="0"
+                   data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Si es true, devuelve solo sismos con intensidad percibida por la población. Example: <code>false</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>days</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="days"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="10"
+               data-component="query">
+    <br>
+<p>Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650. Example: <code>10</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>from</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="from"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="2026-12-01"
+               data-component="query">
+    <br>
+<p>Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Example: <code>2026-12-01</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>to</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="to"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="2026-12-31"
+               data-component="query">
+    <br>
+<p>Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>. Example: <code>2026-12-31</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lat</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lat"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="36.7371"
+               data-component="query">
+    <br>
+<p>Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90. Example: <code>36.7371</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>lon</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="lon"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="-6.4348"
+               data-component="query">
+    <br>
+<p>Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180. Example: <code>-6.4348</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>radius_km</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="radius_km"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="120"
+               data-component="query">
+    <br>
+<p>Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000. Example: <code>120</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>sort</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="sort"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="-occurred_at"
+               data-component="query">
+    <br>
+<p>Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude. Example: <code>-occurred_at</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>-occurred_at</code></li> <li><code>occurred_at</code></li> <li><code>-magnitude</code></li> <li><code>magnitude</code></li></ul>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="page"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="1"
+               data-component="query">
+    <br>
+<p>Número de página. Must be at least 1. Must not be greater than 100000. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>per_page</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="per_page"                data-endpoint="GETapi-v2-weather-station-official-provinces--province_id--earthquakes"
+               value="25"
+               data-component="query">
+    <br>
+<p>Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100. Example: <code>25</code></p>
+            </div>
+                </form>
 
                     <h2 id="endpoints-GETapi-v2-weather-station-official-provinces--id-">Parte meteorológico y tabla de mareas para una provincia.</h2>
 
@@ -10474,15 +11432,9 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "https://api.raupulus.dev/api/v2/weather-station-official/provinces/architecto" \
+    --get "https://api.raupulus.dev/api/v2/weather-station-official/provinces/architecto?sections[]=attribution" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"sections\": [
-        \"maritime\"
-    ]
-}"
-</code></pre></div>
+    --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
@@ -10490,21 +11442,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
     "https://api.raupulus.dev/api/v2/weather-station-official/provinces/architecto"
 );
 
+const params = {
+    "sections[0]": "attribution",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
 const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json",
 };
 
-let body = {
-    "sections": [
-        "maritime"
-    ]
-};
 
 fetch(url, {
     method: "GET",
     headers,
-    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -10620,24 +11572,36 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>The ID of the province. Example: <code>architecto</code></p>
             </div>
-                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>sections</code></b>&nbsp;&nbsp;
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>province</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="province"                data-endpoint="GETapi-v2-weather-station-official-provinces--id-"
+               value="cadiz"
+               data-component="url">
+    <br>
+<p>Slug de la provincia soportada (insensible a tildes). Example: <code>cadiz</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>sections</code></b>&nbsp;&nbsp;
 <small>string[]</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="sections[0]"                data-endpoint="GETapi-v2-weather-station-official-provinces--id-"
-               data-component="body">
+               data-component="query">
         <input type="text" style="display: none"
                name="sections[1]"                data-endpoint="GETapi-v2-weather-station-official-provinces--id-"
-               data-component="body">
+               data-component="query">
     <br>
 
 Must be one of:
-<ul style="list-style-type: square;"><li><code>weather</code></li> <li><code>observation</code></li> <li><code>warnings</code></li> <li><code>daily_forecast</code></li> <li><code>hourly_forecast</code></li> <li><code>maritime</code></li> <li><code>tides</code></li> <li><code>narrative</code></li> <li><code>attribution</code></li></ul>
-        </div>
-        </form>
+<ul style="list-style-type: square;"><li><code>weather</code></li> <li><code>observation</code></li> <li><code>warnings</code></li> <li><code>daily_forecast</code></li> <li><code>hourly_forecast</code></li> <li><code>maritime</code></li> <li><code>tides</code></li> <li><code>narrative</code></li> <li><code>earthquakes</code></li> <li><code>attribution</code></li></ul>
+            </div>
+                </form>
 
                     <h2 id="endpoints-GETapi-v2-curriculum">Listado público. Sólo los marcados como públicos (B3).</h2>
 
@@ -12525,7 +13489,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"is_favorite\": true
+    \"is_favorite\": false
 }"
 </code></pre></div>
 
@@ -12541,7 +13505,7 @@ const headers = {
 };
 
 let body = {
-    "is_favorite": true
+    "is_favorite": false
 };
 
 fetch(url, {
@@ -12659,7 +13623,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
         </div>
         </form>
 
@@ -12943,7 +13907,7 @@ de la ejecución del ticket.</p>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"status\": \"failed\",
+    \"status\": \"out_of_paper\",
     \"error_message\": \"b\"
 }"
 </code></pre></div>
@@ -12960,7 +13924,7 @@ const headers = {
 };
 
 let body = {
-    "status": "failed",
+    "status": "out_of_paper",
     "error_message": "b"
 };
 
@@ -13066,10 +14030,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PATCHapi-v2-printers-jobs--job_id--status"
-               value="failed"
+               value="out_of_paper"
                data-component="body">
     <br>
-<p>Example: <code>failed</code></p>
+<p>Example: <code>out_of_paper</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>completed</code></li> <li><code>failed</code></li> <li><code>out_of_paper</code></li></ul>
         </div>
@@ -13446,7 +14410,7 @@ con hasta 5 miniaturas y conservando GIF/PDF sin miniaturas WebP.</h2>
     --form "alt=Diagrama de antena LoRa"\
     --form "title=Esquema RF 868 MHz"\
     --form "is_private="\
-    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phprp3n4r41gpmr9AjqhPV" </code></pre></div>
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpkrq1jg257qnpdgDXPur" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -13617,7 +14581,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Archivo binario (<code>multipart/form-data</code>, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phprp3n4r41gpmr9AjqhPV</code></p>
+<p>Archivo binario (<code>multipart/form-data</code>, máx. 20 MB). Acepta JPEG, PNG, GIF, WebP, BMP, HEIC/HEIF/AVIF (con Imagick) o PDF. Las imágenes convertibles pasan a WebP sin EXIF y generan hasta 5 miniaturas; GIF y PDF se guardan sin miniaturas WebP. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpkrq1jg257qnpdgDXPur</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>module</code></b>&nbsp;&nbsp;
@@ -14137,7 +15101,7 @@ mismo `id` y URLs y regenerando sus miniaturas in-place. Responde `422` sobre PD
     --header "Authorization: Bearer {TU_TOKEN}" \
     --header "Content-Type: multipart/form-data" \
     --header "Accept: application/json" \
-    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpkqiten5pcrt5es3jXgo" </code></pre></div>
+    --form "file=@/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpmte53emcfv615POUTqn" </code></pre></div>
 
 
 <div class="javascript-example">
@@ -14339,7 +15303,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value=""
                data-component="body">
     <br>
-<p>Nueva imagen binaria (<code>multipart/form-data</code>, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo <code>id</code> y URLs. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpkqiten5pcrt5es3jXgo</code></p>
+<p>Nueva imagen binaria (<code>multipart/form-data</code>, máx. 20 MB; JPEG, PNG, WebP, BMP o HEIC/HEIF/AVIF vía Imagick) que sustituye al original manteniendo el mismo <code>id</code> y URLs. Must be a file. Must not be greater than 20480 kilobytes. Example: <code>/private/var/folders/h0/93l65ybj2y31_x9b5bl78hvh0000gn/T/phpmte53emcfv615POUTqn</code></p>
         </div>
         </form>
 
@@ -14534,7 +15498,7 @@ obligatoria (incluyendo borradores e inactivas) con filtros incrementales.</h2>
     \"per_page\": 22,
     \"status\": \"architecto\",
     \"locale\": \"sr_BA\",
-    \"updated_since\": \"2026-12-21T11:08:20\",
+    \"updated_since\": \"2026-12-24T14:20:40\",
     \"q\": \"n\"
 }"
 </code></pre></div>
@@ -14567,7 +15531,7 @@ let body = {
     "per_page": 22,
     "status": "architecto",
     "locale": "sr_BA",
-    "updated_since": "2026-12-21T11:08:20",
+    "updated_since": "2026-12-24T14:20:40",
     "q": "n"
 };
 
@@ -14876,10 +15840,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="updated_since"                data-endpoint="GETapi-v2-content--collection-"
-               value="2026-12-21T11:08:20"
+               value="2026-12-24T14:20:40"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-12-21T11:08:20</code></p>
+<p>Must be a valid date. Example: <code>2026-12-24T14:20:40</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>q</code></b>&nbsp;&nbsp;

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\WeatherStation\V2\IgnEarthquakeController;
 use App\Http\Controllers\Api\WeatherStation\V2\OfficialWeatherController;
 use App\Http\Controllers\Api\WeatherStation\V2\SensorReadingController;
 use App\Http\Controllers\Api\WeatherStation\V2\WeatherStationController;
@@ -107,12 +108,24 @@ Route::prefix('weather-station-official')
         Route::get('/cities/{city}', [OfficialWeatherController::class, 'city'])
             ->name('api.v2.weather_station_official.cities.show');
 
+        // Terremotos oficiales del IGN (dedicados + por provincia).
+        // Van antes que `/provinces/{province}` para no colisionar con el comodín.
+        Route::get('/earthquakes', [IgnEarthquakeController::class, 'index'])
+            ->name('api.v2.weather_station_official.earthquakes.index');
+
+        Route::get('/earthquakes/{eventId}', [IgnEarthquakeController::class, 'show'])
+            ->where('eventId', '[A-Za-z0-9_-]+')
+            ->name('api.v2.weather_station_official.earthquakes.show');
+
         // Va antes que `/provinces/{province}` para que «narratives» no se capture como provincia.
         Route::get('/provinces/narratives', [OfficialWeatherController::class, 'narratives'])
             ->name('api.v2.weather_station_official.provinces.narratives.index');
 
         Route::get('/provinces/{province}/narrative', [OfficialWeatherController::class, 'provinceNarrative'])
             ->name('api.v2.weather_station_official.provinces.narrative.show');
+
+        Route::get('/provinces/{province}/earthquakes', [IgnEarthquakeController::class, 'byProvince'])
+            ->name('api.v2.weather_station_official.provinces.earthquakes.index');
 
         Route::get('/provinces/{province}', [OfficialWeatherController::class, 'province'])
             ->name('api.v2.weather_station_official.provinces.show');

@@ -487,12 +487,14 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 ### `GET /weather-station-official/provinces/{province}` — Parte completo por provincia
 
 - **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
-- **Rate limit**: `throttle:api` (60/min por token). Respuesta cacheada en servidor durante 5 minutos (invalidada de inmediato tras `aemet:adverse-events` y `aemet:province-predictions`).
+- **Rate limit**: `throttle:api` (60/min por token). Respuesta cacheada en servidor durante 5 minutos (invalidada de inmediato tras `aemet:adverse-events`, `aemet:province-predictions` e `ign:sync-earthquakes`).
 - **Parámetros de ruta**:
   - `{city}`: slug del municipio (actualmente soportado: `chipiona`, código INE `11016`, playas `1101604` Regla y `1101602` Cruz del Mar).
-  - `{province}`: slug de la provincia, insensible a mayúsculas y tildes (actualmente soportado: `cadiz` / `cádiz`, código `11012`).
+  - `{province}`: slug, nombre con tildes o código INE de cualquiera de las **8 provincias de Andalucía**:
+    - `cadiz` (`11`): devuelve el parte completo (estación, observación, avisos, predicción diaria/horaria, boletín marítimo, mareas, narrativa y terremotos).
+    - Resto de Andalucía (`almeria`/`04`, `cordoba`/`14`, `granada`/`18`, `huelva`/`21`, `jaen`/`23`, `malaga`/`29`, `sevilla`/`41`): devuelve `narrative`, `earthquakes` y `attribution` (`aemet` + `ign`), con `weather`, `observation`, `maritime` y `tides` a `null` y `warnings`, `daily_forecast`, `hourly_forecast` como `[]`.
 - **Query params**:
-  - `sections` (opcional, string): lista separada por comas para solicitar solo bloques concretos y ahorrar ancho de banda (por ejemplo `?sections=observation,warnings`). Valores permitidos: `weather`, `observation`, `warnings`, `daily_forecast`, `hourly_forecast`, `maritime`, `tides`, `narrative`, `attribution`. Si se omite o viene vacío, se devuelven todos los bloques. Si incluye una sección desconocida responde `422`.
+  - `sections` (opcional, string): lista separada por comas para solicitar solo bloques concretos y ahorrar ancho de banda (por ejemplo `?sections=observation,warnings,earthquakes`). Valores permitidos: `weather`, `observation`, `warnings`, `daily_forecast`, `hourly_forecast`, `maritime`, `tides`, `narrative`, `earthquakes`, `attribution`. Si se omite o viene vacío, se devuelven todos los bloques. Si incluye una sección desconocida responde `422`.
 - **Notas clave de contrato**:
   - `weather`: resumen retrocompatible del día. Usa estaciones locales **solo de exterior** (`outdoor`) con lectura reciente (`<= 2 h`, nunca sensores `indoor` ni datos caducados); si no hay lectura local fresca, cae a la observación oficial AEMET si es reciente (`<= 6 h`) y, en último término, a la predicción horaria vigente.
   - `observation`: datos reales de la estación convencional AEMET (separados de la predicción), con viento y racha convertidos a **km/h** y prioridad jerárquica para `pressure_hpa`: 1) AEMET (`pressure_source: "aemet"`), 2) estaciones propias de exterior con lectura < 2 h (`"local_outdoor"`), 3) estaciones propias de interior con lectura < 2 h (`"local_indoor"`), 4) `null`.
@@ -501,8 +503,9 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
   - `hourly_forecast`: hasta 24 tramos horarios vigentes/futuros en `Europe/Madrid` con ISO 8601 y offset (`+01:00`/`+02:00`).
   - `maritime`: boletín marítimo costero oficial de la subzona (`8011111`, «Del Guadalquivir al Cabo Roche», costa `42`), con `sea_state` extraído y bandera `is_valid`.
   - `tides`: mantiene `events` (los hitos del día actual, ahora también con `happens_at` ISO 8601) y añade `upcoming_events` (próximos extremos futuros de hoy y mañana, garantizando ≥ 4 extremos gracias a `forecast_days = 3`) + metadatos de atribución Open-Meteo (CC BY 4.0).
-  - `narrative`: texto narrativo oficial provincial de AEMET (`today` y `tomorrow` para Cádiz).
-  - `attribution`: avisos legales obligatorios de AEMET (Ley 18/2015) y Open-Meteo Marine (CC BY 4.0).
+  - `narrative`: texto narrativo oficial provincial de AEMET (`today` y `tomorrow` para Cádiz; `today` para el resto de Andalucía).
+  - `earthquakes`: resumen sísmico oficial del IGN para la provincia consultada (ventana de 10 días por defecto, magnitud `>= 1.5`, clasificación `alert_level`: `low` `< 2.5`, `medium` `2.5–3.9`, `high` `>= 4.0`, conteos por nivel, `highest_alert_level`, `max_magnitude`, `latest` y lista de hasta 10 eventos recientes con `distance_km`). No altera `updated_at` del parte meteorológico.
+  - `attribution`: avisos legales obligatorios de AEMET (Ley 18/2015), Open-Meteo Marine (CC BY 4.0, `null` en provincias sin mareas) e IGN (CC BY 4.0).
 
 - **Respuesta 200** (ejemplo para `/api/v2/weather-station-official/cities/chipiona`):
 
@@ -687,6 +690,47 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
         "text": "AGENCIA ESTATAL DE METEOROLOGÍA\nPREDICCIÓN PARA LA PROVINCIA DE CÁDIZ\n..."
       }
     },
+    "earthquakes": {
+      "window_days": 10,
+      "min_magnitude_store": 1.5,
+      "thresholds": {
+        "low": 1.5,
+        "medium": 2.5,
+        "high": 4.0
+      },
+      "total": 2,
+      "counts_by_level": {
+        "low": 1,
+        "medium": 1,
+        "high": 0
+      },
+      "highest_alert_level": "medium",
+      "max_magnitude": 3.6,
+      "last_synced_at": "2026-12-24T12:03:00+00:00",
+      "latest": {
+        "event_id": "es2026yqbbc",
+        "occurred_at": "2026-12-19T14:22:10+00:00",
+        "magnitude": 3.6,
+        "magnitude_type": "mbLg",
+        "alert_level": "medium",
+        "depth_km": 35.0,
+        "max_intensity": "I-II",
+        "is_felt": true,
+        "is_offshore": true,
+        "location": "GOLFO DE CÁDIZ",
+        "province_code": null,
+        "province_slug": null,
+        "province_name": null,
+        "affected_province_codes": ["21", "11"],
+        "affected_provinces": ["Huelva", "Cádiz"],
+        "lat": 36.5768,
+        "lon": -7.4985,
+        "distance_km": 86.4,
+        "detail_url": "https://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026yqbbc",
+        "source": "ign_viewer"
+      },
+      "events": [ ]
+    },
     "attribution": {
       "aemet": {
         "short": "Fuente: AEMET",
@@ -698,6 +742,12 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
         "source": "Open-Meteo Marine",
         "license": "CC BY 4.0",
         "url": "https://open-meteo.com/"
+      },
+      "ign": {
+        "short": "Fuente: Instituto Geográfico Nacional (IGN)",
+        "full": "Instituto Geográfico Nacional (IGN) — Ministerio de Transportes y Movilidad Sostenible (CC BY 4.0)",
+        "license": "CC BY 4.0",
+        "url": "https://www.ign.es/web/ign/portal/sis-area-sismicidad"
       }
     }
   }
@@ -785,6 +835,82 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 
 - **Errores**: `401`, `403`, `422` si `page` o `per_page` no son válidos.
 
+### `GET /weather-station-official/earthquakes` — Listado paginado de terremotos del IGN
+### `GET /weather-station-official/provinces/{province}/earthquakes` — Terremotos del IGN por provincia
+
+- **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
+- **Rate limit**: `throttle:api` (60/min por token).
+- **Ámbito sincronizado**: terremotos del IGN con magnitud `>= 1.5` en las provincias configuradas (`config('ign_earthquakes.allowed_province_codes')`: las 8 provincias de Andalucía y sus mares cercanos — Golfo de Cádiz, Estrecho de Gibraltar y Mar de Alborán).
+- **Niveles `alert_level`**:
+  - `low`: `1.5 <= M < 2.5`
+  - `medium`: `2.5 <= M < 4.0`
+  - `high`: `M >= 4.0`
+- **Parámetros de ruta** (en `/provinces/{province}/earthquakes`):
+  - `{province}`: slug, nombre con tildes o código INE de una provincia configurada (`almeria`/`04`, `cadiz`/`11`, `cordoba`/`14`, `granada`/`18`, `huelva`/`21`, `jaen`/`23`, `malaga`/`29`, `sevilla`/`41`).
+- **Query params**:
+  - `province` (solo en `/earthquakes`): slug, nombre o código INE de provincia.
+  - `alert_level`: lista separada por comas (`low`, `medium`, `high`), p. ej. `?alert_level=medium,high`.
+  - `min_alert_level`: umbral inclusivo (`low`, `medium`, `high`).
+  - `min_magnitude`, `max_magnitude`: rango numérico (`0..10`).
+  - `offshore`: booleano (`true`/`false`).
+  - `felt_only`: booleano (`true` devuelve solo sismos con intensidad EMS percibida).
+  - `days`: últimos `N` días (`1..3650`).
+  - `from`, `to`: rango ISO 8601 / `YYYY-MM-DD` sobre `occurred_at` (UTC).
+  - `lat`, `lon`, `radius_km` (`1..1000`): filtro por distancia geodésica (los tres son obligatorios juntos).
+  - `sort`: `-occurred_at` (defecto), `occurred_at`, `-magnitude`, `magnitude`.
+  - `page` (`>= 1`), `per_page` (`1..100`, defecto `25`).
+- **Respuesta 200** (`paginatedResponse` con `meta`):
+
+```json
+{
+  "success": true,
+  "message": "Operación exitosa",
+  "data": [
+    {
+      "event_id": "es2026yzzyw",
+      "occurred_at": "2026-12-20T10:44:31+00:00",
+      "magnitude": 4.6,
+      "magnitude_type": "Mw",
+      "alert_level": "high",
+      "depth_km": 11.0,
+      "max_intensity": "IV",
+      "is_felt": true,
+      "is_offshore": false,
+      "location": "S CACÍN.GR",
+      "province_code": "18",
+      "province_slug": "granada",
+      "province_name": "Granada",
+      "affected_province_codes": ["18"],
+      "affected_provinces": ["Granada"],
+      "lat": 37.0589,
+      "lon": -3.9167,
+      "distance_km": 31.1,
+      "detail_url": "https://www.ign.es/web/ign/portal/sis-catalogo-terremotos/-/catalogo-terremotos/detailTerremoto?evid=es2026yzzyw",
+      "source": "ign_viewer",
+      "last_synced_at": "2026-12-24T12:03:00+00:00"
+    }
+  ],
+  "meta": {
+    "total": 1,
+    "per_page": 25,
+    "current_page": 1,
+    "last_page": 1,
+    "from": 1,
+    "to": 1
+  }
+}
+```
+
+- **Errores**: `401`, `403`, `404` (si `{province}` no está en el catálogo configurado), `422` (validación de filtros).
+
+### `GET /weather-station-official/earthquakes/{eventId}` — Detalle de un terremoto del IGN
+
+- **Auth**: `auth:sanctum` + `ability:weatherstation:read`.
+- **Rate limit**: `throttle:api` (60/min por token).
+- **Parámetros de ruta**: `{eventId}` (identificador oficial `evid` del IGN, ej. `es2026yzzyw`).
+- **Respuesta 200**: el mismo objeto del listado añadiendo el bloque `attribution` del IGN (CC BY 4.0).
+- **Errores**: `401`, `403`, `404` si el evento no existe en base de datos.
+
 ---
 
 ## Lo que existió y ya no tiene ruta (no lo reimplementes igual)
@@ -797,4 +923,4 @@ El prefijo es `/weather-station-official` (y no `/aemet`) porque la plataforma a
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-12-23
+> Creado: 2026-08-30 · Última revisión: 2026-12-24

@@ -23,6 +23,7 @@ use App\Models\Hardware\HardwareAvailableComponent;
 use App\Models\Hardware\HardwareDevice;
 use App\Models\Hardware\HardwareEnergy;
 use App\Models\Hardware\HardwareType;
+use App\Models\Ign\IgnEarthquake;
 use App\Models\KeyCounter\Keyboard;
 use App\Models\KeyCounter\Mouse;
 use App\Models\Newsletter;
@@ -64,6 +65,7 @@ use App\Policies\GalleryPolicy;
 use App\Policies\GdacsEventPolicy;
 use App\Policies\HardwareEnergyPolicy;
 use App\Policies\HardwarePolicy;
+use App\Policies\IgnEarthquakePolicy;
 use App\Policies\KeyCounterKeyboardPolicy;
 use App\Policies\KeyCounterMousePolicy;
 use App\Policies\NewsletterPolicy;
@@ -115,6 +117,7 @@ class AuthServiceProvider extends ServiceProvider
         Gallery::class => GalleryPolicy::class,
         GalleryImage::class => GalleryPolicy::class,
         GdacsEvent::class => GdacsEventPolicy::class,
+        IgnEarthquake::class => IgnEarthquakePolicy::class,
         HardwareDevice::class => HardwarePolicy::class,
         HardwareEnergy::class => HardwareEnergyPolicy::class,
         Keyboard::class => KeyCounterKeyboardPolicy::class,

@@ -42,7 +42,7 @@ class OfficialWeatherResource extends JsonResource
         ];
 
         if ($this->shouldInclude('weather')) {
-            $payload['weather'] = [
+            $payload['weather'] = $data['weather'] === null ? null : [
                 'source' => $data['weather']['source'],
                 'current_temp' => $data['weather']['current_temp'],
                 'temp_max' => $data['weather']['temp_max'],
@@ -106,7 +106,7 @@ class OfficialWeatherResource extends JsonResource
         }
 
         if ($this->shouldInclude('tides')) {
-            $payload['tides'] = [
+            $payload['tides'] = $data['tides'] === null ? null : [
                 'source' => $data['tides']['source'],
                 'attribution' => $data['tides']['attribution'],
                 'attribution_url' => $data['tides']['attribution_url'],
@@ -130,10 +130,15 @@ class OfficialWeatherResource extends JsonResource
             ];
         }
 
+        if ($this->shouldInclude('earthquakes')) {
+            $payload['earthquakes'] = $data['earthquakes'];
+        }
+
         if ($this->shouldInclude('attribution')) {
             $payload['attribution'] = [
                 'aemet' => $data['attribution']['aemet'],
                 'tides' => $data['attribution']['tides'],
+                'ign' => $data['attribution']['ign'],
             ];
         }
 

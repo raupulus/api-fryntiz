@@ -171,6 +171,16 @@ de GDACS (`country=Spain`) más un cálculo de distancia en cliente, no hay
 
 ---
 
+## 2-ter. IGN (Terremotos)
+
+| Comando | Cuándo | Descripción |
+|---------|--------|-------------|
+| `ign:sync-earthquakes` | Cada 10 min (:03, :13...) | Sincroniza terremotos del catálogo oficial del IGN (`>= 1.5`) para las provincias configuradas (Andalucía y sus mares por defecto), con `ETag`/`304` y respaldo RSS. Admite `--force` para ignorar la caché `ETag`. |
+
+Sin API key, licencia CC BY 4.0. Ver [apis/ign-earthquakes.md](apis/ign-earthquakes.md).
+
+---
+
 ## 3. AirFlight
 
 | Comando | Descripción |
@@ -509,4 +519,4 @@ worker de cola, sí.
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-12-21
+> Creado: 2026-05-26 · Última revisión: 2026-12-24

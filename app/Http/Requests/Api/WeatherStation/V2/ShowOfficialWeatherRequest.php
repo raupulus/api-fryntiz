@@ -28,6 +28,7 @@ class ShowOfficialWeatherRequest extends BaseFormRequest
         'maritime',
         'tides',
         'narrative',
+        'earthquakes',
         'attribution',
     ];
 

@@ -290,7 +290,7 @@ sin motivo.
 
 | Módulo | Contrato | Rutas |
 |---|---|---|
-| Estación meteorológica | [`weather-station.md`](weather-station.md) | `GET /api/v2/weather-stations`, `GET .../{station}`, `GET .../zone/{zone}`, `GET .../{station}/{sensor}`, `GET /api/v2/weather-station-official/cities/{city}`, `GET /api/v2/weather-station-official/provinces/{province}`, `GET /api/v2/weather-station-official/provinces/{province}/narrative` y `GET /api/v2/weather-station-official/provinces/narratives` (`weatherstation:read`), `POST .../{station}/readings` y `POST .../{station}/{sensor}` (`weatherstation:write`) |
+| Estación meteorológica | [`weather-station.md`](weather-station.md) | `GET /api/v2/weather-stations`, `GET .../{station}`, `GET .../zone/{zone}`, `GET .../{station}/{sensor}`, `GET /api/v2/weather-station-official/cities/{city}`, `GET /api/v2/weather-station-official/provinces/{province}` (8 provincias de Andalucía), `GET /api/v2/weather-station-official/provinces/{province}/narrative`, `GET /api/v2/weather-station-official/provinces/narratives`, `GET /api/v2/weather-station-official/earthquakes`, `GET /api/v2/weather-station-official/earthquakes/{eventId}` y `GET /api/v2/weather-station-official/provinces/{province}/earthquakes` (`weatherstation:read`), `POST .../{station}/readings` y `POST .../{station}/{sensor}` (`weatherstation:write`) |
 | Hardware (el dispositivo) | [`hardware.md`](hardware.md) | `GET /api/v2/hardware/devices` y `GET .../{device}` (`hardware:read`; el `serial_number` sale **sólo en el detalle**), `PUT .../{device}/status` (`hardware:write`) |
 | Energía | [`energy.md`](energy.md) | `GET /api/v2/energy/readings` (`energy:read`), `POST /api/v2/energy/readings` (telemetría unificada 3 bloques: generación, consumo, batería) (`energy:write`) |
 | Contador de pulsaciones | [`keycounter.md`](keycounter.md) | `GET /api/v2/keycounter/{keyboard,mouse}-sessions` y `GET /api/v2/keycounter/summary` (`keycounter:read`), `POST` de las sesiones (`keycounter:write`) |
@@ -315,4 +315,4 @@ No es un módulo de `api/v2` ni usa su envelope: vive en `/mcp/api-raupulus`
 
 ---
 
-> Creado: 2026-08-30 · Última revisión: 2026-12-21
+> Creado: 2026-08-30 · Última revisión: 2026-12-24

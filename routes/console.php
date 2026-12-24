@@ -202,6 +202,18 @@ Schedule::command('gdacs:sync')
     ->runInBackground()
     ->onFailure($warnOnFailure('gdacs:sync'));
 
+// ── IGN (Terremotos) ─────────────────────────────────────────────────────────
+//
+// Catálogo sísmico oficial del Instituto Geográfico Nacional (IGN), filtrado
+// por magnitud mínima y provincias configuradas (Andalucía por defecto).
+// Cada 10 minutos desfasado a los minutos :03, :13, :23... (separado de GDACS
+// y con ETag/304 para transferir 0 bytes cuando no haya novedades).
+Schedule::command('ign:sync-earthquakes')
+    ->cron('3,13,23,33,43,53 * * * *')
+    ->withoutOverlapping()
+    ->runInBackground()
+    ->onFailure($warnOnFailure('ign:sync-earthquakes'));
+
 // ── Marea (Open-Meteo Marine) ────────────────────────────────────────────────
 //
 // La marea es astronómicamente predecible: dos veces al día es de sobra para

@@ -71,6 +71,7 @@ final class OfficialWeatherLocationCatalog
         'chipiona' => [
             'slug' => 'chipiona',
             'type' => 'city',
+            'has_full_weather' => true,
             'municipality' => 'Chipiona (Cádiz)',
             'province' => 'Cádiz',
             'province_code' => '11',
@@ -114,6 +115,7 @@ final class OfficialWeatherLocationCatalog
         'cadiz' => [
             'slug' => 'cadiz',
             'type' => 'province',
+            'has_full_weather' => true,
             'municipality' => 'Cádiz',
             'province' => 'Cádiz',
             'province_code' => '11',
@@ -207,7 +209,13 @@ final class OfficialWeatherLocationCatalog
     }
 
     /**
-     * Resuelve los metadatos de una provincia por su slug (insensible a mayúsculas y tildes).
+     * Resuelve los metadatos de una provincia de Andalucía por slug, nombre o
+     * código INE (insensible a mayúsculas y tildes).
+     *
+     * Cádiz devuelve la configuración completa (`has_full_weather = true`:
+     * meteo, observación, avisos, mareas, marítimo, narrativa y terremotos);
+     * el resto de provincias andaluzas devuelven perfil ligero con narrativa
+     * oficial de AEMET y bloque sísmico del IGN (`has_full_weather = false`).
      *
      * @return array<string, mixed>|null
      */
@@ -215,7 +223,41 @@ final class OfficialWeatherLocationCatalog
     {
         $normalized = self::normalizeSlug($slug);
 
-        return self::PROVINCES[$normalized] ?? null;
+        if (isset(self::PROVINCES[$normalized])) {
+            return self::PROVINCES[$normalized];
+        }
+
+        $narrativeProvince = self::findNarrativeProvince($slug);
+
+        if ($narrativeProvince === null) {
+            return null;
+        }
+
+        if (isset(self::PROVINCES[$narrativeProvince['province_slug']])) {
+            return self::PROVINCES[$narrativeProvince['province_slug']];
+        }
+
+        $geo = SpanishProvinceCatalog::find($narrativeProvince['province_code']);
+
+        return [
+            'slug' => $narrativeProvince['province_slug'],
+            'type' => 'province',
+            'has_full_weather' => false,
+            'municipality' => $narrativeProvince['province_name'],
+            'province' => $narrativeProvince['province_name'],
+            'province_code' => $narrativeProvince['province_code'],
+            'aemet_code' => null,
+            'beach_id' => null,
+            'beach_ids' => [],
+            'station_zone' => null,
+            'local_zone' => null,
+            'warning_zone_prefix' => null,
+            'coast_code' => null,
+            'coast_subzone_id' => null,
+            'lat' => $geo['lat'] ?? null,
+            'lon' => $geo['lon'] ?? null,
+            'has_corrales' => false,
+        ];
     }
 
     /**
@@ -262,13 +304,14 @@ final class OfficialWeatherLocationCatalog
     }
 
     /**
-     * Devuelve todos los slugs de provincias del informe completo (usado para invalidación de caché).
+     * Devuelve todos los slugs de provincias soportadas en `/provinces/{province}`
+     * (las 8 provincias de Andalucía, usado para invalidación de caché).
      *
      * @return list<string>
      */
     public static function allProvinceSlugs(): array
     {
-        return array_keys(self::PROVINCES);
+        return array_keys(self::ANDALUSIA_PROVINCES);
     }
 
     /**

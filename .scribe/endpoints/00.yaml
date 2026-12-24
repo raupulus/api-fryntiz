@@ -149,7 +149,7 @@ endpoints:
         description: ''
         required: false
         example:
-          - 'keycounter:read'
+          - 'airflight:read'
         type: 'string[]'
         enumValues:
           - 'hardware:read'
@@ -185,7 +185,7 @@ endpoints:
         name: expires_at
         description: 'Must be a valid date. Must be a date after <code>now</code>.'
         required: false
-        example: '2053-01-13'
+        example: '2053-01-17'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -194,9 +194,9 @@ endpoints:
     cleanBodyParameters:
       device_id: 16
       abilities:
-        - 'keycounter:read'
+        - 'airflight:read'
       name: 'n'
-      expires_at: '2053-01-13'
+      expires_at: '2053-01-17'
     fileParameters: []
     responses: []
     responseFields: []
@@ -409,7 +409,7 @@ endpoints:
         name: contactme
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -454,7 +454,7 @@ endpoints:
         name: cf-turnstile-response
         description: ''
         required: false
-        example: architecto
+        example: voluptas
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -477,12 +477,12 @@ endpoints:
       subject: i
       message: 'y'
       privacity: true
-      contactme: false
+      contactme: true
       attributes:
         - v
       g-recaptcha-response: architecto
       recaptcha_token: architecto
-      cf-turnstile-response: architecto
+      cf-turnstile-response: voluptas
       turnstile_token: architecto
     fileParameters: []
     responses: []
@@ -2901,9 +2901,9 @@ endpoints:
       read_at:
         custom: []
         name: read_at
-        description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-21 12:08:20</code>.'
+        description: 'Must be a valid date. Must be a date after or equal to <code>2000-01-01</code>. Must be a date before or equal to <code>2026-12-24 15:20:40</code>.'
         required: false
-        example: '2023-01-14'
+        example: '2023-01-18'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2923,7 +2923,7 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       duration: 22
-      read_at: '2023-01-14'
+      read_at: '2023-01-18'
       energy: []
     fileParameters: []
     responses: []
@@ -3545,7 +3545,7 @@ endpoints:
         name: start_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
         required: true
-        example: '2026-12-21 11:08:20'
+        example: '2026-12-24 14:20:40'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3556,7 +3556,7 @@ endpoints:
         name: end_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
         required: true
-        example: '2053-01-13'
+        example: '2053-01-16'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3631,8 +3631,8 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       user_id: 16
-      start_at: '2026-12-21 11:08:20'
-      end_at: '2053-01-13'
+      start_at: '2026-12-24 14:20:40'
+      end_at: '2053-01-16'
       duration: 39
       pulsations: 84
       pulsations_special_keys: 12
@@ -3707,7 +3707,7 @@ endpoints:
         name: start_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>.'
         required: true
-        example: '2026-12-21 11:08:20'
+        example: '2026-12-24 14:20:40'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3718,7 +3718,7 @@ endpoints:
         name: end_at
         description: 'Must be a valid date in the format <code>Y-m-d H:i:s</code>. Must be a date after or equal to <code>start_at</code>.'
         required: true
-        example: '2053-01-13'
+        example: '2053-01-16'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3804,8 +3804,8 @@ endpoints:
     cleanBodyParameters:
       hardware_device_id: 16
       user_id: 16
-      start_at: '2026-12-21 11:08:20'
-      end_at: '2053-01-13'
+      start_at: '2026-12-24 14:20:40'
+      end_at: '2053-01-16'
       duration: 39
       clicks_left: 84
       clicks_right: 12
@@ -4069,7 +4069,7 @@ endpoints:
         name: full_water_tank
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -4080,7 +4080,7 @@ endpoints:
         name: waterpump_enabled
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -4091,7 +4091,7 @@ endpoints:
         name: vaporizer_enabled
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -4106,9 +4106,9 @@ endpoints:
       humidity: 0
       soil_humidity: 15
       soil_humidity_raw: 8
-      full_water_tank: true
-      waterpump_enabled: true
-      vaporizer_enabled: false
+      full_water_tank: false
+      waterpump_enabled: false
+      vaporizer_enabled: true
     fileParameters: []
     responses: []
     responseFields: []
@@ -4166,7 +4166,7 @@ endpoints:
         name: location_type
         description: ''
         required: false
-        example: indoor
+        example: outdoor
         type: string
         enumValues:
           - indoor
@@ -4177,7 +4177,7 @@ endpoints:
     cleanBodyParameters:
       sensors:
         - wind
-      location_type: indoor
+      location_type: outdoor
     fileParameters: []
     responses:
       -
@@ -4243,7 +4243,7 @@ endpoints:
         description: ''
         required: false
         example:
-          - temperature
+          - lightning
         type: 'string[]'
         enumValues:
           - temperature
@@ -4259,7 +4259,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       sensors:
-        - temperature
+        - lightning
     fileParameters: []
     responses:
       -
@@ -4648,11 +4648,21 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      city:
+        custom: []
+        name: city
+        description: 'Slug del municipio soportado.'
+        required: true
+        example: chipiona
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
     cleanUrlParameters:
       id: architecto
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
+      city: chipiona
+    queryParameters:
       sections:
         custom: []
         name: sections
@@ -4670,13 +4680,330 @@ endpoints:
           - maritime
           - tides
           - narrative
+          - earthquakes
           - attribution
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-    cleanBodyParameters:
+    cleanQueryParameters:
       sections:
         - maritime
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          content-language: en
+          vary: 'Accept-Language, Origin'
+          x-content-type-options: nosniff
+          x-frame-options: SAMEORIGIN
+          referrer-policy: strict-origin-when-cross-origin
+          permissions-policy: 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()'
+          cross-origin-opener-policy: same-origin
+          content-security-policy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+          cross-origin-resource-policy: cross-origin
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v2/weather-station-official/earthquakes
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Listado paginado de terremotos almacenados desde el IGN con filtros por
+        provincia, nivel de alerta (`low|medium|high`), magnitud, fechas y radio.
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      province:
+        custom: []
+        name: province
+        description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+        required: false
+        example: cadiz
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      alert_level:
+        custom: []
+        name: alert_level
+        description: ''
+        required: true
+        example:
+          - medium
+        type: 'string[]'
+        enumValues:
+          - low
+          - medium
+          - high
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      min_alert_level:
+        custom: []
+        name: min_alert_level
+        description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+        required: false
+        example: medium
+        type: string
+        enumValues:
+          - low
+          - medium
+          - high
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      min_magnitude:
+        custom: []
+        name: min_magnitude
+        description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+        required: false
+        example: 2.5
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      max_magnitude:
+        custom: []
+        name: max_magnitude
+        description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+        required: false
+        example: 6.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      offshore:
+        custom: []
+        name: offshore
+        description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      felt_only:
+        custom: []
+        name: felt_only
+        description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      days:
+        custom: []
+        name: days
+        description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+        required: false
+        example: 10
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      from:
+        custom: []
+        name: from
+        description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+        required: false
+        example: '2026-12-01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      to:
+        custom: []
+        name: to
+        description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+        required: false
+        example: '2026-12-31'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      lat:
+        custom: []
+        name: lat
+        description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+        required: false
+        example: 36.7371
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      lon:
+        custom: []
+        name: lon
+        description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+        required: false
+        example: -6.4348
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      radius_km:
+        custom: []
+        name: radius_km
+        description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+        required: false
+        example: 120.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      sort:
+        custom: []
+        name: sort
+        description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+        required: false
+        example: '-occurred_at'
+        type: string
+        enumValues:
+          - '-occurred_at'
+          - occurred_at
+          - '-magnitude'
+          - magnitude
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+        required: false
+        example: 25
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanQueryParameters:
+      province: cadiz
+      alert_level:
+        - medium
+      min_alert_level: medium
+      min_magnitude: 2.5
+      max_magnitude: 6.0
+      offshore: true
+      felt_only: false
+      days: 10
+      from: '2026-12-01'
+      to: '2026-12-31'
+      lat: 36.7371
+      lon: -6.4348
+      radius_km: 120.0
+      sort: '-occurred_at'
+      page: 1
+      per_page: 25
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          content-language: en
+          vary: 'Accept-Language, Origin'
+          x-content-type-options: nosniff
+          x-frame-options: SAMEORIGIN
+          referrer-policy: strict-origin-when-cross-origin
+          permissions-policy: 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()'
+          cross-origin-opener-policy: same-origin
+          content-security-policy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+          cross-origin-resource-policy: cross-origin
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v2/weather-station-official/earthquakes/{eventId}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Detalle de un terremoto concreto por su identificador oficial del IGN (`evid`).'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      eventId:
+        custom: []
+        name: eventId
+        description: 'Identificador oficial del evento en el IGN.'
+        required: true
+        example: es2026yrcdx
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      eventId: es2026yrcdx
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
@@ -4723,15 +5050,13 @@ endpoints:
       Accept: application/json
     urlParameters: []
     cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
+    queryParameters:
       page:
         custom: []
         name: page
-        description: 'Must be at least 1.'
+        description: 'Número de página (entre 1 y 1000). Must be at least 1. Must not be greater than 1000.'
         required: false
-        example: 16
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -4740,17 +5065,19 @@ endpoints:
       per_page:
         custom: []
         name: per_page
-        description: 'Must be at least 1.'
+        description: 'Elementos por página (entre 1 y 100, por defecto 25). Must be at least 1. Must not be greater than 100.'
         required: false
-        example: 22
+        example: 25
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
-    cleanBodyParameters:
-      page: 16
-      per_page: 22
+    cleanQueryParameters:
+      page: 1
+      per_page: 25
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
@@ -4807,10 +5134,300 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      province:
+        custom: []
+        name: province
+        description: 'Slug, nombre o código INE de una provincia andaluza.'
+        required: true
+        example: sevilla
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
     cleanUrlParameters:
       province_id: architecto
+      province: sevilla
     queryParameters: []
     cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 401
+        content: '{"success":false,"message":"Unauthenticated"}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          content-language: en
+          vary: 'Accept-Language, Origin'
+          x-content-type-options: nosniff
+          x-frame-options: SAMEORIGIN
+          referrer-policy: strict-origin-when-cross-origin
+          permissions-policy: 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()'
+          cross-origin-opener-policy: same-origin
+          content-security-policy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' ws: wss:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+          cross-origin-resource-policy: cross-origin
+        description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v2/weather-station-official/provinces/{province_id}/earthquakes'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: |-
+        Listado paginado de terremotos (terrestres y marítimos cercanos) que
+        afectan a una provincia configurada (Andalucía por defecto).
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      province_id:
+        custom: []
+        name: province_id
+        description: 'The ID of the province.'
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      province:
+        custom: []
+        name: province
+        description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11).'
+        required: true
+        example: cadiz
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      province_id: architecto
+      province: cadiz
+    queryParameters:
+      province:
+        custom: []
+        name: province
+        description: 'Slug, nombre o código INE de la provincia (ej. cadiz, granada, 11). Must not be greater than 64 characters.'
+        required: false
+        example: cadiz
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      alert_level:
+        custom: []
+        name: alert_level
+        description: ''
+        required: true
+        example:
+          - low
+        type: 'string[]'
+        enumValues:
+          - low
+          - medium
+          - high
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      min_alert_level:
+        custom: []
+        name: min_alert_level
+        description: 'Nivel mínimo de alerta inclusivo (low, medium o high).'
+        required: false
+        example: medium
+        type: string
+        enumValues:
+          - low
+          - medium
+          - high
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      min_magnitude:
+        custom: []
+        name: min_magnitude
+        description: 'Magnitud mínima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+        required: false
+        example: 2.5
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      max_magnitude:
+        custom: []
+        name: max_magnitude
+        description: 'Magnitud máxima inclusiva (0–10). Must be at least 0. Must not be greater than 10.'
+        required: false
+        example: 6.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      offshore:
+        custom: []
+        name: offshore
+        description: 'Filtra terremotos marítimos (true) o terrestres (false).'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      felt_only:
+        custom: []
+        name: felt_only
+        description: 'Si es true, devuelve solo sismos con intensidad percibida por la población.'
+        required: false
+        example: false
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      days:
+        custom: []
+        name: days
+        description: 'Limita los resultados a los últimos N días desde el momento actual (UTC). Must be at least 1. Must not be greater than 3650.'
+        required: false
+        example: 10
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      from:
+        custom: []
+        name: from
+        description: 'Fecha/hora mínima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date.'
+        required: false
+        example: '2026-12-01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      to:
+        custom: []
+        name: to
+        description: 'Fecha/hora máxima de origen del terremoto (ISO 8601 o YYYY-MM-DD). Must be a valid date. Must be a date after or equal to <code>from</code>.'
+        required: false
+        example: '2026-12-31'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      lat:
+        custom: []
+        name: lat
+        description: 'Latitud del punto de referencia para filtro por radio (requiere lon y radius_km). This field is required when <code>lon</code> or <code>radius_km</code> is present. Must be between -90 and 90.'
+        required: false
+        example: 36.7371
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      lon:
+        custom: []
+        name: lon
+        description: 'Longitud del punto de referencia para filtro por radio (requiere lat y radius_km). This field is required when <code>lat</code> or <code>radius_km</code> is present. Must be between -180 and 180.'
+        required: false
+        example: -6.4348
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      radius_km:
+        custom: []
+        name: radius_km
+        description: 'Radio en kilómetros alrededor de (lat, lon) (1–1000). This field is required when <code>lat</code> or <code>lon</code> is present. Must be at least 1. Must not be greater than 1000.'
+        required: false
+        example: 120.0
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      sort:
+        custom: []
+        name: sort
+        description: 'Ordenación: -occurred_at (defecto), occurred_at, -magnitude o magnitude.'
+        required: false
+        example: '-occurred_at'
+        type: string
+        enumValues:
+          - '-occurred_at'
+          - occurred_at
+          - '-magnitude'
+          - magnitude
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      page:
+        custom: []
+        name: page
+        description: 'Número de página. Must be at least 1. Must not be greater than 100000.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      per_page:
+        custom: []
+        name: per_page
+        description: 'Resultados por página (1–100, por defecto 25). Must be at least 1. Must not be greater than 100.'
+        required: false
+        example: 25
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanQueryParameters:
+      province: cadiz
+      alert_level:
+        - low
+      min_alert_level: medium
+      min_magnitude: 2.5
+      max_magnitude: 6.0
+      offshore: true
+      felt_only: false
+      days: 10
+      from: '2026-12-01'
+      to: '2026-12-31'
+      lat: 36.7371
+      lon: -6.4348
+      radius_km: 120.0
+      sort: '-occurred_at'
+      page: 1
+      per_page: 25
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -4867,18 +5484,28 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      province:
+        custom: []
+        name: province
+        description: 'Slug de la provincia soportada (insensible a tildes).'
+        required: true
+        example: cadiz
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
     cleanUrlParameters:
       id: architecto
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
+      province: cadiz
+    queryParameters:
       sections:
         custom: []
         name: sections
         description: ''
         required: true
         example:
-          - maritime
+          - attribution
         type: 'string[]'
         enumValues:
           - weather
@@ -4889,13 +5516,16 @@ endpoints:
           - maritime
           - tides
           - narrative
+          - earthquakes
           - attribution
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-    cleanBodyParameters:
+    cleanQueryParameters:
       sections:
-        - maritime
+        - attribution
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
