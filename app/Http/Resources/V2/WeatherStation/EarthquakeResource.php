@@ -15,11 +15,20 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class EarthquakeResource extends JsonResource
 {
-    public function __construct(
-        mixed $resource,
-        private readonly bool $includeAttribution = false,
-    ) {
-        parent::__construct($resource);
+    private bool $includeAttribution = false;
+
+    /**
+     * Incluye el bloque de atribución legal del IGN en la respuesta de detalle.
+     *
+     * No se pasa por constructor porque `JsonResource::collection()` instancia
+     * cada elemento vía `Collection::mapInto()` pasando `($item, $index)` como
+     * segundo argumento, lo que convertiría los índices >= 1 en `true`.
+     */
+    public function withAttribution(): self
+    {
+        $this->includeAttribution = true;
+
+        return $this;
     }
 
     /**

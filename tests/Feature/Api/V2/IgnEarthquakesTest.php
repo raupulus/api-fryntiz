@@ -90,6 +90,9 @@ class IgnEarthquakesTest extends ApiTestCase
         $this->assertSame('high', $response->json('data.0.alert_level'));
         $this->assertSame('es2026yqbbc', $response->json('data.1.event_id'));
         $this->assertSame('medium', $response->json('data.1.alert_level'));
+        // Ningún elemento del listado (ni el índice 0 ni los siguientes) debe inflar el JSON con attribution.
+        $this->assertArrayNotHasKey('attribution', $response->json('data.0'));
+        $this->assertArrayNotHasKey('attribution', $response->json('data.1'));
 
         // Filtro por alert_level múltiple separado por comas
         $levelsRes = $this->getJson(

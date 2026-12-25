@@ -74,7 +74,7 @@ class IgnEarthquakeController extends BaseApiController
             return $this->notFoundResponse('Terremoto no encontrado');
         }
 
-        return $this->successResponse(new EarthquakeResource($earthquake, includeAttribution: true));
+        return $this->successResponse((new EarthquakeResource($earthquake))->withAttribution());
     }
 
     /**
