@@ -29,6 +29,16 @@ return [
     'warn_days_before_expiry' => 15,
 
     /*
+    | Control anti-spam de los avisos por correo de `aemet:check-api-key`:
+    |  - `warn_email_days`: hitos de días restantes en estado `EXPIRING`.
+    |  - `expired_email_interval_days`: recordatorio tras caducar (día -1 y luego cada N días).
+    |  - `missing_config_email_interval_days`: días de enfriamiento en caché para `NO_KEY` y `NO_EXPIRY_DATE`.
+    */
+    'warn_email_days' => [15, 10, 5, 3, 1, 0],
+    'expired_email_interval_days' => 3,
+    'missing_config_email_interval_days' => 7,
+
+    /*
     | La URL base NO lleva `/api`… salvo que aquí sí, porque los endpoints de
     | este servicio se escriben sin él. Si algún día se cambia una cosa hay que
     | cambiar la otra, o sale `/api/api/...`.

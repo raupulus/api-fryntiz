@@ -134,7 +134,7 @@ completa de los 13 productos.
 | `aemet:ozone-total` | Ozono total en superficie |
 | `aemet:uvi` | Índice UV máximo previsto |
 | `aemet:station-observations` | Observación real de Chipiona/Rota/Almonte |
-| `aemet:check-api-key` | Vigila la caducidad de la clave |
+| `aemet:check-api-key` | Vigila la caducidad de la clave y envía aviso por correo (`--force-mail` para prueba manual) |
 
 ### Otros
 | Archivo | Descripción |
@@ -466,4 +466,4 @@ Para permitir navegar a cualquier página del histórico (~3,4M de registros por
 
 ---
 
-> Creado: 2026-05-25 · Última revisión: 2026-12-21
+> Creado: 2026-05-25 · Última revisión: 2026-12-26

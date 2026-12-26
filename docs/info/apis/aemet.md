@@ -54,9 +54,15 @@ Por eso:
 - `AEMET_API_KEY_EXPIRES_AT` se apunta **a mano en el `.env`** al renovar la clave.
   Si no está, se lee el `exp` del propio JWT como respaldo.
 - `aemet:check-api-key` corre a diario a las 08:00 y avisa **15 días antes**
-  (`config('aemet.warn_days_before_expiry')`). El aviso va al log como `WARNING`;
-  el comando sale con código 0 aunque toque renovar, para que el planificador no
-  añada una traza suya encima del aviso cada uno de esos quince días.
+  (`config('aemet.warn_days_before_expiry')`). Además de registrar el aviso en
+  el log como `WARNING`, envía un correo electrónico (`App\Mail\AemetApiKeyStatusMail`)
+  a `config('mail.admin_address')` (con respaldo `config('mail.from.address')`)
+  con control anti-spam:
+  - `EXPIRING`: solo en los hitos de `config('aemet.warn_email_days')` (`[15, 10, 5, 3, 1, 0]` días).
+  - `EXPIRED`: el primer día tras caducar (`days == -1`) y luego cada `config('aemet.expired_email_interval_days')` días (por defecto `3`), deduplicado por caché.
+  - `NO_KEY` / `NO_EXPIRY_DATE`: limitado por caché a una vez cada `config('aemet.missing_config_email_interval_days')` días (por defecto `7`).
+  - Admite `--force-mail` para probar el envío manualmente en consola.
+  - El comando sale siempre con código 0 aunque toque renovar o falle el SMTP (registra `Log::error`), para que el planificador no añada una traza suya encima del aviso.
 - El panel de AEMET enseña el aviso arriba del todo.
 - Cuando un payload llega vacío, `ValidatesAemetPayload` dice en el log si la
   clave tiene algo que ver. Es el único momento en que alguien lo va a leer.
@@ -396,4 +402,4 @@ tail -f storage/logs/laravel-$(date +%Y-%m-%d).log | grep -i aemet
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-12-23
+> Creado: 2026-05-26 · Última revisión: 2026-12-26

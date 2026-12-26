@@ -151,10 +151,15 @@ Todos usan el trait `ValidatesAemetPayload` para validar el payload antes de per
 ⚠️ `aemet:check-api-key` no trae datos: comprueba la clave. Existe porque la
 `AEMET_API_KEY` es un JWT que caduca a los ~100 días y **su caducidad no da
 error** —AEMET responde 200 con el cuerpo vacío—, así que sin esto la
-integración se queda muda y no se entera nadie. El aviso sale en el log como
-`WARNING`; **el comando sale con código 0** aunque haya que renovar la clave, por
-lo mismo que `iot:check-silent-devices` (ver §6-bis): un hallazgo no es un fallo,
-y salir con 1 hacía que el planificador escupiera su traza junto al aviso.
+integración se queda muda y no se entera nadie. Además del `WARNING` en el log,
+envía correo (`App\Mail\AemetApiKeyStatusMail`) a `config('mail.admin_address')`
+(respaldo `config('mail.from.address')`) en hitos clave (`config('aemet.warn_email_days')`),
+tras caducar (`days == -1` y cada `config('aemet.expired_email_interval_days')` días)
+y con enfriamiento en caché para `NO_KEY`/`NO_EXPIRY_DATE`. Admite `--force-mail`
+para probar el envío manual. **El comando sale con código 0** aunque haya que
+renovar la clave o falle el SMTP (se registra `Log::error`), por lo mismo que
+`iot:check-silent-devices` (ver §6-bis): un hallazgo no es un fallo, y salir
+con 1 hacía que el planificador escupiera su traza junto al aviso.
 Ver [apis/aemet.md](apis/aemet.md).
 
 ---
@@ -519,4 +524,4 @@ worker de cola, sí.
 
 ---
 
-> Creado: 2026-05-26 · Última revisión: 2026-12-24
+> Creado: 2026-05-26 · Última revisión: 2026-12-26
